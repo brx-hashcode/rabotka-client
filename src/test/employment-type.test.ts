@@ -14,7 +14,15 @@ import {
   closedToCandidatesReason,
 } from "@/features/employer/config/job-status";
 
-const ONGOING = ["CDD", "CDI", "STAGE"] as const;
+const ONGOING = [
+  "CDD",
+  "CDI",
+  "STAGE",
+  "CONSULTANT",
+  "INTERIM",
+  "APPRENTISSAGE",
+  "VOLONTARIAT",
+] as const;
 
 describe("isDatedMission", () => {
   it("is true only for a MISSION", () => {
