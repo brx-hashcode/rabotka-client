@@ -15,6 +15,10 @@ export const EMPLOYMENT_TYPE_VALUES = [
   "CDD",
   "CDI",
   "STAGE",
+  "CONSULTANT",
+  "INTERIM",
+  "APPRENTISSAGE",
+  "VOLONTARIAT",
 ] as const;
 
 export type EmploymentTypeValue = (typeof EMPLOYMENT_TYPE_VALUES)[number];
@@ -24,6 +28,10 @@ export const EMPLOYMENT_TYPE_LABELS: Record<EmploymentTypeValue, string> = {
   CDD: "CDD",
   CDI: "CDI",
   STAGE: "STAGE",
+  CONSULTANT: "CONSULTANT",
+  INTERIM: "INTÉRIM",
+  APPRENTISSAGE: "APPRENTISSAGE",
+  VOLONTARIAT: "VOLONTARIAT",
 };
 
 /**
@@ -47,8 +55,14 @@ export const EMPLOYMENT_TYPE_LABELS: Record<EmploymentTypeValue, string> = {
 export function isDatedMission(
   type: EmploymentTypeValue | string | null | undefined,
 ): boolean {
-  return type !== "CDD" && type !== "CDI" && type !== "STAGE";
+  return !(ONGOING as readonly string[]).includes(type ?? "");
 }
+
+/**
+ * Every type but MISSION: recruited, then the offer ends at the hire. A new
+ * type joins here, or it is read as a mission.
+ */
+const ONGOING = EMPLOYMENT_TYPE_VALUES.filter((t) => t !== "MISSION");
 
 /**
  * Whether filling every position is what ends this offer's life.
