@@ -24,7 +24,7 @@ export type ApplicationState =
 /** A question the employer asks when applying (offer detail only). */
 export type ApplyQuestion = {
   id: string;
-  kind: "YES_NO" | "CHOICE" | "SHORT_TEXT" | "LONG_TEXT" | "NUMBER" | "DATE";
+  kind: "YES_NO" | "CHOICE" | "SHORT_TEXT" | "LONG_TEXT" | "NUMBER" | "DATE" | "FILE";
   label: string;
   options: string[];
   required: boolean;
@@ -269,6 +269,24 @@ class JobFeedController extends RabotkaBaseController {
     }
   }
 
+  // POST /profile/jobs/:id/answer-files → a « Fichier » question's file, sent
+  // before applying; `value` is that question's answer. Unused, it goes in a day.
+  async uploadAnswerFile(
+    jobOfferId: string,
+    file: File,
+  ): Promise<{ id: string; name: string; value: string }> {
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      return await this.post<{ id: string; name: string; value: string }>(
+        `/profile/jobs/${jobOfferId}/answer-files`,
+        formData,
+      );
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
   async getDailyQuota(): Promise<DailyQuota> {
     try {
       return await this.get<DailyQuota>("/profile/daily-application-quota");
@@ -345,6 +363,7 @@ export const {
   getJobFeed,
   getJobDetail,
   applyToJob,
+  uploadAnswerFile,
   getDailyQuota,
   saveJob,
   unsaveJob,

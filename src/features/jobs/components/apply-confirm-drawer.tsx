@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, FileText, Loader2 } from "lucide-react";
+import { AlertTriangle, FileText, Loader2, Paperclip, X } from "lucide-react";
 
 import {
   Drawer,
@@ -13,7 +13,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { useApplicationTerms } from "@/hooks/use-application-terms";
 import { useJobDetail } from "@/hooks/use-jobs";
-import type { ApplyAnswer, ApplyQuestion } from "@/lib/api/job-feed-controller";
+import {
+  uploadAnswerFile,
+  type ApplyAnswer,
+  type ApplyQuestion,
+} from "@/lib/api/job-feed-controller";
 import { cn } from "@/lib/utils";
 import { useProfileMe } from "@/hooks/use-profile-me";
 import { useProfileCv } from "@/hooks/use-profile-cv";
@@ -65,6 +69,9 @@ export function ApplyConfirmDrawer({
   const detail = useJobDetail(open ? jobOfferId : undefined);
   const questions = detail.data?.questions ?? [];
   const [values, setValues] = useState<Record<string, string>>({});
+  // « Fichier » questions whose file is still being sent: not yet an answer.
+  const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const busy = Object.values(uploading).some(Boolean);
   const missing = questions.some(
     (q) => q.required && !(values[q.id] ?? "").trim(),
   );
@@ -100,9 +107,11 @@ export function ApplyConfirmDrawer({
             />
             {questions.length > 0 && (
               <Questions
+                jobOfferId={jobOfferId}
                 questions={questions}
                 values={values}
                 onChange={(id, v) => setValues((s) => ({ ...s, [id]: v }))}
+                onUploading={(id, on) => setUploading((s) => ({ ...s, [id]: on }))}
               />
             )}
             <dl className="space-y-2 rounded-xl bg-card p-3 text-left text-sm shadow-soft">
@@ -169,7 +178,7 @@ export function ApplyConfirmDrawer({
           <DrawerFooter>
             <Button
               className="bg-whatsapp text-white hover:bg-whatsapp active:bg-whatsapp-dark"
-              disabled={isPending || detail.isLoading || missing}
+              disabled={isPending || detail.isLoading || missing || busy}
               onClick={() => onConfirm(answers, cv)}
             >
               {isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
@@ -252,13 +261,17 @@ function CvPicker({
 
 /** The employer's questions: Oui / Non and choices as pills, a short text otherwise. */
 function Questions({
+  jobOfferId,
   questions,
   values,
   onChange,
+  onUploading,
 }: Readonly<{
+  jobOfferId: string;
   questions: ApplyQuestion[];
   values: Record<string, string>;
   onChange: (id: string, value: string) => void;
+  onUploading: (id: string, on: boolean) => void;
 }>) {
   return (
     <div className="space-y-3 rounded-xl bg-card p-3 text-left shadow-soft">
@@ -285,7 +298,14 @@ function Questions({
                 </span>
               )}
             </legend>
-            {q.kind === "SHORT_TEXT" || q.kind === "LONG_TEXT" ? (
+            {q.kind === "FILE" ? (
+              <FileAnswer
+                jobOfferId={jobOfferId}
+                value={value}
+                onChange={(v) => onChange(q.id, v)}
+                onUploading={(on) => onUploading(q.id, on)}
+              />
+            ) : q.kind === "SHORT_TEXT" || q.kind === "LONG_TEXT" ? (
               <textarea
                 value={value}
                 onChange={(e) => onChange(q.id, e.target.value)}
@@ -326,6 +346,108 @@ function Questions({
           </fieldset>
         );
       })}
+    </div>
+  );
+}
+
+/** Up to 10 MB: a diploma, a letter, a photo of a certificate. */
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const FILE_ACCEPT =
+  ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp";
+
+/**
+ * A « Fichier » question: the file is sent as soon as it is picked, and its
+ * answer (`<id>:<name>`) goes with the application.
+ */
+function FileAnswer({
+  jobOfferId,
+  value,
+  onChange,
+  onUploading,
+}: Readonly<{
+  jobOfferId: string;
+  value: string;
+  onChange: (value: string) => void;
+  onUploading: (on: boolean) => void;
+}>) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  // The name the candidate gave the file, after the id.
+  const name = value ? value.slice(value.indexOf(":") + 1) : "";
+
+  async function pick(file: File | undefined) {
+    if (!file) return;
+    if (file.size > MAX_FILE_BYTES) {
+      setError("Ce fichier dépasse 10 Mo.");
+      return;
+    }
+    setError("");
+    setPending(true);
+    onUploading(true);
+    try {
+      const sent = await uploadAnswerFile(jobOfferId, file);
+      onChange(sent.value);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Le fichier n'a pas pu être envoyé. Réessayez.",
+      );
+    } finally {
+      setPending(false);
+      onUploading(false);
+    }
+  }
+
+  if (name) {
+    return (
+      <div className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2">
+        <Paperclip className="size-4 shrink-0 text-muted-foreground" />
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">{name}</span>
+        <button
+          type="button"
+          aria-label="Retirer ce fichier"
+          onClick={() => onChange("")}
+          className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <X className="size-4" />
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-1">
+      <label
+        className={cn(
+          "flex cursor-pointer items-center gap-2 rounded-lg border border-dashed bg-background px-3 py-2.5 text-sm hover:bg-muted",
+          pending && "pointer-events-none opacity-60",
+        )}
+      >
+        {pending ? (
+          <Loader2 className="size-4 shrink-0 animate-spin" />
+        ) : (
+          <Paperclip className="size-4 shrink-0" />
+        )}
+        <span className="min-w-0">
+          <span className="block font-medium">
+            {pending ? "Envoi du fichier…" : "Joindre un fichier"}
+          </span>
+          <span className="block text-xs text-muted-foreground">
+            PDF, Word ou photo, 10 Mo au plus
+          </span>
+        </span>
+        <input
+          type="file"
+          accept={FILE_ACCEPT}
+          className="sr-only"
+          disabled={pending}
+          onChange={(e) => {
+            void pick(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }
