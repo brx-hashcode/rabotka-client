@@ -151,6 +151,7 @@ Nous ne recourons qu'à des prestataires reconnus, liés par des engagements con
 
 - **Compte et profil** : pendant toute la durée de vie de votre compte.
 - **Pièces d'identité** : pendant la durée de vie du compte, la vérification devant pouvoir être justifiée.
+- **CV et fichiers joints à une candidature auprès d'une entreprise** : tant que l'offre reçoit des candidatures, puis jusqu'à ce que l'entreprise les supprime, et au plus tard **24 mois** après la clôture de l'offre. « Mon CV » reste le vôtre : vous pouvez le remplacer ou le retirer à tout moment.
 - **Journal de remise des messages WhatsApp** : **180 jours**, puis suppression automatique.
 - **Paiements, factures et pénalités** : pendant la durée exigée par les obligations comptables et fiscales, même après la fermeture du compte.
 - **Journaux techniques de sécurité** : le temps nécessaire à la détection et à l'analyse des incidents.
