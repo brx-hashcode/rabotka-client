@@ -229,7 +229,7 @@ export type CreateJobOfferPayload = {
   city?: string;
   quantity: number;
   amount?: number;
-  payment_flow?: "TASK" | "HOURLY" | "DAILY" | "MONTHLY";
+  payment_flow?: "TASK" | "HOURLY" | "DAILY" | "MONTHLY" | "YEARLY";
   note?: string;
   category_id?: string;
 };

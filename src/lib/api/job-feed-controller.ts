@@ -88,7 +88,7 @@ export type JobFeedItem = {
 };
 
 export type JobSearchSort = "recent" | "soon" | "amount_desc";
-export type JobPaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY";
+export type JobPaymentFlow = "TASK" | "HOURLY" | "DAILY" | "MONTHLY" | "YEARLY";
 
 export type JobSearchParams = {
   q?: string;

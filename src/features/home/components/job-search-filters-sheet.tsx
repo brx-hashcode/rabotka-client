@@ -45,6 +45,7 @@ const FLOW_OPTIONS: { label: string; value: JobPaymentFlow | null }[] = [
   { label: "Heure", value: "HOURLY" },
   { label: "Jour", value: "DAILY" },
   { label: "Mois", value: "MONTHLY" },
+  { label: "An", value: "YEARLY" },
 ];
 
 /**
@@ -58,6 +59,7 @@ const AMOUNT_PRESETS: Record<JobPaymentFlow, number[]> = {
   HOURLY: [1000, 2500, 5000],
   DAILY: [5000, 10000, 25000],
   MONTHLY: [50000, 100000, 250000],
+  YEARLY: [600000, 1200000, 3000000],
 };
 
 const DATE_OPTIONS: { label: string; value: JobDatePreset }[] = [
