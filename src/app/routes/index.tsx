@@ -56,6 +56,8 @@ const OnboardingError = lazy(() => import("@/pages/onboarding-error"));
 
 const Applications = lazy(() => import("@/pages/applications"));
 const WorkerMissionDetail = lazy(() => import("@/pages/worker-mission-detail"));
+const InterviewPage = lazy(() => import("@/pages/interview"));
+const InterviewCall = lazy(() => import("@/pages/interview-call"));
 const WorkerApplications = lazy(() => import("@/pages/worker-applications"));
 const WorkerMissionPayment = lazy(
   () => import("@/pages/worker-mission-payment"),
@@ -148,6 +150,30 @@ export function AppRoutes() {
             <AuthGuard>
               <AppShell>
                 <WorkerMissionDetail />
+              </AppShell>
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/* The interview's call, full screen inside the app: no shell, no tabs. */}
+      <Route
+        path="/entretiens/:id/visio"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <InterviewCall />
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/* An interview a business proposed: « Entretien proposé » opens it. */}
+      <Route
+        path="/entretiens/:id"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell>
+                <InterviewPage />
               </AppShell>
             </AuthGuard>
           </Suspense>

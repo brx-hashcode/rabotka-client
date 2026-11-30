@@ -7,6 +7,7 @@ import {
   isMissionNotStarted,
 } from "@/lib/employment-type";
 import { useNavigate, useParams } from "react-router";
+import { ApplicationInterviews } from "@/features/interview/application-interviews";
 import {
   Calendar,
   Coins,
@@ -171,6 +172,9 @@ export default function WorkerMissionDetail() {
 
       {!isLoading && mission && (
         <div className="space-y-4 px-4 py-4">
+          {/* An interview the business proposed: what to answer first. */}
+          <ApplicationInterviews applicationId={id} />
+
           {/* Title + status */}
           <div className="rounded-xl bg-card p-4 shadow-soft">
             <div className="flex items-start justify-between gap-3">
