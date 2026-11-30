@@ -50,7 +50,7 @@ import {
   jobOfferSchema,
   type AmountRules,
   type CreateJobOfferFormData,
-  PAYMENT_FLOW_VALUES,
+  allowedPaymentFlows,
   PAYMENT_FLOW_LABELS,
 } from "@/lib/validations/job-offer";
 
@@ -380,7 +380,16 @@ export function JobOfferForm({
                           label: EMPLOYMENT_TYPE_LABELS[value],
                         }))}
                         value={field.value}
-                        onValueChange={field.onChange}
+                        onValueChange={(next) => {
+                          field.onChange(next);
+                          const flow = form.getValues("paymentFlow");
+                          if (
+                            flow &&
+                            !allowedPaymentFlows(next).includes(flow)
+                          ) {
+                            form.setValue("paymentFlow", "");
+                          }
+                        }}
                         disabled={isPending}
                       />
                     </FormControl>
@@ -616,7 +625,7 @@ export function JobOfferForm({
                     <FormControl>
                       {/* Optional: the first option, « Aucun », clears it. */}
                       <NativeSelect
-                        options={PAYMENT_FLOW_VALUES.map((value) => ({
+                        options={allowedPaymentFlows(employmentType).map((value) => ({
                           value,
                           label: PAYMENT_FLOW_LABELS[value],
                         }))}

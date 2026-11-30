@@ -5,7 +5,7 @@ import { formatMoney } from "@/lib/money";
 
 // TASK first: a fixed price for the whole job is how most missions are paid,
 // and the time-based three left that employer nothing true to pick.
-export const PAYMENT_FLOW_VALUES = ["TASK", "HOURLY", "DAILY", "MONTHLY"] as const;
+export const PAYMENT_FLOW_VALUES = ["TASK", "HOURLY", "DAILY", "MONTHLY", "YEARLY"] as const;
 export type PaymentFlowValue = (typeof PAYMENT_FLOW_VALUES)[number];
 
 export const PAYMENT_FLOW_LABELS: Record<PaymentFlowValue, string> = {
@@ -13,7 +13,20 @@ export const PAYMENT_FLOW_LABELS: Record<PaymentFlowValue, string> = {
   HOURLY: "PAR HEURE",
   DAILY: "PAR JOUR",
   MONTHLY: "PAR MOIS",
+  YEARLY: "PAR AN",
 };
+
+/**
+ * Mirrors the backend rule: a MISSION is paid per task, hour, day or month;
+ * any other type (a contract) is paid per month or per year only.
+ */
+export function allowedPaymentFlows(
+  employmentType?: string,
+): readonly PaymentFlowValue[] {
+  return !employmentType || employmentType === "MISSION"
+    ? ["TASK", "HOURLY", "DAILY", "MONTHLY"]
+    : ["MONTHLY", "YEARLY"];
+}
 
 // The date only has to be still to come — mirrors the backend rule
 // (MIN_HOURS_FROM_NOW in job-offer.constants.ts): an urgent mission may start,
@@ -120,6 +133,16 @@ export function jobOfferSchema(options?: {
    * blocked by a location it will never have.
    */
   .superRefine((data, ctx) => {
+    if (
+      data.paymentFlow &&
+      !allowedPaymentFlows(data.employmentType).includes(data.paymentFlow)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["paymentFlow"],
+        message: "Ce type de rémunération n'est pas disponible pour ce contrat",
+      });
+    }
     // Every type needs this date — it is the day the offer stops being open.
     // Only what it *means* changes: the day of the work on a MISSION, the
     // application deadline on the rest. Checked here rather than on the field
