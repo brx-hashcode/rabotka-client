@@ -1,7 +1,6 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import * as RPNInput from "react-phone-number-input";
-import flags from "react-phone-number-input/flags";
 import fr from "react-phone-number-input/locale/fr.json";
 
 import { Input } from "@/components/ui/input";
@@ -136,14 +135,25 @@ const CountrySelect = ({
   </div>
 );
 
-const FlagComponent = ({ country, countryName }: RPNInput.FlagProps) => {
-  const Flag = flags[country];
-
-  return (
-    <span className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
-      {Flag && <Flag title={countryName} />}
-    </span>
+/** A country's flag as an emoji: its two letters as regional indicators. */
+function flagEmoji(country: string): string {
+  return String.fromCodePoint(
+    ...[...country.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65),
   );
-};
+}
+
+/**
+ * The selected country's flag — an emoji, not artwork: the field shows one
+ * flag, and the SVG set it used to import carried all of them (228 KB of
+ * code on the login and sign-up pages).
+ */
+const FlagComponent = ({ country, countryName }: RPNInput.FlagProps) =>
+  country ? (
+    <span role="img" aria-label={countryName} className="text-lg leading-none">
+      {flagEmoji(country)}
+    </span>
+  ) : (
+    <span className="flex h-4 w-6 rounded-sm bg-foreground/20" />
+  );
 
 export { PhoneInput };

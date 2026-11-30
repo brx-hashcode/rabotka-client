@@ -98,10 +98,22 @@ export function initAnalytics(): void {
     page_location: window.location.origin,
   });
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
-  document.head.appendChild(script);
+  // The library (~180 KB) once the first screen is up: fetched at
+  // once, it took bandwidth from the screen being opened on a slow
+  // connection. Nothing is lost — the commands above, and every page view
+  // until it arrives, wait in dataLayer, as with Google's own snippet.
+  whenIdleAfterLoad(() => {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
+    document.head.appendChild(script);
+  });
+}
+
+/** After the first screen (index.html's `rabotkaAfterFirstScreen`). */
+function whenIdleAfterLoad(run: () => void): void {
+  if (globalThis.rabotkaAfterFirstScreen) globalThis.rabotkaAfterFirstScreen(run);
+  else setTimeout(run, 3_000);
 }
 
 /**

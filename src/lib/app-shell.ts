@@ -40,6 +40,20 @@ export function applyUpdate(): void {
   waiting.postMessage({ type: "SKIP_WAITING" });
 }
 
+/**
+ * Registers the offline copy once the first screen is up (index.html's
+ * `rabotkaAfterFirstScreen`). Installing it downloads the whole app (every
+ * screen's code); started at boot, that competed with the screen being
+ * opened — on a first visit over a slow connection, the page's own code and
+ * data waited behind it.
+ */
+export function registerAppShellWhenIdle(): void {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  const register = () => void registerAppShell();
+  if (globalThis.rabotkaAfterFirstScreen) globalThis.rabotkaAfterFirstScreen(register);
+  else setTimeout(register, 5_000);
+}
+
 export async function registerAppShell(): Promise<void> {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   try {

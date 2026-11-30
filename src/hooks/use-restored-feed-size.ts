@@ -39,6 +39,11 @@ export function useRestoredFeedSize(
   return [size, setSize, reset];
 }
 
+/** The size a feed will open at: what `useRestoredFeedSize` starts from. */
+export function restoredFeedSize(key: string, fallback: number): number {
+  return read(key, fallback);
+}
+
 function read(key: string, fallback: number): number {
   try {
     const raw = globalThis.sessionStorage?.getItem(key);

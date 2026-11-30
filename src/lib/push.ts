@@ -111,6 +111,11 @@ export async function disablePush(): Promise<void> {
  */
 let synced: Promise<void> | null = null;
 
+/** After a switch to the person's other account: register this phone for it. */
+export function resetPushSync(): void {
+  synced = null;
+}
+
 export function syncPush(): Promise<void> {
   if (!supported() || Notification.permission !== "granted") return Promise.resolve();
   // Once per page load: React's dev double effects (and remounts) must not

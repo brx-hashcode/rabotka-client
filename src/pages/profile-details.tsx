@@ -9,6 +9,7 @@ import {
   Phone,
   Shield,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 
 import { Seo } from "@/hooks/use-seo";
@@ -112,6 +113,7 @@ export default function ProfileDetails() {
                   value={penaltiesLabel(profile)}
                 />
               )}
+              <LinkedAccountRow profile={profile} />
               {kycBlocked && kycReason && (
                 <div className="p-4">
                   <KycNotice reason={kycReason} />
@@ -156,6 +158,41 @@ function Section({
       </h2>
       <div className="overflow-hidden rounded-xl bg-card">{children}</div>
     </section>
+  );
+}
+
+/**
+ * The other account on the same number (worker ⇄ employer): which it is and
+ * where its verification stands, or the way to add it. The switch itself is
+ * on the Profil hub.
+ */
+function LinkedAccountRow({ profile }: Readonly<{ profile: ProfileMeResponse }>) {
+  const linked = profile.linkedAccounts?.[0];
+  const typeLabel = (t: "WORKER" | "EMPLOYER") =>
+    t === "WORKER" ? "Travailleur" : "Employeur";
+  if (linked) {
+    return (
+      <Link to="/profile" className="block">
+        <InfoRow
+          icon={Users}
+          label="Compte lié"
+          value={`${typeLabel(linked.profileType)} — ${verificationLabel(linked.verificationStatus).toLowerCase()}`}
+        />
+      </Link>
+    );
+  }
+  if (!profile.canAddAccountType) return null;
+  return (
+    <Link
+      to={`/profile/ajouter-compte?type=${profile.canAddAccountType}`}
+      className="block"
+    >
+      <InfoRow
+        icon={Users}
+        label="Compte lié"
+        value={`Ajouter un compte ${typeLabel(profile.canAddAccountType).toLowerCase()}`}
+      />
+    </Link>
   );
 }
 

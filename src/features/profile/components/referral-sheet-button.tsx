@@ -5,7 +5,6 @@ import {
   Copy,
   Check,
   Share2,
-  Link2,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -26,15 +25,10 @@ import { referralContent as content } from "@/content/profile";
 /** How long a "copied" confirmation stays up. */
 const COPIED_FEEDBACK_MS = 2000;
 
-type CopyTarget = "code" | "link" | null;
+type CopyTarget = "code" | null;
 
 function referralLink(code: string): string {
   return `${globalThis.location.origin}/?ref=${code}`;
-}
-
-/** The link without its scheme — what a person would read aloud or recognise. */
-function displayLink(code: string): string {
-  return referralLink(code).replace(/^https?:\/\//, "");
 }
 
 function Step({
@@ -58,9 +52,9 @@ function Step({
 /**
  * The user's parrainage code, and the ways to hand it to someone.
  *
- * One share action, backed by `navigator.share` — see `share` below. Copy is
- * the fallback that always works, on both the code and the link, because a
- * clipboard write is the only path that survives a blocked share sheet.
+ * One share action, backed by `navigator.share` — see `share` below. Tapping
+ * the code copies it: the fallback that always works, because a clipboard
+ * write is the only path that survives a blocked share sheet.
  */
 export const ReferralSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -206,23 +200,6 @@ export const ReferralSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
                       {content.tapToCopy}
                     </>
                   )}
-                </span>
-              </button>
-
-              {/* The link, as an action rather than as the raw URL that used
-                  to sit at the bottom of the sheet — nobody can use a string
-                  they cannot tap, and the scheme is noise to everyone. */}
-              <button
-                type="button"
-                onClick={() => copy(referralLink(data.code), "link")}
-                className="bg-card shadow-soft flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition-opacity active:opacity-80"
-              >
-                <Link2 className="text-muted-foreground size-4 shrink-0" />
-                <span className="text-muted-foreground min-w-0 flex-1 truncate text-xs">
-                  {displayLink(data.code)}
-                </span>
-                <span className="text-whatsapp shrink-0 text-xs font-medium">
-                  {copied === "link" ? content.linkCopied : content.copyLink}
                 </span>
               </button>
 

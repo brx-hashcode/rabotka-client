@@ -114,6 +114,34 @@ export type ProfileMeResponse = {
   ratingCount?: number;
   /** The public portfolio's slug (`/p/:slug`); null until one is minted. */
   portfolioSlug?: string | null;
+  /**
+   * The person's other account on the same WhatsApp number (at most one
+   * worker and one employer): empty, or that one. Absent from an older API.
+   */
+  linkedAccounts?: LinkedAccount[];
+  /** The account type the person may still add, or null. */
+  canAddAccountType?: AccountType | null;
+};
+
+export type AccountType = "WORKER" | "EMPLOYER";
+
+export type LinkedAccount = {
+  id: string;
+  profileType: AccountType;
+  status: ProfileMeResponse["status"];
+  verificationStatus: VerificationStatus;
+  /** Each account keeps its own name and photo. */
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+};
+
+export type AddAccountPayload = {
+  profileType: AccountType;
+  description?: string;
+  categoryIds?: string[];
+  /** The current photo (default) or none; a different one is uploaded after. */
+  avatar?: "SAME" | "NONE";
 };
 
 export type UpdateProfilePayload = {
@@ -487,6 +515,23 @@ class ProfileController extends RabotkaBaseController {
    * Sends the uploaded set for verification: after signing up without it, or
    * after a rejection. The profile becomes PENDING.
    */
+  /**
+   * Adds the other account type on the same number. Names, number, photo,
+   * verification and identity documents are the current account's.
+   */
+  async addAccount(
+    payload: AddAccountPayload,
+  ): Promise<{ id: string; profileType: AccountType }> {
+    try {
+      return await this.post<{ id: string; profileType: AccountType }>(
+        "/profile/me/accounts",
+        payload as unknown as Record<string, unknown>,
+      );
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
   async submitMyKyc(
     payload: SubmitKycPayload,
   ): Promise<{ verificationStatus: VerificationStatus }> {
@@ -494,6 +539,23 @@ class ProfileController extends RabotkaBaseController {
       return await this.post<{ verificationStatus: VerificationStatus }>(
         "/profile/me/kyc",
         payload as unknown as Record<string, unknown>,
+      );
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
+  /** The photo of the person's other account, from the account in use. */
+  async updateLinkedAccountAvatar(
+    accountId: string,
+    file: File,
+  ): Promise<UpdateAvatarResponse> {
+    try {
+      const formData = new FormData();
+      formData.append("avatar", file);
+      return await this.post<UpdateAvatarResponse>(
+        `/profile/me/accounts/${encodeURIComponent(accountId)}/avatar`,
+        formData,
       );
     } catch (error) {
       this.handleError(error);
@@ -599,6 +661,7 @@ export const {
   payPenaltiesWithWallet,
   payPenaltiesWithMobile,
   updateAvatar,
+  updateLinkedAccountAvatar,
   updateProfile,
   requestPhoneChange,
   confirmPhoneChange,
@@ -606,6 +669,7 @@ export const {
   uploadKycFile,
   uploadMyKycFile,
   submitMyKyc,
+  addAccount,
   sendSignupOtp,
   verifySignupOtp,
   reportSignupProgress,

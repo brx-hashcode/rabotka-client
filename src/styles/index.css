@@ -566,3 +566,11 @@
   mask-size: 120px 120px;
   opacity: 0.55;
 }
+
+/* A switch of account (worker ⇄ employer) cross-fades the whole app — see
+   lib/account-switch. Shorter and softer than the browser's default. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease-out;
+}

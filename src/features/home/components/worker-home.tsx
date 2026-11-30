@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { HOME_FEED_LIMIT, HOME_FEED_SIZE_KEY } from "../home-data";
 import { useRestoredFeedSize } from "@/hooks/use-restored-feed-size";
 import { useNavigate } from "react-router";
 import {
@@ -30,7 +31,7 @@ import { useFeedSlots } from "@/features/sponsored/use-feed-slots";
 import { cn } from "@/lib/utils";
 import { quotaResetLabel } from "@/lib/apply-button";
 
-const INITIAL_LIMIT = 10;
+const INITIAL_LIMIT = HOME_FEED_LIMIT;
 const PAGE_STEP = 5;
 const SKELETON_KEYS = ["s1", "s2", "s3"];
 
@@ -73,7 +74,7 @@ export function WorkerHome() {
   const navigate = useNavigate();
   const { data: profile } = useProfileMe();
   const [limit, setLimit, resetLimit] = useRestoredFeedSize(
-    "feed:worker-home",
+    HOME_FEED_SIZE_KEY.WORKER,
     INITIAL_LIMIT,
   );
   const [categoryId, setCategoryId] = useState<string | null>(null);
