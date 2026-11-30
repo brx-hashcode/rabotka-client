@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { StartupScreen } from "@/components/common/startup-screen";
 import { useQueryClient } from "@tanstack/react-query";
 import { exchangeWhatsAppSession } from "@/lib/api/auth-controller";
 
@@ -18,13 +19,6 @@ function stripSessionParam(): void {
   );
 }
 
-function LoadingScreen() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-    </div>
-  );
-}
 
 /**
  * Signs the user in from a WhatsApp link before the app renders.
@@ -76,7 +70,9 @@ export function SessionLinkProvider({
     };
   }, [pending, queryClient]);
 
-  if (pending) return <LoadingScreen />;
+  // The same as the page's first paint: its skeleton or the logo, not a
+  // spinner after it.
+  if (pending) return <StartupScreen path={globalThis.location.pathname} />;
 
   return <>{children}</>;
 }

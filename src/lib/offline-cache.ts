@@ -1,5 +1,11 @@
-import { dehydrate, hydrate, type Query, type QueryClient } from "@tanstack/react-query";
-import { del, get, set } from "idb-keyval";
+import {
+  dehydrate,
+  hydrate,
+  type DehydratedState,
+  type Query,
+  type QueryClient,
+} from "@tanstack/react-query";
+import { del, get, keys, set } from "idb-keyval";
 import { isUnauthorized } from "@/lib/api/errors";
 
 /**
@@ -12,9 +18,11 @@ import { isUnauthorized } from "@/lib/api/errors";
  * one slip through. On top of the list, phone and e-mail fields are stripped
  * from everything except the person's own profile.
  *
- * One account per phone at a time: the record carries the profile it belongs
- * to, and it is dropped on logout, when another profile signs in, after
- * MAX_AGE, and when CACHE_SCHEMA changes.
+ * One person per phone at a time: the record carries the profile it belongs
+ * to, and it is dropped on logout, when another person signs in, after
+ * MAX_AGE, and when CACHE_SCHEMA changes. A person with a worker and an
+ * employer account on the same number keeps a copy for each (see « Linked
+ * accounts » below), so switching opens on data instead of loaders.
  */
 
 const STORAGE_KEY = "rabotka:query-cache";
@@ -106,9 +114,17 @@ export function isUsable(record: StoredCache | undefined, now = Date.now()): boo
   );
 }
 
+type MeLike = { id?: string; linkedAccounts?: readonly { id: string }[] };
+
 function profileIdOf(client: QueryClient): string | null {
-  const me = client.getQueryData<{ id?: string }>(["profile", "me"]);
+  const me = client.getQueryData<MeLike>(["profile", "me"]);
   return me?.id ?? null;
+}
+
+/** Whether `otherId` is the signed-in person's other account. */
+function isLinkedTo(client: QueryClient, otherId: string): boolean {
+  const me = client.getQueryData<MeLike>(["profile", "me"]);
+  return !!me?.linkedAccounts?.some((a) => a.id === otherId);
 }
 
 /** What would be written now. Exported for the tests that pin what is stored. */
@@ -161,7 +177,91 @@ export async function restoreQueryCache(client: QueryClient): Promise<void> {
 /** Forget the stored data — on logout, or when another account signs in. */
 export async function clearQueryCache(): Promise<void> {
   restoredAt = null;
-  await del(STORAGE_KEY).catch(() => undefined);
+  warmAccounts.clear();
+  try {
+    await del(STORAGE_KEY);
+  } catch {
+    // IndexedDB unavailable (private mode, some in-app browsers) — it can
+    // throw before returning a promise: nothing was stored either.
+  }
+  await forgetStoredAccounts();
+}
+
+/** Live data on screen again: no « données du … » line. */
+export function forgetRestoredAt(): void {
+  restoredAt = null;
+}
+
+// ── Linked accounts ────────────────────────────────────────────────────────
+//
+// Worker ⇄ employer on the same number. Leaving an account keeps its data:
+// in memory, whole, for this page load (switching back is instant), and in
+// IndexedDB under the same allow-list and contact stripping as the main
+// record (switching is warm after a restart too). Entering an account is
+// only ever done after the server agreed it is the same person's, and
+// logout or another person signing in drops every copy.
+
+const ACCOUNT_KEY_PREFIX = "rabotka:query-cache:account:";
+const warmAccounts = new Map<string, DehydratedState>();
+
+/**
+ * Writes the stored copy now rather than a beat after the last change. A
+ * switch of account calls it: the debounced save only lands once the new
+ * account's refetches settle, and a reload in between would open on the
+ * account just left.
+ */
+export function saveQueryCacheNow(client: QueryClient): void {
+  const record = snapshot(client);
+  if (!record.profileId) return;
+  try {
+    void set(STORAGE_KEY, record).catch(() => undefined);
+  } catch {
+    // IndexedDB unavailable: nothing is stored, as on any other save.
+  }
+}
+
+/** Keeps the signed-in account's data before leaving it. */
+export function saveAccountCache(client: QueryClient): void {
+  const record = snapshot(client);
+  if (!record.profileId) return;
+  warmAccounts.set(
+    record.profileId,
+    dehydrate(client, {
+      shouldDehydrateQuery: (q: Query) => q.state.status === "success",
+    }),
+  );
+  try {
+    void set(ACCOUNT_KEY_PREFIX + record.profileId, record).catch(() => undefined);
+  } catch {
+    // IndexedDB unavailable: the copy in memory still serves this page load.
+  }
+}
+
+/** The data last seen on `profileId`, or null: memory first, then IndexedDB. */
+export async function loadAccountCache(
+  profileId: string,
+): Promise<DehydratedState | null> {
+  const warm = warmAccounts.get(profileId);
+  if (warm) return warm;
+  try {
+    const record = await get<StoredCache>(ACCOUNT_KEY_PREFIX + profileId);
+    return record && isUsable(record) && record.profileId === profileId
+      ? record.state
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+async function forgetStoredAccounts(): Promise<void> {
+  try {
+    const stored = (await keys()).filter(
+      (k) => typeof k === "string" && k.startsWith(ACCOUNT_KEY_PREFIX),
+    );
+    await Promise.all(stored.map((k) => del(k)));
+  } catch {
+    // IndexedDB unavailable: nothing was stored either.
+  }
 }
 
 /**
@@ -182,8 +282,14 @@ export function persistQueryCache(client: QueryClient): () => void {
       return;
     }
     const current = profileIdOf(client);
-    // Another account on this phone: nothing of the previous one may remain.
-    if (lastProfile && current && current !== lastProfile) {
+    // Another person on this phone: nothing of the previous one may remain.
+    // The same person's other account (a switch) keeps its copy.
+    if (
+      lastProfile &&
+      current &&
+      current !== lastProfile &&
+      !isLinkedTo(client, lastProfile)
+    ) {
       void clearQueryCache();
     }
     lastProfile = current ?? lastProfile;

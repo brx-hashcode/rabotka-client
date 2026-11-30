@@ -63,6 +63,23 @@ export class AuthController extends RabotkaBaseController {
     await this.post<void>("/auth/whatsapp/session", { code });
   }
 
+  /**
+   * Moves the session to the person's other account (worker ⇄ employer on
+   * the same number): a new session cookie for it.
+   */
+  async switchProfile(
+    profileId: string,
+  ): Promise<{ profileId: string; profileType: "WORKER" | "EMPLOYER" }> {
+    try {
+      return await this.post<{
+        profileId: string;
+        profileType: "WORKER" | "EMPLOYER";
+      }>("/auth/switch-profile", { profileId });
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
   async logout(): Promise<{ success: boolean }> {
     try {
       return await this.post<{ success: boolean }>("/auth/logout");
@@ -72,7 +89,8 @@ export class AuthController extends RabotkaBaseController {
   }
 }
 
-export const { sendOTP, verifyOTP, resendOTP, logout } = new AuthController();
+export const { sendOTP, verifyOTP, resendOTP, logout, switchProfile } =
+  new AuthController();
 
 const authController = new AuthController();
 export const exchangeWhatsAppSession =

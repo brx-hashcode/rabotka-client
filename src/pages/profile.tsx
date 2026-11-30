@@ -26,6 +26,11 @@ import {
   type ChecklistStep,
 } from "@/features/portfolio/profile-checklist";
 import { SupportContactButton } from "@/features/support";
+import {
+  AccountSwitch,
+  AccountTypeTag,
+} from "@/features/profile/components/account-switch";
+import { hasAccountSwitch } from "@/features/profile/account-switch-state";
 import type { ProfileMeResponse } from "@/lib/api/profile-controller";
 import { cn, formatAmount } from "@/lib/utils";
 import { useProfileCv } from "@/hooks/use-profile-cv";
@@ -97,11 +102,19 @@ export default function Profile() {
           <EditProfileSheetButton profile={profile} inline openSignal={editSignal} />
         }
         footer={
-          // Only when it needs saying: « Actif » is the normal case.
-          profile.status === "ACTIVE" ? null : (
-            <AccountStatusBadge status={profile.status} />
-          )
+          // The account in use (worker ⇄ employer on the same number), and
+          // the status only when it needs saying: « Actif » is the normal case.
+          hasAccountSwitch(profile) || profile.status !== "ACTIVE" ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {hasAccountSwitch(profile) && <AccountTypeTag profile={profile} />}
+              {profile.status !== "ACTIVE" && (
+                <AccountStatusBadge status={profile.status} />
+              )}
+            </div>
+          ) : null
         }
+        // The other account on the same number, one tap away (or to add).
+        below={<AccountSwitch profile={profile} />}
       />
 
       {/* The three numbers, each a way into what it counts. */}

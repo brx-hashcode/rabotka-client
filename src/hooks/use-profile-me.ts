@@ -14,9 +14,12 @@ import { isUnauthorized } from "@/lib/api/errors";
  * A genuine 401 still resolves immediately, with no retries and no delay, so
  * signed-out visitors reach the login form as fast as they did before.
  */
+/** The signed-in profile's query, shared with the boot's early request. */
+export const PROFILE_ME_KEY = ["profile", "me"] as const;
+
 export function useProfileMe() {
   return useQuery({
-    queryKey: ["profile", "me"],
+    queryKey: PROFILE_ME_KEY,
     queryFn: getMeRaw,
     retry: (failureCount, error) =>
       !isUnauthorized(error) && failureCount < 2,

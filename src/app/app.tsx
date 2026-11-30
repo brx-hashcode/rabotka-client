@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { BrowserRouter, useLocation } from "react-router";
+import { Fragment, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { BrowserRouter, Navigate, useLocation } from "react-router";
 import { Providers } from "./providers";
 import { AppRoutes } from "./routes";
 import {
@@ -8,6 +8,12 @@ import {
 } from "@/components/common/error-boundary";
 import { usePageTracking } from "@/lib/analytics/use-page-tracking";
 import { useReferralCapture } from "@/hooks/use-referral-capture";
+import { useFollowAccountSwitch } from "@/hooks/use-switch-account";
+import {
+  accountScope,
+  landedOnAccount,
+  subscribeAccountEpoch,
+} from "@/lib/account-switch";
 
 /** How long the app must run cleanly before the reload guard is released. */
 const GUARD_RESET_DELAY_MS = 10_000;
@@ -63,6 +69,30 @@ function RouteErrorBoundary({ children }: Readonly<{ children: ReactNode }>) {
   return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
 }
 
+/**
+ * Everything under it belongs to the account signed in: a switch to the
+ * person's other account (worker ⇄ employer) remounts it, so screens,
+ * effects and sockets start over as that account — without reloading the
+ * page, and on the data already in the cache (see lib/account-switch).
+ */
+function AccountScope({ children }: Readonly<{ children: ReactNode }>) {
+  const { epoch, landing } = useSyncExternalStore(subscribeAccountEpoch, accountScope);
+  const { pathname } = useLocation();
+  const arrived = !landing || pathname === landing;
+  useEffect(() => {
+    if (landing && arrived) landedOnAccount();
+  }, [landing, arrived]);
+  // Nothing of the page the switch was made from mounts as the new account.
+  if (!arrived) return <Navigate to={landing} replace />;
+  return <Fragment key={epoch}>{children}</Fragment>;
+}
+
+/** Another tab switched account: this one follows. Mounted once. */
+function AccountSwitchFollower() {
+  useFollowAccountSwitch();
+  return null;
+}
+
 /*
  * The boundary sits inside Providers and around the router: a failed lazy
  * chunk (every route is lazy, and a deploy renames them) would otherwise
@@ -75,9 +105,12 @@ const App = () => (
         <ChunkGuardReset />
         <AnalyticsTracker />
         <ReferralCapture />
-        <RouteErrorBoundary>
-          <AppRoutes />
-        </RouteErrorBoundary>
+        <AccountSwitchFollower />
+        <AccountScope>
+          <RouteErrorBoundary>
+            <AppRoutes />
+          </RouteErrorBoundary>
+        </AccountScope>
       </BrowserRouter>
     </ErrorBoundary>
   </Providers>

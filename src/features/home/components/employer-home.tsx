@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { HOME_FEED_LIMIT, HOME_FEED_SIZE_KEY } from "../home-data";
 import { useRestoredFeedSize } from "@/hooks/use-restored-feed-size";
 import { useNavigate } from "react-router";
 import {
@@ -28,7 +29,7 @@ import { KycNotice } from "@/features/kyc";
 import { NotificationBell } from "@/features/notifications";
 import { useProfileMe } from "@/hooks/use-profile-me";
 
-const INITIAL_LIMIT = 10;
+const INITIAL_LIMIT = HOME_FEED_LIMIT;
 const PAGE_STEP = 5;
 const SKELETON_KEYS = ["s1", "s2", "s3"];
 
@@ -40,7 +41,7 @@ export function EmployerHome() {
   const { data: profile } = useProfileMe();
   // Remembered across a worker-detail round trip: see `useRestoredFeedSize`.
   const [limit, setLimit] = useRestoredFeedSize(
-    "feed:employer-home",
+    HOME_FEED_SIZE_KEY.EMPLOYER,
     INITIAL_LIMIT,
   );
   const { data: workers, isLoading, isFetching } = useWorkerFeed(limit);

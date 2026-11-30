@@ -19,6 +19,8 @@ type Props = {
   action?: React.ReactNode;
   /** Under the trust line — e.g. an account status that is not « actif ». */
   footer?: React.ReactNode;
+  /** Inside the card, under the whole row — e.g. the person's other account. */
+  below?: React.ReactNode;
 };
 
 /**
@@ -42,6 +44,7 @@ export function ProfileIdentity({
   verified = false,
   action,
   footer,
+  below,
 }: Readonly<Props>) {
   const avatar = (
     <>
@@ -64,65 +67,68 @@ export function ProfileIdentity({
 
   return (
     // In a soft card, so the identity reads as one block above the work.
-    <section className="flex items-center gap-4 rounded-xl bg-card p-4 shadow-soft">
-      {onAvatarClick ? (
-        <button
-          type="button"
-          onClick={onAvatarClick}
-          aria-label={avatarUrl ? "Ma photo" : "Ajouter une photo de profil"}
-          className="relative shrink-0"
-        >
-          {avatar}
-        </button>
-      ) : (
-        <div className="relative shrink-0">{avatar}</div>
-      )}
-
-      <div className="min-w-0 flex-1 space-y-1">
-        {/* One line, the tick right after the name. The action beside it is
-            a small icon, so a full name fits; only a very long one ellipsizes. */}
-        <h1 className="flex min-w-0 items-center gap-1.5 text-lg font-bold text-foreground">
-          <span className="truncate">{fullName}</span>
-          {verified && (
-            <BadgeCheck
-              className="size-4.5 shrink-0 text-whatsapp"
-              aria-label="Identité vérifiée"
-            />
-          )}
-        </h1>
-        {location && (
-          <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
-            <MapPin className="size-3.5 shrink-0" />
-            {location}
-          </p>
+    <section className="rounded-xl bg-card p-4 shadow-soft">
+      <div className="flex items-center gap-4">
+        {onAvatarClick ? (
+          <button
+            type="button"
+            onClick={onAvatarClick}
+            aria-label={avatarUrl ? "Ma photo" : "Ajouter une photo de profil"}
+            className="relative shrink-0"
+          >
+            {avatar}
+          </button>
+        ) : (
+          <div className="relative shrink-0">{avatar}</div>
         )}
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          {ratingCount > 0 && ratingAvg != null ? (
-            <span className="inline-flex items-center gap-1 font-medium text-foreground">
-              <Star className="size-3.5 fill-amber-400 text-amber-400" />
-              {ratingAvg.toFixed(1)}
-              <span className="font-normal text-muted-foreground">
-                ({ratingCount} avis)
+
+        <div className="min-w-0 flex-1 space-y-1">
+          {/* One line, the tick right after the name. The action beside it is
+              a small icon, so a full name fits; only a very long one ellipsizes. */}
+          <h1 className="flex min-w-0 items-center gap-1.5 text-lg font-bold text-foreground">
+            <span className="truncate">{fullName}</span>
+            {verified && (
+              <BadgeCheck
+                className="size-4.5 shrink-0 text-whatsapp"
+                aria-label="Identité vérifiée"
+              />
+            )}
+          </h1>
+          {location && (
+            <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
+              <MapPin className="size-3.5 shrink-0" />
+              {location}
+            </p>
+          )}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {ratingCount > 0 && ratingAvg != null ? (
+              <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                {ratingAvg.toFixed(1)}
+                <span className="font-normal text-muted-foreground">
+                  ({ratingCount} avis)
+                </span>
               </span>
-            </span>
-          ) : (
-            <span>Pas encore d'avis</span>
-          )}
-          {completedMissions != null && completedMissions > 0 && (
-            <span>
-              {completedMissions} mission{completedMissions > 1 ? "s" : ""}
-            </span>
-          )}
-          {reliabilityScore != null && (
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="size-3.5 text-whatsapp" />
-              {reliabilityScore} % fiable
-            </span>
-          )}
-        </p>
-        {footer}
+            ) : (
+              <span>Pas encore d'avis</span>
+            )}
+            {completedMissions != null && completedMissions > 0 && (
+              <span>
+                {completedMissions} mission{completedMissions > 1 ? "s" : ""}
+              </span>
+            )}
+            {reliabilityScore != null && (
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="size-3.5 text-whatsapp" />
+                {reliabilityScore} % fiable
+              </span>
+            )}
+          </p>
+          {footer}
+        </div>
+        {action && <div className="shrink-0 self-start">{action}</div>}
       </div>
-      {action && <div className="shrink-0 self-start">{action}</div>}
+      {below}
     </section>
   );
 }

@@ -3,8 +3,6 @@ export const referralContent = {
   yourCode: "Votre code de parrainage",
   tapToCopy: "Touchez pour copier",
   copied: "Code copié",
-  copyLink: "Copier le lien",
-  linkCopied: "Lien copié",
   // One action. navigator.share opens the OS sheet, where WhatsApp is already
   // the first target on the phones this runs on — naming WhatsApp on the button
   // would promise a destination the sheet lets the user override anyway.
