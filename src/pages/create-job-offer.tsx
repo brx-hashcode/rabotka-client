@@ -8,11 +8,16 @@ import { KycNotice } from "@/features/kyc";
 import { useAccountGate } from "@/hooks/use-account-gate";
 import { AccountNotice } from "@/features/account";
 import { CreateJobOfferForm } from "@/features/jobs/components/create-job-offer-form";
+import { useJobOfferAmountRules } from "@/hooks/use-job-offer-amount-rules";
 import { JobOfferSuccess } from "@/features/jobs/components/job-offer-success";
 import type { CreateJobOfferFormData } from "@/lib/validations/job-offer";
 import { scrollToTop } from "@/lib/app-scroll";
 
-type Created = { reference: string; recap: CreateJobOfferFormData };
+type Created = {
+  reference: string;
+  recap: CreateJobOfferFormData;
+  currency?: string;
+};
 
 export default function CreateJobOffer() {
   const navigate = useNavigate();
@@ -23,6 +28,7 @@ export default function CreateJobOffer() {
   // submitted. Account first: a suspension outranks an unverified identity.
   const { blocked: accountBlocked, reason: accountReason } = useAccountGate();
   const [created, setCreated] = useState<Created | null>(null);
+  const { data: amountRules } = useJobOfferAmountRules();
 
   // The confirmation replaces the form inside the same page, so it needs its
   // own scroll to top. Arriving on the page is handled by ScrollRestoration.
@@ -48,6 +54,7 @@ export default function CreateJobOffer() {
       <JobOfferSuccess
         reference={created.reference}
         recap={created.recap}
+        currency={created.currency ?? amountRules?.currency}
         onCreateAnother={() => setCreated(null)}
       />
     );
@@ -55,7 +62,11 @@ export default function CreateJobOffer() {
     body = (
       <CreateJobOfferForm
         onCreated={(offer, recap) =>
-          setCreated({ reference: offer.reference, recap })
+          setCreated({
+            reference: offer.reference,
+            recap,
+            currency: offer.currency,
+          })
         }
       />
     );

@@ -33,6 +33,7 @@ export type AgentInvite = {
     isRemote: boolean;
     scheduledAt: string | null;
     amount: number | null;
+    currency?: string;
     paymentFlow: string | null;
     employmentType: EmploymentTypeValue;
     note: string | null;

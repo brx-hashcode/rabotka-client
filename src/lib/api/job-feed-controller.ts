@@ -42,6 +42,7 @@ export type JobFeedItem = {
   scheduledAt: string | null;
   employmentType: EmploymentTypeValue;
   amount: number | null;
+  currency?: string;
   paymentFlow: string;
   /** Null for a remote job — render `isRemote` instead. */
   address: string | null;
@@ -134,6 +135,7 @@ type BackendJobFeedItem = {
    */
   employmentType: EmploymentTypeValue;
   amount: number | null;
+  currency?: string;
   payment_flow: string | null;
   /** Null for a remote job — render `isRemote` instead. */
   address: string | null;
@@ -178,6 +180,7 @@ function mapItem(o: BackendJobFeedItem): JobFeedItem {
     scheduledAt: o.scheduled_at,
     employmentType: o.employmentType,
     amount: o.amount ?? null,
+    currency: o.currency ?? "XAF",
     paymentFlow: o.payment_flow ?? "",
     address: o.address,
     isRemote: o.isRemote,

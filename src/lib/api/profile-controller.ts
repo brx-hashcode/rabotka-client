@@ -203,6 +203,7 @@ export type ProfileApplicationItem = {
     employmentType: EmploymentTypeValue;
     /** Null when the employer named no price — rendered as «À négocier». */
     amount: number | null;
+    currency?: string;
     /** Null for a remote job — read through jobLocationLabel, not directly. */
     address: string | null;
     isRemote: boolean;

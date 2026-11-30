@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { EMPLOYMENT_TYPE_VALUES, isDatedMission } from "@/lib/employment-type";
 import { composeScheduledAt } from "@/lib/scheduled-at";
+import { formatMoney } from "@/lib/money";
 
 // TASK first: a fixed price for the whole job is how most missions are paid,
 // and the time-based three left that employer nothing true to pick.
@@ -18,6 +19,24 @@ export const PAYMENT_FLOW_LABELS: Record<PaymentFlowValue, string> = {
 // (MIN_HOURS_FROM_NOW in job-offer.constants.ts): an urgent mission may start,
 // and stop taking applications, within the hour.
 const MIN_HOURS_AHEAD = 0;
+
+export type AmountRules = { currency: string; min: number; max: number };
+
+function amountField(rules?: AmountRules) {
+  const bounded = rules
+    ? z.coerce
+        .number()
+        .min(
+          rules.min,
+          `Entre ${formatMoney(rules.min, rules.currency)} et ${formatMoney(rules.max, rules.currency)}`,
+        )
+        .max(
+          rules.max,
+          `Entre ${formatMoney(rules.min, rules.currency)} et ${formatMoney(rules.max, rules.currency)}`,
+        )
+    : z.coerce.number().positive("Le montant doit être positif");
+  return z.union([z.literal(""), bounded]).optional();
+}
 
 const jobOfferFields = z.object({
   title: z
@@ -66,15 +85,9 @@ const jobOfferFields = z.object({
     .min(1, "Au moins 1 personne requise")
     .max(100, "Maximum 100 personnes"),
   // Optional: empty string = not specified.
-  amount: z
-    .union([
-      z.literal(""),
-      z.coerce
-        .number()
-        .min(1_000, "Le montant minimum est 1 000 FCFA")
-        .max(1_000_000, "Le montant maximum est 1 000 000 FCFA"),
-    ])
-    .optional(),
+  // Permissive here: the bounds depend on the employer's currency and come
+  // from the server (see `amountField`), so the base shape only needs a number.
+  amount: z.union([z.literal(""), z.coerce.number()]).optional(),
   paymentFlow: z.enum(PAYMENT_FLOW_VALUES).or(z.literal("")).optional(),
   note: z
     .string()
@@ -92,8 +105,12 @@ const jobOfferFields = z.object({
  * allowed, however close it now is — only a NEW date must be 4h ahead, as on
  * the server.
  */
-export function jobOfferSchema(options?: { keepSchedule?: string }) {
-  return jobOfferFields
+export function jobOfferSchema(options?: {
+  keepSchedule?: string;
+  /** The server's pay bounds; until they load, any positive number passes. */
+  amountRules?: AmountRules;
+}) {
+  return jobOfferFields.extend({ amount: amountField(options?.amountRules) })
   /**
    * The city and country are required only for on-site work.
    *

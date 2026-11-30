@@ -10,7 +10,7 @@ import { AccountNotice } from "@/features/account";
 import { JobOfferForm } from "@/features/jobs/components/create-job-offer-form";
 import { offerToFormValues, toUpdatePayload } from "@/lib/job-offer-form";
 import { composeScheduledAt } from "@/lib/scheduled-at";
-import { jobOfferSchema } from "@/lib/validations/job-offer";
+import { jobOfferSchema, type AmountRules } from "@/lib/validations/job-offer";
 
 /**
  * The employer's edit of one of their own offers, allowed while it is ACTIVE.
@@ -31,9 +31,10 @@ export default function EditJobOffer() {
   );
   // Keeping the offer's current date is always allowed, however close it now
   // is — only a new one must be 4h ahead.
-  const schema = useMemo(
-    () =>
+  const buildSchema = useMemo(
+    () => (amountRules?: AmountRules) =>
       jobOfferSchema({
+        amountRules,
         keepSchedule: initialValues
           ? composeScheduledAt(
               initialValues.scheduledDate,
@@ -75,7 +76,8 @@ export default function EditJobOffer() {
       <JobOfferForm
         heading="Modifier l'offre"
         initialValues={initialValues}
-        schema={schema}
+        buildSchema={buildSchema}
+        currency={offer?.currency}
         submitLabel="Enregistrer"
         pendingLabel="Enregistrement…"
         cancelTo={`/job-offers/${id}`}

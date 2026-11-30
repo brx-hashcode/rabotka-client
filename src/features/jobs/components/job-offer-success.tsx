@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { REMOTE_LOCATION_LABEL } from "@/lib/job-location";
 import { EMPLOYMENT_TYPE_LABELS } from "@/lib/employment-type";
+import { formatMoney } from "@/lib/money";
 import { composeScheduledAt } from "@/lib/scheduled-at";
 import { Check, Copy, Plus } from "lucide-react";
 
@@ -16,12 +17,15 @@ import {
 type Props = {
   reference: string;
   recap: CreateJobOfferFormData;
+  /** ISO code the offer was published in; XAF when unknown. */
+  currency?: string;
   onCreateAnother: () => void;
 };
 
 export function JobOfferSuccess({
   reference,
   recap,
+  currency,
   onCreateAnother,
 }: Readonly<Props>) {
   const navigate = useNavigate();
@@ -47,7 +51,7 @@ export function JobOfferSuccess({
     : null;
   const amountLabel =
     typeof recap.amount === "number"
-      ? `${recap.amount.toLocaleString("fr-FR")} FCFA`
+      ? formatMoney(recap.amount, currency || "XAF")
       : "Non spécifié";
 
   const copyReference = async () => {

@@ -196,7 +196,7 @@ export default function AgentInvitation() {
                   label="Rémunération"
                 >
                   <span className="font-medium text-foreground">
-                    {formatOfferAmount(job.amount)}
+                    {formatOfferAmount(job.amount, job.currency)}
                   </span>{" "}
                   {(job.paymentFlow && PAYMENT_FLOW_LABELS[job.paymentFlow]) ?? ""}
                 </InfoRow>
