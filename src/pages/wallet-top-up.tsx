@@ -33,8 +33,10 @@ export default function WalletTopUp() {
   const valid = amount != null && error === null;
   // The wallet is credited in XAF; mobile money is charged in the profile's
   // own currency (dollars in the DRC): say what will leave the phone.
-  const { currency, price } = useDisplayCurrency();
-  const local = !isCfa(currency.currency);
+  const { currency, price } = useDisplayCurrency(
+    valid && amount != null ? [amount] : [],
+  );
+  const local = currency !== null && !isCfa(currency);
   // The networks really on offer, from the live gateway — the page used to
   // promise « MTN / Airtel » whatever was enabled.
   const live = gateways?.gateways.find((g) => g.key === gateways.active);

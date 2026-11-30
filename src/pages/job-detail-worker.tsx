@@ -140,7 +140,7 @@ export default function JobDetailWorker() {
                 label="Rémunération"
               >
                 <span className="font-medium text-foreground">
-                  {formatOfferAmount(job.amount)}
+                  {formatOfferAmount(job.amount, job.currency)}
                 </span>{" "}
                 {PAYMENT_FLOW_LABELS[job.paymentFlow] ?? ""}
               </InfoRow>
@@ -321,6 +321,7 @@ export default function JobDetailWorker() {
             scheduledAt={job.scheduledAt}
             address={jobLocationLabel(job)}
             amount={job.amount}
+            currency={job.currency}
             isPending={apply.isPending}
             onConfirm={(answers, cv) =>
               apply.mutate(

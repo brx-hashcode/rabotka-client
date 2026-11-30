@@ -19,6 +19,7 @@ export type EmployerJobOfferItem = {
   employmentType: EmploymentTypeValue;
   /** Null when the employer named no price — rendered as «À négocier». */
   amount: number | null;
+  currency?: string;
   paymentFlow: string;
   /** Null for a remote job — render `isRemote` instead. */
   address: string | null;
@@ -55,6 +56,7 @@ export type JobOfferDetail = {
   employmentType: EmploymentTypeValue;
   /** Null when the employer named no price — rendered as «À négocier». */
   amount: number | null;
+  currency?: string;
   paymentFlow: string;
   /** Null for a remote job — render `isRemote` instead. */
   address: string | null;
@@ -116,6 +118,7 @@ type BackendEmployerOffer = {
   scheduled_at: string | null;
   employment_type: EmploymentTypeValue;
   amount: number | null;
+  currency?: string;
   payment_flow: string | null;
   /** Null for a remote job — render `is_remote` instead. */
   address: string | null;
@@ -156,6 +159,7 @@ type BackendJobOfferDetail = {
   scheduled_at: string | null;
   employment_type: EmploymentTypeValue;
   amount: number | null;
+  currency?: string;
   payment_flow: string | null;
   /** Null for a remote job — render `is_remote` instead. */
   address: string | null;
@@ -247,7 +251,11 @@ export type UpdateJobOfferPayload = Partial<
 export type CreatedJobOffer = {
   id: string;
   reference: string;
+  currency?: string;
 };
+
+/** GET /job-offers/amount-rules: the currency of the employer's NEXT offer and its pay bounds in it. */
+export type JobOfferAmountRules = { currency: string; min: number; max: number };
 
 class JobOfferController extends RabotkaBaseController {
   // The backend serves the employer's offers at GET /profile/job-offers
@@ -279,6 +287,7 @@ class JobOfferController extends RabotkaBaseController {
           scheduledAt: o.scheduled_at,
           employmentType: o.employment_type,
           amount: o.amount,
+          currency: o.currency ?? "XAF",
           paymentFlow: o.payment_flow ?? "",
           address: o.address,
           isRemote: o.is_remote,
@@ -352,6 +361,7 @@ class JobOfferController extends RabotkaBaseController {
         scheduledAt: o.scheduled_at,
         employmentType: o.employment_type,
         amount: o.amount,
+        currency: o.currency ?? "XAF",
         paymentFlow: o.payment_flow ?? "",
         address: o.address,
         isRemote: o.is_remote,
@@ -399,6 +409,14 @@ class JobOfferController extends RabotkaBaseController {
           reliabilityScore: a.worker?.reliability_score ?? null,
         },
       }));
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
+  async getAmountRules(): Promise<JobOfferAmountRules> {
+    try {
+      return await this.get<JobOfferAmountRules>("/job-offers/amount-rules");
     } catch (error) {
       this.handleError(error);
     }
@@ -481,4 +499,5 @@ export const {
   update: updateJobOffer,
   remove: deleteJobOffer,
   confirmHire,
+  getAmountRules: getJobOfferAmountRules,
 } = new JobOfferController();

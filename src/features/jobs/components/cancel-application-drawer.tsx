@@ -50,7 +50,9 @@ export function CancelApplicationDrawer({
   onConfirm,
 }: Props) {
   // Paid like any payment: in the profile's own currency (dollars in the DRC).
-  const { price } = useDisplayCurrency();
+  const { price } = useDisplayCurrency(
+    preview?.wouldPenalize ? [preview.penaltyFcfa] : [],
+  );
   const [reason, setReason] = useState("");
   const suspension = suspensionWarning(preview);
   const pointsLost = reliabilityLoss(preview);

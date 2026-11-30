@@ -362,7 +362,7 @@ const OfferCard = ({
       <p className="flex items-center gap-2">
         <Coins className="h-4 w-4 text-whatsapp" />
         <span className="font-medium text-foreground">
-          {formatOfferAmount(app.jobOffer.amount)}
+          {formatOfferAmount(app.jobOffer.amount, app.jobOffer.currency)}
         </span>
       </p>
       {/* An offer with no date shows its type, not a dash. `formatDate` returns

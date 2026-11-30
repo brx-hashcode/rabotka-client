@@ -106,7 +106,7 @@ function ApplicationCard({
             : EMPLOYMENT_TYPE_LABELS[app.jobOffer.employmentType]}
         </p>
         <p className="font-medium text-foreground">
-          {formatOfferAmount(app.jobOffer.amount)}
+          {formatOfferAmount(app.jobOffer.amount, app.jobOffer.currency)}
         </p>
         <p className="truncate">{jobLocationLabel(app.jobOffer)}</p>
       </div>

@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+import { formatMoney as formatOfferMoney } from "@/lib/money";
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -25,8 +27,13 @@ export const NEGOTIABLE_AMOUNT = "À négocier";
  * Deliberately separate from `formatAmount`: on a wallet balance, a penalty or
  * a fee, zero is a genuine value and must keep printing as «0 FCFA».
  */
-export const formatOfferAmount = (amount: number | null | undefined) =>
-  amount == null || amount === 0 ? NEGOTIABLE_AMOUNT : formatAmount(amount);
+export const formatOfferAmount = (
+  amount: number | null | undefined,
+  currency: string | null | undefined = "XAF",
+) =>
+  amount == null || amount === 0
+    ? NEGOTIABLE_AMOUNT
+    : formatOfferMoney(amount, currency || "XAF");
 
 /**
  * What a screen shows where a date would go but there isn't one.

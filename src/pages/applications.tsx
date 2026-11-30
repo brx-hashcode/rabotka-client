@@ -108,7 +108,7 @@ function MissionCard({
           <p className="flex items-center gap-2">
             <Coins className="h-4 w-4 text-whatsapp" />
             <span className="font-medium text-foreground">
-              {formatOfferAmount(jobOffer.amount)}
+              {formatOfferAmount(jobOffer.amount, jobOffer.currency)}
             </span>
           </p>
         )}

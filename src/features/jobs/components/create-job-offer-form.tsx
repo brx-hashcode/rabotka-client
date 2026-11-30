@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -42,11 +42,13 @@ import {
 } from "@/lib/job-offer-steps";
 import { scrollToTop } from "@/lib/app-scroll";
 import { useProfileMe } from "@/hooks/use-profile-me";
+import { useJobOfferAmountRules } from "@/hooks/use-job-offer-amount-rules";
+import { isCfa, formatMoney } from "@/lib/money";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OFFLINE_ACTION_HINT, useIsOnline } from "@/hooks/use-is-online";
 import {
-  createJobOfferSchema,
-  type jobOfferSchema,
+  jobOfferSchema,
+  type AmountRules,
   type CreateJobOfferFormData,
   PAYMENT_FLOW_VALUES,
   PAYMENT_FLOW_LABELS,
@@ -58,6 +60,15 @@ import {
 const MIN_HOURS_AHEAD = 0;
 function minScheduledAt(): Date {
   return new Date(Date.now() + MIN_HOURS_AHEAD * 60 * 60 * 1000);
+}
+
+const buildCreateSchema = (amountRules?: AmountRules) =>
+  jobOfferSchema({ amountRules });
+
+/** « FCFA » for the CFA zone, the narrow symbol (« $ ») otherwise. */
+function currencyLabel(currency: string): string {
+  if (isCfa(currency)) return "FCFA";
+  return formatMoney(0, currency).replace(/[\s\d]/g, "") || currency;
 }
 
 type Props = {
@@ -78,7 +89,7 @@ export function CreateJobOfferForm({ onCreated }: Readonly<Props>) {
       heading="Créer une offre"
       initialValues={EMPTY_JOB_OFFER_FORM}
       draftKey={draftKey}
-      schema={createJobOfferSchema}
+      buildSchema={buildCreateSchema}
       submitLabel="Publier l'offre"
       pendingLabel="Publication…"
       // Only when there is nothing in the app to go back to (opened from
@@ -100,7 +111,10 @@ export function CreateJobOfferForm({ onCreated }: Readonly<Props>) {
 type JobOfferFormProps = {
   heading: string;
   initialValues: CreateJobOfferFormData;
-  schema: ReturnType<typeof jobOfferSchema>;
+  /** The rules, given the server's pay bounds once they are known. */
+  buildSchema: (amountRules?: AmountRules) => ReturnType<typeof jobOfferSchema>;
+  /** The offer's own currency when editing; the next offer's currency when creating. */
+  currency?: string;
   submitLabel: string;
   pendingLabel: string;
   /**
@@ -120,7 +134,8 @@ type JobOfferFormProps = {
 export function JobOfferForm({
   heading,
   initialValues,
-  schema,
+  buildSchema,
+  currency,
   submitLabel,
   pendingLabel,
   cancelTo,
@@ -144,6 +159,14 @@ export function JobOfferForm({
     queryFn: getCategories,
     staleTime: 10 * 60 * 1000,
   });
+
+  // Never blocks the form: the server re-validates the amount.
+  const { data: rules } = useJobOfferAmountRules();
+  // An edited offer keeps its own currency; the bounds only apply to it when
+  // they are in that same currency.
+  const amountRules = rules && (!currency || currency === rules.currency) ? rules : undefined;
+  const amountCurrency = currency ?? rules?.currency ?? "XAF";
+  const schema = useMemo(() => buildSchema(amountRules), [buildSchema, amountRules]);
 
   const form = useForm<CreateJobOfferFormData>({
     resolver: zodResolver(schema),
@@ -567,13 +590,14 @@ export function JobOfferForm({
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Montant en FCFA (optionnel)</FormLabel>
+                    <FormLabel>Montant en {currencyLabel(amountCurrency)} (optionnel)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
-                        min={1000}
-                        max={1000000}
-                        placeholder="Ex : 15000"
+                        step={isCfa(amountCurrency) ? undefined : "any"}
+                        min={amountRules?.min}
+                        max={amountRules?.max}
+                        placeholder={amountRules ? `Ex : ${Math.round(amountRules.min)}` : "Ex : 15000"}
                         disabled={isPending}
                         {...field}
                       />

@@ -201,7 +201,7 @@ export default function WorkerMissionDetail() {
                 label="Rémunération"
               >
                 <span className="font-medium text-foreground">
-                  {formatOfferAmount(mission.jobOffer.amount)}
+                  {formatOfferAmount(mission.jobOffer.amount, mission.jobOffer.currency)}
                 </span>
               </InfoRow>
             )}

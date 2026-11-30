@@ -37,6 +37,8 @@ type Props = {
   readonly scheduledAt: string | null;
   readonly address: string;
   readonly amount?: number | null;
+  /** ISO code of the offer's pay; XAF when absent. */
+  readonly currency?: string;
   readonly isPending?: boolean;
   /** `answers` is set only when the offer asks questions; `cv` is the CV sent. */
   readonly onConfirm: (answers: ApplyAnswer[] | undefined, cv: CvChoice) => void;
@@ -59,11 +61,14 @@ export function ApplyConfirmDrawer({
   scheduledAt,
   address,
   amount,
+  currency,
   isPending,
   onConfirm,
 }: Props) {
   const { data: terms } = useApplicationTerms();
-  const { price } = useDisplayCurrency();
+  const { price } = useDisplayCurrency(
+    terms ? [terms.lateCancellationPenaltyFcfa] : [],
+  );
   const { data: me } = useProfileMe();
   // The feed's cards carry no questions: the offer detail does.
   const detail = useJobDetail(open ? jobOfferId : undefined);
@@ -117,7 +122,7 @@ export function ApplyConfirmDrawer({
             <dl className="space-y-2 rounded-xl bg-card p-3 text-left text-sm shadow-soft">
               <RecapRow label="Date" value={formatDateTime(scheduledAt)} />
               {amount != null && (
-                <RecapRow label="Montant" value={formatOfferAmount(amount)} />
+                <RecapRow label="Montant" value={formatOfferAmount(amount, currency)} />
               )}
               <RecapRow label="Adresse" value={address} />
             </dl>

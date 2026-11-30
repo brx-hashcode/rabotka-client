@@ -53,15 +53,15 @@ export type PaymentByTokenResponse = {
   prices?: { currency: string; amount: number }[];
 };
 
-/** `GET payment-currency/:country`: the currency a country pays in, and how to convert. */
-export type PaymentCurrencyResponse = {
+/**
+ * `GET payment-currency/:country/prices`: XAF prices in a country's currency,
+ * converted and rounded by the backend exactly as checkout charges them.
+ */
+export type LocalPricesResponse = {
   country: string;
   currency: string;
-  perXaf: number;
-  decimals: number;
-  significantDigits: number;
-  marginPercent: number;
   asOf: string | null;
+  prices: { xaf: number; amount: number }[];
 };
 
 export type InitiatePaymentPayload = {
@@ -82,10 +82,13 @@ export class PaymentController extends RabotkaBaseController {
     }
   }
 
-  async getCurrency(country: string): Promise<PaymentCurrencyResponse> {
+  async getLocalPrices(
+    country: string,
+    xafs: readonly number[],
+  ): Promise<LocalPricesResponse> {
     try {
-      return await this.get<PaymentCurrencyResponse>(
-        `/payment-currency/${encodeURIComponent(country)}`,
+      return await this.get<LocalPricesResponse>(
+        `/payment-currency/${encodeURIComponent(country)}/prices?xaf=${xafs.join(",")}`,
       );
     } catch (error) {
       this.handleError(error);
@@ -115,5 +118,5 @@ export class PaymentController extends RabotkaBaseController {
   }
 }
 
-export const { getByToken, getGateways, getCurrency, initiatePayment } =
+export const { getByToken, getGateways, getLocalPrices, initiatePayment } =
   new PaymentController();

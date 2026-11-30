@@ -75,8 +75,8 @@ export function PaymentMethodChooser({
   const busy = Boolean(walletPending || mobilePending);
   // Mobile money is charged in the profile's own currency (dollars in the
   // DRC); the wallet holds francs CFA and is debited the price as set.
-  const { currency, price } = useDisplayCurrency();
-  const local = !isCfa(currency.currency);
+  const { currency, price } = useDisplayCurrency([amount]);
+  const local = currency !== null && !isCfa(currency);
   const fcfa = formatMoney(amount, "XAF");
 
   // Preselect the cheapest path for the user so the common case is one tap.
