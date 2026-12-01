@@ -41,7 +41,7 @@ export function JobOfferCard({ offer, onClick }: Readonly<JobOfferCardProps>) {
         <p className="flex items-center gap-2">
           <Coins className="h-4 w-4 shrink-0 text-whatsapp" />
           <span className="font-medium text-foreground">
-            {formatOfferAmount(offer.amount)}
+            {formatOfferAmount(offer.amount, offer.currency)}
           </span>
           {/* «À négocier par mois» is not a rate — the cadence only qualifies a
               real figure, so it goes when the figure does. */}

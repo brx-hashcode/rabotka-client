@@ -239,7 +239,7 @@ export default function MissionDetail() {
           <Section title="Informations">
             <InfoRow icon={<Coins className="h-4 w-4 text-whatsapp" />} label="Rémunération">
               <span className="font-medium text-foreground">
-                {formatOfferAmount(offer.amount)}
+                {formatOfferAmount(offer.amount, offer.currency)}
               </span>{" "}
               {PAYMENT_FLOW_LABELS[offer.paymentFlow] ?? ""}
             </InfoRow>

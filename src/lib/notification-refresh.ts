@@ -54,12 +54,16 @@ export function refreshKeysFor(n: PushedNotification): QueryKey[] {
     case "APPLICATION_ACCEPTED":
     case "APPLICATION_REJECTED":
     case "HIRE_CANCELLED":
-    case "INTERVIEW_INVITED":
-    case "INTERVIEW_CANCELLED":
     case "MISSION_REMINDER":
     case "MISSION_STARTED":
     case "MISSION_STATUS_CHECK":
       add(...WORKER_APPLICATION);
+      break;
+    // An interview proposed, moved or cancelled: its screen and the
+    // application's card follow, along with the application itself.
+    case "INTERVIEW_INVITED":
+    case "INTERVIEW_CANCELLED":
+      add(...WORKER_APPLICATION, ["interview"], ["interviews"]);
       break;
     // About an employer's offer: someone applied, cancelled, an answer came.
     case "NEW_APPLICATION":

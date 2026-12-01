@@ -2,25 +2,29 @@ import { Routes, Route } from "react-router";
 import { ScrollRestoration } from "@/app/scroll-restoration";
 import { lazy, Suspense } from "react";
 import { AuthGuard } from "@/components/auth";
-import { AppShell, PublicShell } from "@/features/navigation";
+// Direct imports, not the navigation index: the index also exports AppShell,
+// which is lazy (below) so public pages never download the signed-in frame.
+import { AppSkeleton } from "@/features/navigation/components/app-skeleton";
+import { PublicShell } from "@/features/navigation/layouts/public-shell";
 
-import NotFound from "@/pages/not-found";
+import { LogoSplash } from "@/components/common/startup-screen";
+
+// Preloadable: a switch of account loads them ahead (landing-routes).
+import { AppShell, Home, Index, LandingLayout, Profile } from "./landing-routes";
+
+// Lazy too: its illustration's animation library (framer-motion) was the
+// biggest single thing in the first download, for a page few ever see.
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 // The marketing site is lazy like every other route. Imported eagerly it pulled
 // all 22 landing sections (and framer-motion, and the layout's Header/Footer)
 // into the entry chunk, so every signed-in user paid for the whole landing page
 // before /home could render — the worst possible trade on the mobile
 // connections this app runs over.
-const LandingLayout = lazy(() =>
-  import("@/features/landing/layouts").then((m) => ({
-    default: m.LandingLayout,
-  })),
-);
-const Index = lazy(() => import("@/pages/Index"));
 const Onboarding = lazy(() => import("@/pages/onboarding"));
 
-const Profile = lazy(() => import("@/pages/profile"));
 const ProfileDetails = lazy(() => import("@/pages/profile-details"));
+const AddAccount = lazy(() => import("@/pages/add-account"));
 const IdentityVerification = lazy(() => import("@/pages/identity-verification"));
 const MyPortfolio = lazy(() => import("@/pages/my-portfolio"));
 const MyCv = lazy(() => import("@/pages/my-cv"));
@@ -50,9 +54,10 @@ const OnboardingAvatar = lazy(() => import("@/pages/onboarding-avatar"));
 const OnboardingSuccess = lazy(() => import("@/pages/onboarding-success"));
 const OnboardingError = lazy(() => import("@/pages/onboarding-error"));
 
-const Home = lazy(() => import("@/pages/home"));
 const Applications = lazy(() => import("@/pages/applications"));
 const WorkerMissionDetail = lazy(() => import("@/pages/worker-mission-detail"));
+const InterviewPage = lazy(() => import("@/pages/interview"));
+const InterviewCall = lazy(() => import("@/pages/interview-call"));
 const WorkerApplications = lazy(() => import("@/pages/worker-applications"));
 const WorkerMissionPayment = lazy(
   () => import("@/pages/worker-mission-payment"),
@@ -81,12 +86,12 @@ const Claims = lazy(() => import("@/pages/claims"));
 const Discussions = lazy(() => import("@/pages/discussions"));
 const Discussion = lazy(() => import("@/pages/discussion"));
 
+/**
+ * A public page's code loading: the logo it opened on stays (LogoSplash),
+ * rather than a spinner after it.
+ */
 function PageLoader() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-    </div>
-  );
+  return <LogoSplash />;
 }
 
 export function AppRoutes() {
@@ -117,7 +122,7 @@ export function AppRoutes() {
       <Route
         path="/home"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Home />
@@ -129,7 +134,7 @@ export function AppRoutes() {
       <Route
         path="/applications"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Applications />
@@ -141,7 +146,7 @@ export function AppRoutes() {
       <Route
         path="/applications/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <WorkerMissionDetail />
@@ -150,10 +155,34 @@ export function AppRoutes() {
           </Suspense>
         }
       />
+      {/* The interview's call, full screen inside the app: no shell, no tabs. */}
+      <Route
+        path="/entretiens/:id/visio"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <InterviewCall />
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/* An interview a business proposed: « Entretien proposé » opens it. */}
+      <Route
+        path="/entretiens/:id"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell>
+                <InterviewPage />
+              </AppShell>
+            </AuthGuard>
+          </Suspense>
+        }
+      />
       <Route
         path="/mes-candidatures"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <WorkerApplications />
@@ -165,7 +194,7 @@ export function AppRoutes() {
       <Route
         path="/offres/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <JobDetailWorker />
@@ -177,7 +206,7 @@ export function AppRoutes() {
       <Route
         path="/notifications"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Notifications />
@@ -191,7 +220,7 @@ export function AppRoutes() {
       <Route
         path="/invitations/:token"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <AgentInvitation />
@@ -203,7 +232,7 @@ export function AppRoutes() {
       <Route
         path="/favoris"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <SavedJobs />
@@ -215,7 +244,7 @@ export function AppRoutes() {
       <Route
         path="/portefeuille"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <WalletTopUp />
@@ -227,7 +256,7 @@ export function AppRoutes() {
       <Route
         path="/jobs"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Jobs />
@@ -239,7 +268,7 @@ export function AppRoutes() {
       <Route
         path="/missions"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Missions />
@@ -251,7 +280,7 @@ export function AppRoutes() {
       <Route
         path="/missions/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <MissionDetail />
@@ -263,7 +292,7 @@ export function AppRoutes() {
       <Route
         path="/candidatures"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <ReceivedApplications />
@@ -275,7 +304,7 @@ export function AppRoutes() {
       <Route
         path="/candidatures/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <ApplicationDetail />
@@ -287,7 +316,7 @@ export function AppRoutes() {
       <Route
         path="/candidatures/:id/paiement"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Focused payment flow — no tab bar, like /pay/:token. */}
               <AppShell withNav={false}>
@@ -300,7 +329,7 @@ export function AppRoutes() {
       <Route
         path="/applications/:id/paiement"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Focused payment flow — no tab bar, like /pay/:token. */}
               <AppShell withNav={false}>
@@ -313,7 +342,7 @@ export function AppRoutes() {
       <Route
         path="/penalites/paiement"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Focused payment flow — no tab bar, like /pay/:token. */}
               <AppShell withNav={false}>
@@ -326,7 +355,7 @@ export function AppRoutes() {
       <Route
         path="/recommandations/:workerId"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <RecommendedWorkerDetail />
@@ -338,7 +367,7 @@ export function AppRoutes() {
       <Route
         path="/recommandations/:workerId/contact"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Focused payment flow — no tab bar, like /pay/:token. */}
               <AppShell withNav={false}>
@@ -351,7 +380,7 @@ export function AppRoutes() {
       <Route
         path="/recherche"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <WorkerSearch />
@@ -364,7 +393,7 @@ export function AppRoutes() {
       <Route
         path="/recherche-offres"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <JobSearch />
@@ -376,7 +405,7 @@ export function AppRoutes() {
       <Route
         path="/profile"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Profile />
@@ -388,10 +417,23 @@ export function AppRoutes() {
       <Route
         path="/profile/informations"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <ProfileDetails />
+              </AppShell>
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/* The other account on the same number (worker ⇄ employer). */}
+      <Route
+        path="/profile/ajouter-compte"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell>
+                <AddAccount />
               </AppShell>
             </AuthGuard>
           </Suspense>
@@ -403,7 +445,7 @@ export function AppRoutes() {
       <Route
         path="/profile/verification"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <IdentityVerification />
@@ -415,7 +457,7 @@ export function AppRoutes() {
       <Route
         path="/profile/cv"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <MyCv />
@@ -427,7 +469,7 @@ export function AppRoutes() {
       <Route
         path="/profile/portfolio"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <MyPortfolio />
@@ -439,7 +481,7 @@ export function AppRoutes() {
       <Route
         path="/profile/portfolio/:itemId"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <RealizationDetail />
@@ -451,7 +493,7 @@ export function AppRoutes() {
       <Route
         path="/discussions"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Discussions />
@@ -463,7 +505,7 @@ export function AppRoutes() {
       <Route
         path="/discussions/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Full-screen thread, like the claim conversation next door:
                   the tab bar would eat the composer on a short screen. */}
@@ -477,7 +519,7 @@ export function AppRoutes() {
       <Route
         path="/claims"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <Claims />
@@ -489,7 +531,7 @@ export function AppRoutes() {
       <Route
         path="/claims/new"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <CreateClaim />
@@ -501,7 +543,7 @@ export function AppRoutes() {
       <Route
         path="/claims/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               {/* Full-screen conversation, like a WhatsApp chat — no tab bar. */}
               <AppShell withNav={false} ownsViewport>
@@ -561,7 +603,7 @@ export function AppRoutes() {
       <Route
         path="/profils-contactes"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <ContactedProfiles />
@@ -573,7 +615,7 @@ export function AppRoutes() {
       <Route
         path="/dashboard"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <EmployerDashboard />
@@ -585,7 +627,7 @@ export function AppRoutes() {
       <Route
         path="/job-offers/new"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <CreateJobOffer />
@@ -597,7 +639,7 @@ export function AppRoutes() {
       <Route
         path="/job-offers/:id/edit"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <EditJobOffer />
@@ -609,7 +651,7 @@ export function AppRoutes() {
       <Route
         path="/job-offers/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <AppShell>
                 <MissionDetail />
@@ -651,7 +693,7 @@ export function AppRoutes() {
       <Route
         path="/identity-checks/:id"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <IdentityCheck />
             </AuthGuard>
@@ -669,7 +711,7 @@ export function AppRoutes() {
       <Route
         path="/onboarding/avatar"
         element={
-          <Suspense fallback={<PageLoader />}>
+          <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <PublicShell>
                 <OnboardingAvatar />
@@ -762,7 +804,14 @@ export function AppRoutes() {
           </Suspense>
         }
       />
-      <Route path="*" element={<NotFound />} />
+      <Route
+        path="*"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <NotFound />
+          </Suspense>
+        }
+      />
     </Routes>
     </>
   );

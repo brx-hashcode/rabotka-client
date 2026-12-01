@@ -44,6 +44,7 @@ export type ApplicationDetailApplication = {
     employmentType: EmploymentTypeValue;
     /** Null when the employer named no price — rendered as «À négocier». */
     amount: number | null;
+    currency?: string;
     /** Null for a remote job — read through jobLocationLabel, not directly. */
     address: string | null;
     isRemote: boolean;
@@ -101,6 +102,7 @@ type BackendApplication = {
     scheduled_at: string | null;
     employment_type: EmploymentTypeValue;
     amount: number | null;
+    currency?: string;
     address: string | null;
     is_remote: boolean;
     city: string | null;
@@ -147,6 +149,7 @@ function mapApplication(a: BackendApplication): ApplicationDetailApplication {
       scheduledAt: a.job_offer?.scheduled_at ?? null,
       employmentType: a.job_offer?.employment_type ?? "MISSION",
       amount: a.job_offer?.amount ?? null,
+      currency: a.job_offer?.currency ?? "XAF",
       address: a.job_offer?.address ?? null,
       isRemote: a.job_offer?.is_remote ?? false,
       city: a.job_offer?.city ?? null,

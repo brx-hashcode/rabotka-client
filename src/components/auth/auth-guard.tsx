@@ -5,7 +5,7 @@ import { useProfileMe } from "@/hooks/use-profile-me";
 import { QueryErrorState } from "@/components/common/query-error-state";
 import { isUnauthorized } from "@/lib/api/errors";
 import { clearQueryCache } from "@/lib/offline-cache";
-import { LoadingScreen } from "./loading-screen";
+import { AppSkeleton } from "@/features/navigation/components/app-skeleton";
 
 type AuthGuardProps = {
   children: ReactNode;
@@ -51,8 +51,9 @@ export function AuthGuard({ children }: Readonly<AuthGuardProps>) {
     );
   }
 
+  // The app's shape rather than a spinner: the screen then fills it in.
   if (isPending || (isError && isFetching)) {
-    return <LoadingScreen />;
+    return <AppSkeleton />;
   }
 
   // A network failure with a profile already in hand — restored from the

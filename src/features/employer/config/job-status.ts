@@ -140,6 +140,7 @@ export const PAYMENT_FLOW_LABELS: Record<string, string> = {
   HOURLY: "par heure",
   DAILY: "par jour",
   MONTHLY: "par mois",
+  YEARLY: "par an",
 };
 
 // Feminine agreement — "une candidature".

@@ -159,7 +159,7 @@ export function JobCard({ job, canApply }: Props) {
           <p className="flex items-center gap-2">
             <Coins className="h-4 w-4 shrink-0 text-whatsapp" />
             <span className="font-medium text-foreground">
-              {formatOfferAmount(job.amount)}
+              {formatOfferAmount(job.amount, job.currency)}
             </span>
             {hasAmount && flowLabel && <span>{flowLabel}</span>}
           </p>
@@ -228,6 +228,7 @@ export function JobCard({ job, canApply }: Props) {
         scheduledAt={job.scheduledAt}
         address={jobLocationLabel(job)}
         amount={job.amount}
+        currency={job.currency}
         isPending={apply.isPending}
         onConfirm={(answers, cv) =>
           apply.mutate(

@@ -89,6 +89,7 @@ export type WorkerMission = {
     scheduledAt: string | null;
     employmentType: EmploymentTypeValue;
     amount: number | null;
+    currency?: string;
     /** Null for a remote job, and for offers predating the address field. */
     address: string | null;
     isRemote: boolean;

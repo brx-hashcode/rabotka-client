@@ -50,9 +50,45 @@
     <link rel="dns-prefetch" href="//rabotka.work" />
     <link rel="preconnect" href="https://rabotka.work" crossorigin />
 
-    <!-- Flamme session -->
+    <script>
+      /**
+       * Runs `run` once the first screen is up: the startup screen (skeleton
+       * or logo) is gone, then the network has been quiet for a second —
+       * at most 15 s in. What is not needed for that screen (analytics, the
+       * offline copy of the app) waits for it, instead of taking bandwidth
+       * from it on a slow connection. The `load` event alone came too early:
+       * the page still had its data to fetch.
+       */
+      window.rabotkaAfterFirstScreen = function (run) {
+        var start = Date.now(), seen = -1, quietSince = 0, done = false;
+        function tick() {
+          if (done) return;
+          var now = Date.now();
+          var n = performance.getEntriesByType("resource").length;
+          if (n !== seen) { seen = n; quietSince = now; }
+          var starting = document.querySelector(".sk, .logo-splash, #app-loading");
+          if ((!starting && now - quietSince >= 1000) || now - start > 15000) {
+            done = true;
+            run();
+            return;
+          }
+          setTimeout(tick, 250);
+        }
+        tick();
+      };
+    </script>
+
+    <!-- Flamme session: the tracker after the first screen (see above);
+         TrackerConfig is read when it arrives. -->
     <script>window.TrackerConfig={token:"5eece28aaa9e7cd0331320e5f019114f"}</script>
-    <script src="https://api-sessio.flamme.work/tracker.js" async></script>
+    <script>
+      window.rabotkaAfterFirstScreen(function () {
+        var s = document.createElement("script");
+        s.src = "https://api-sessio.flamme.work/tracker.js";
+        s.async = true;
+        document.head.appendChild(s);
+      });
+    </script>
 
     <title>
       Rabotka – Trouvez une mission et de l'aide sur WhatsApp | Congo,
@@ -257,18 +293,18 @@
 
     <link rel="bimi" type="image/svg+xml" href="/bimi-logo.svg" />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="/rabotka-logo.png"
-    />
+    <!-- Small icons for the tab: the 28 KB favicon.ico and the 339 KB logo it
+         sat next to were fetched at startup, against the first screen. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preload" as="image" href="/rabotka-logo.png" />
     <style>
-      #app-loading {
+      /* The logo splash: here before any code, and drawn again by the app
+         (LogoSplash) wherever a public page waits, so the logo simply stays
+         until the page is there — no spinner after it. */
+      #app-loading,
+      .logo-splash {
         position: fixed;
         inset: 0;
         display: flex;
@@ -277,7 +313,8 @@
         background: hsl(40 30% 98%);
         z-index: 9999;
       }
-      #app-loading .logo-img {
+      #app-loading .logo-img,
+      .logo-splash .logo-img {
         width: 64px;
         height: 64px;
         object-fit: contain;
@@ -300,17 +337,201 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #app-loading .logo-img {
+        #app-loading .logo-img,
+        .logo-splash .logo-img {
           animation: none;
         }
+      }
+      /* ── The app's skeleton (signed-in screens) ──────────────────────────
+         Drawn by rabotkaSkeleton() below, both here before any code loads
+         and by AppSkeleton in the app, so the hand-over shows nothing. Its
+         own CSS: Tailwind is not there yet at first paint. The app is light
+         only; the colours are its tokens (styles/index.css). */
+      .sk {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: hsl(216 33% 96%);
+        z-index: 9999;
+      }
+      .sk-col {
+        position: relative;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        max-width: 28rem;
+        background: hsl(216 33% 96%);
+      }
+      /* The startup element turned skeleton: its id's logo-splash rules
+         (centred, warm background) must not win over the skeleton's. */
+      #app-loading.sk { display: block; background: hsl(216 33% 96%); }
+      @media (min-width: 640px) {
+        .sk, #app-loading.sk { background: hsl(215 29% 92%); }
+        .sk-col { max-width: 32rem; box-shadow: 0 2px 12px rgb(0 0 0 / 0.06); }
+      }
+      .sk-main {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding: 24px 16px 0;
+      }
+      .sk-main > * + * { margin-top: 16px; }
+      .sk-b {
+        display: block;
+        border-radius: 8px;
+        background: hsl(214 25% 89%);
+        animation: sk-pulse 1.6s ease-in-out infinite;
+      }
+      .sk-card {
+        display: flex;
+        gap: 12px;
+        border-radius: 16px;
+        background: #fff;
+        padding: 16px;
+      }
+      .sk-card .sk-b, .sk-tile .sk-b { background: hsl(213 30% 93%); }
+      .sk-lines { flex: 1; padding-top: 2px; }
+      .sk-lines > * + * { margin-top: 10px; }
+      .sk-round { border-radius: 999px; flex-shrink: 0; }
+      .sk-hero {
+        margin: -24px -16px 0;
+        padding: calc(env(safe-area-inset-top) + 36px) 16px 64px;
+        border-radius: 0 0 32px 32px;
+        background: hsl(95 100% 82%);
+      }
+      .sk-hero > * + * { margin-top: 12px; }
+      .sk-hero .sk-b { background: rgb(0 0 0 / 0.07); }
+      .sk-hero .sk-search { display: block; background: #fff; height: 48px; border-radius: 999px; margin-top: 24px; }
+      .sk-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .sk-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 92px;
+        border-radius: 20px;
+        background: #fff;
+      }
+      .sk-hero + .sk-tiles { margin-top: -40px; position: relative; }
+      .sk-rows { border-radius: 16px; background: #fff; overflow: hidden; }
+      .sk-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 48px;
+        padding: 0 16px;
+        border-top: 1px solid hsl(215 27% 91%);
+      }
+      .sk-row:first-child { border-top: 0; }
+      .sk-row .sk-b { background: hsl(213 30% 93%); }
+      .sk-nav {
+        display: flex;
+        flex-shrink: 0;
+        border-top: 1px solid hsl(215 27% 91%);
+        background: hsl(216 33% 96%);
+        padding: 8px 0 calc(env(safe-area-inset-bottom) + 4px);
+      }
+      .sk-nav > div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      @keyframes sk-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.55; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sk-b { animation: none; }
       }
     </style>
   </head>
 
   <body>
     <div id="app-loading">
-      <img class="logo-img" src="/rabotka-logo.png" alt="Rabotka" />
+      <!-- 192px: the splash shows it at 64px (3x screens). The 512px logo is
+           for the icon and search engines only, at 26x the weight. -->
+      <img class="logo-img" src="/splash-logo.png" alt="Rabotka" width="64" height="64" />
     </div>
+    <script>
+      /**
+       * The skeleton of a signed-in screen, as HTML: Accueil (lime header,
+       * three tiles, cards), Profil (identity card, figures, menu rows) or a
+       * list. One drawing for the first paint here and for the app's
+       * AppSkeleton (features/navigation/components/app-skeleton.tsx).
+       */
+      window.rabotkaSkeleton = function (path, withNav) {
+        function b(w, h, extra) {
+          return '<span class="sk-b' + (extra || "") + '" style="width:' + w + ";height:" + h + 'px"></span>';
+        }
+        function card() {
+          return '<div class="sk-card">' + b("48px", 48, " sk-round") +
+            '<div class="sk-lines">' + b("62%", 14) + b("40%", 11) + b("86%", 11) + "</div></div>";
+        }
+        function tiles(inner) {
+          var t = '<div class="sk-tile">' + inner + "</div>";
+          return '<div class="sk-tiles">' + t + t + t + "</div>";
+        }
+        function rows(n) {
+          var r = "";
+          for (var i = 0; i < n; i++) r += '<div class="sk-row">' + b("20px", 20) + b(40 + ((i * 17) % 30) + "%", 13) + "</div>";
+          return '<div class="sk-rows">' + r + "</div>";
+        }
+        var main;
+        if (path === "/home") {
+          main = '<div class="sk-hero">' + b("40%", 14) + b("72%", 26) + '<span class="sk-search"></span></div>' +
+            tiles(b("40px", 40) + b("60%", 11)) + card() + card() + card() + card() + card();
+        } else if (path === "/profile") {
+          main = '<div class="sk-card" style="padding:20px">' + b("64px", 64, " sk-round") +
+            '<div class="sk-lines">' + b("70%", 18) + b("40%", 11) + b("55%", 11) + b("30%", 20) + "</div></div>" +
+            tiles(b("50%", 18) + b("70%", 11)) + b("28%", 11) + rows(3) + b("22%", 11) + rows(3) +
+            b("25%", 11) + rows(2);
+        } else {
+          main = b("45%", 24) + b("100%", 44, " sk-round") + card() + card() + card() + card() + card() +
+            card() + card();
+        }
+        var nav = "";
+        if (withNav) {
+          var item = "<div>" + b("22px", 22) + b("40px", 9) + "</div>";
+          nav = '<div class="sk-nav" aria-hidden="true">' + item + item + item + item + item + "</div>";
+        }
+        return '<div class="sk-col"><div class="sk-main" aria-hidden="true">' + main + "</div>" + nav + "</div>";
+      };
+      // Which pages are signed-in screens, and which of those have the bottom
+      // bar: read here and by the app's startup screens (StartupScreen).
+      (function () {
+        var signedIn = ["/applications", "/candidatures", "/claims", "/dashboard", "/discussions",
+          "/favoris", "/home", "/identity-checks", "/invitations", "/job-offers", "/jobs",
+          "/mes-candidatures", "/missions", "/notifications", "/entretiens", "/offres", "/penalites",
+          "/portefeuille", "/profile", "/profils-contactes", "/recherche", "/recherche-offres",
+          "/recommandations"];
+        // Tab screens keep the bottom bar (features/navigation/config/tabs.tsx).
+        var tabs = ["/home", "/mes-candidatures", "/applications", "/discussions", "/profile",
+          "/jobs", "/candidatures"];
+        function clean(p) {
+          return p.replace(/\/+$/, "") || "/";
+        }
+        window.rabotkaIsSignedInPath = function (p) {
+          return signedIn.indexOf("/" + clean(p).split("/")[1]) !== -1;
+        };
+        window.rabotkaIsTabPath = function (p) {
+          return tabs.indexOf(clean(p)) !== -1;
+        };
+        // A signed-in screen opens on its skeleton, not the logo: the app then
+        // draws the same skeleton (or the screen itself) in its place. Public
+        // pages (landing, login, sign-up, a shared link) keep the logo.
+        var path = clean(location.pathname);
+        if (!window.rabotkaIsSignedInPath(path)) return;
+        var splash = document.getElementById("app-loading");
+        splash.className = "sk";
+        splash.setAttribute("aria-busy", "true");
+        splash.innerHTML = window.rabotkaSkeleton(path, window.rabotkaIsTabPath(path));
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>

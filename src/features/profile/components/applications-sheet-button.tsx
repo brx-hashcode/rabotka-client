@@ -54,7 +54,7 @@ const ApplicationCard = ({ application }: ApplicationCardProps) => {
         {formatDateTime(app.jobOffer.scheduledAt)}
       </p>
       <p className="text-sm text-muted-foreground">
-        {formatOfferAmount(app.jobOffer.amount)}
+        {formatOfferAmount(app.jobOffer.amount, app.jobOffer.currency)}
       </p>
       <p className="text-sm text-muted-foreground truncate">
         {jobLocationLabel(app.jobOffer)}

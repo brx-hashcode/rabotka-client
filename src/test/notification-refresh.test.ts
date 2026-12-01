@@ -22,6 +22,13 @@ describe("refreshKeysFor", () => {
     expect(refreshes("INTERVIEW_INVITED", ["worker", "mission", "a1"])).toBe(true);
   });
 
+  it("an interview moved or cancelled refreshes its screen and the application's card", () => {
+    for (const type of ["INTERVIEW_INVITED", "INTERVIEW_CANCELLED"]) {
+      expect(refreshes(type, ["interview", "i1"])).toBe(true);
+      expect(refreshes(type, ["interviews", "application", "a1"])).toBe(true);
+    }
+  });
+
   it("an employer sees a new applicant on the offer at once", () => {
     expect(refreshes("NEW_APPLICATION", ["employer", "applications"])).toBe(true);
     expect(refreshes("NEW_APPLICATION", ["job-offer", "o1"])).toBe(true);

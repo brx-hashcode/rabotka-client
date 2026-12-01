@@ -1,12 +1,15 @@
+import { lazy, Suspense, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useProfileMe } from "@/hooks/use-profile-me";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { User } from "lucide-react";
+import { Loader2, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tapFeedback } from "@/lib/haptics";
 import { getTabsForProfileType } from "../config/tabs";
 import { activeTab } from "../config/active-tab";
 import { useUnreadDiscussionsCount } from "@/hooks/use-discussions";
+import { useSwitchAccount } from "@/hooks/use-switch-account";
+import { subscribeAccountEpoch } from "@/lib/account-switch";
 import { badgeText } from "@/features/notifications/read-state";
 
 /**
@@ -14,7 +17,28 @@ import { badgeText } from "@/features/notifications/read-state";
  * state: the bar remounts with each screen's AppShell, and this has to
  * outlive that. A reload forgets it, and the prefixes take over.
  */
+// Loaded when a double tap first opens it: the sheet library is not needed
+// for the bar to show.
+const AddAccountDrawer = lazy(() =>
+  import("@/features/profile/components/add-account-drawer").then((m) => ({
+    default: m.AddAccountDrawer,
+  })),
+);
+
 let lastTab: string | null = null;
+// Another account, other tabs: the remembered one no longer applies.
+subscribeAccountEpoch(() => {
+  lastTab = null;
+});
+
+/**
+ * Double tap on Profil switches to the person's other account (worker ⇄
+ * employer on the same number), as on Instagram; with no other account yet,
+ * it offers to add one. Module state for the same reason as `lastTab`: the
+ * first tap opens Profil, which remounts the bar.
+ */
+const DOUBLE_TAP_MS = 350;
+let lastProfileTap = 0;
 
 export function BottomNav() {
   const { data: profile } = useProfileMe();
@@ -25,6 +49,24 @@ export function BottomNav() {
   // Messages are where an engagement gets settled; the bell alone did not say
   // one was waiting. Same "9+" cap as the bell.
   const unreadMessages = useUnreadDiscussionsCount();
+  const switchAccount = useSwitchAccount();
+  const otherAccount = profile?.linkedAccounts?.[0];
+  const addableType = profile?.canAddAccountType ?? null;
+  const [offerAdd, setOfferAdd] = useState(false);
+
+  const onProfileTap = (event: React.MouseEvent) => {
+    const now = Date.now();
+    const second = now - lastProfileTap < DOUBLE_TAP_MS;
+    lastProfileTap = second ? 0 : now;
+    if (!second || switchAccount.isPending) return;
+    if (otherAccount) {
+      event.preventDefault();
+      switchAccount.mutate(otherAccount.id);
+    } else if (addableType) {
+      event.preventDefault();
+      setOfferAdd(true);
+    }
+  };
 
   const initials =
     `${profile?.firstName?.[0] ?? ""}${profile?.lastName?.[0] ?? ""}`.toUpperCase();
@@ -56,8 +98,20 @@ export function BottomNav() {
                 // a real button clicks whether or not it changes anything, and
                 // swallowing the feedback there would read as the tap having
                 // missed. No-ops on iOS and on desktop — see `haptics.ts`.
-                onClick={tapFeedback}
+                onClick={(event) => {
+                  tapFeedback();
+                  if (isProfile) onProfileTap(event);
+                }}
+                title={
+                  isProfile && otherAccount
+                    ? "Touchez deux fois pour changer de compte"
+                    : isProfile && addableType
+                      ? "Touchez deux fois pour ajouter un compte"
+                      : undefined
+                }
                 className={cn(
+                  // No double-tap zoom on the tab a double tap means something on.
+                  isProfile && "touch-manipulation",
                   "flex flex-col items-center justify-center gap-1 py-2",
                   // `transition`, not `transition-transform` alongside
                   // `transition-colors`: both set the same CSS property, so
@@ -80,23 +134,27 @@ export function BottomNav() {
               >
                 {isProfile ? (
                   <>
-                    <Avatar
-                      className={cn(
-                        "h-5 w-5",
-                        isActive && "ring-2 ring-whatsapp ring-offset-1",
-                      )}
-                    >
-                      {profile?.avatarUrl && (
-                        <AvatarImage
-                          src={profile.avatarUrl}
-                          alt={label}
-                          className="object-cover"
-                        />
-                      )}
-                      <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
-                        {initials || <User className="h-3 w-3" />}
-                      </AvatarFallback>
-                    </Avatar>
+                    {switchAccount.isPending ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <Avatar
+                        className={cn(
+                          "h-5 w-5",
+                          isActive && "ring-2 ring-whatsapp ring-offset-1",
+                        )}
+                      >
+                        {profile?.avatarUrl && (
+                          <AvatarImage
+                            src={profile.avatarUrl}
+                            alt={label}
+                            className="object-cover"
+                          />
+                        )}
+                        <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
+                          {initials || <User className="h-3 w-3" />}
+                        </AvatarFallback>
+                      </Avatar>
+                    )}
                     <span className="text-[11px] font-medium leading-none">
                       {label}
                     </span>
@@ -135,6 +193,15 @@ export function BottomNav() {
           );
         })}
       </ul>
+      {offerAdd && (
+        <Suspense fallback={null}>
+          <AddAccountDrawer
+            type={addableType}
+            open={offerAdd}
+            onOpenChange={setOfferAdd}
+          />
+        </Suspense>
+      )}
     </nav>
   );
 }
