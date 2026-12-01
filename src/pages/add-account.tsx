@@ -51,7 +51,8 @@ const COPY: Record<
 
 /**
  * The person's second account on the same WhatsApp number: the other type.
- * Names, number and identity documents are the current account's, so only
+ * Names, number, e-mail and identity documents are the current account's
+ * (the e-mail is the person's: changing it on one changes both), so only
  * what differs is asked: its domains, a description, and its photo (the
  * current one, another, or none — chosen here, never copied unseen). On
  * success the app switches to it.
@@ -169,8 +170,8 @@ export default function AddAccount() {
             <section className="flex items-start gap-2.5 rounded-xl bg-card p-4 text-sm">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-whatsapp" aria-hidden />
               <p className="text-muted-foreground">
-                Même numéro WhatsApp, même nom et mêmes pièces d'identité : rien à
-                renvoyer.{" "}
+                Même numéro WhatsApp, même nom, même e-mail et mêmes pièces
+                d'identité : rien à renvoyer.{" "}
                 {verified
                   ? "Votre identité est déjà vérifiée, le compte est prêt tout de suite."
                   : "Il sera prêt dès que votre identité sera vérifiée."}{" "}
