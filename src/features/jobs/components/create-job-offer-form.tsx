@@ -605,7 +605,6 @@ export function JobOfferForm({
                         type="number"
                         step={isCfa(amountCurrency) ? undefined : "any"}
                         min={amountRules?.min}
-                        max={amountRules?.max}
                         placeholder={amountRules ? `Ex : ${Math.round(amountRules.min)}` : "Ex : 15000"}
                         disabled={isPending}
                         {...field}

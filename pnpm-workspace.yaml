@@ -4,3 +4,9 @@ allowBuilds:
   core-js: false
   esbuild: false
   sharp: false
+
+overrides:
+  # engine.io-client (via socket.io-client) pins ws ~8.18.3, and even its latest
+  # release (6.6.8) only allows ~8.21.0; ws < 8.23.0 is flagged HIGH by Trivy
+  # (CVE-2026-140009). Remove once engine.io-client depends on ws >= 8.23.0.
+  engine.io-client>ws: ^8.23.1

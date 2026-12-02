@@ -3,7 +3,9 @@ RUN npm install -g pnpm@10
 
 FROM base AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
+# pnpm-workspace.yaml carries the dependency overrides; a frozen install fails
+# when the lockfile records overrides the config does not have.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder

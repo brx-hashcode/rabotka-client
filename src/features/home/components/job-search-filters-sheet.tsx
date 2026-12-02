@@ -51,7 +51,7 @@ const FLOW_OPTIONS: { label: string; value: JobPaymentFlow | null }[] = [
 /**
  * Amount presets are scaled per payment flow — 5 000 FCFA means something very
  * different by the hour vs by the month, so a single shared scale would be
- * meaningless. Bounded by the offer DTO's 1 000–1 000 000 FCFA range.
+ * meaningless. They are floors (« at least »); an offer's pay has no ceiling.
  */
 const AMOUNT_PRESETS: Record<JobPaymentFlow, number[]> = {
   // A whole job: between a day's pay and a few days'.
