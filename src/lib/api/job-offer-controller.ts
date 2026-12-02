@@ -254,8 +254,8 @@ export type CreatedJobOffer = {
   currency?: string;
 };
 
-/** GET /job-offers/amount-rules: the currency of the employer's NEXT offer and its pay bounds in it. */
-export type JobOfferAmountRules = { currency: string; min: number; max: number };
+/** GET /job-offers/amount-rules: the currency of the employer's NEXT offer and its pay floor in it (no ceiling). */
+export type JobOfferAmountRules = { currency: string; min: number };
 
 class JobOfferController extends RabotkaBaseController {
   // The backend serves the employer's offers at GET /profile/job-offers

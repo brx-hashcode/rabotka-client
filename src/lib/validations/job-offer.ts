@@ -33,20 +33,12 @@ export function allowedPaymentFlows(
 // and stop taking applications, within the hour.
 const MIN_HOURS_AHEAD = 0;
 
-export type AmountRules = { currency: string; min: number; max: number };
+/** The server's floor for the pay, in its currency. There is no ceiling. */
+export type AmountRules = { currency: string; min: number };
 
 function amountField(rules?: AmountRules) {
   const bounded = rules
-    ? z.coerce
-        .number()
-        .min(
-          rules.min,
-          `Entre ${formatMoney(rules.min, rules.currency)} et ${formatMoney(rules.max, rules.currency)}`,
-        )
-        .max(
-          rules.max,
-          `Entre ${formatMoney(rules.min, rules.currency)} et ${formatMoney(rules.max, rules.currency)}`,
-        )
+    ? z.coerce.number().min(rules.min, `Au moins ${formatMoney(rules.min, rules.currency)}`)
     : z.coerce.number().positive("Le montant doit être positif");
   return z.union([z.literal(""), bounded]).optional();
 }
