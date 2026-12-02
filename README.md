@@ -122,6 +122,14 @@ Components follow a feature-based architecture:
 - **Animations**: Framer Motion for scroll-triggered animations
 - **Responsive**: Mobile-first design approach
 
+## Dependency scan
+
+Every deploy, develop and production, runs Trivy on `pnpm-lock.yaml`
+(`.github/actions/dependency-scan`) and stops on a fixable CRITICAL or HIGH
+vulnerability (`TRIVY_FAIL_ON` in the deploy workflows). An advisory accepted
+on purpose goes in `.trivyignore`, with its reason and an `exp:` date. A
+weekly scan of develop posts what it finds to Slack.
+
 ## License
 
 Private project.
