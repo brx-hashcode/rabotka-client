@@ -9,6 +9,9 @@ export const footerLinks: FooterLinkGroup = {
       href: "/onboarding?profileType=EMPLOYER",
     },
     { label: "Profils vérifiés", href: "#trust" },
+    // Companies and organizations recruit on the business portal; also in
+    // the bar above the header, which a visitor may have hidden.
+    { label: "Rabotka Business", href: "https://business.rabotka.work" },
     // The integration guide for "Connexion avec Rabotka". Under Produit rather
     // than Entreprise: it is a thing another company can build on, not a page
     // about us. The API's discovery document names this URL as

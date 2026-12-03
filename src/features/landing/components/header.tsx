@@ -6,8 +6,9 @@ import rabotkaLogo from "@/assets/rabotka-logo.png?format=webp";
 import { Link, useLocation, useNavigate } from "react-router";
 import { LoginButton } from "@/features/landing/components/login-button";
 import { MobileLoginButton } from "@/features/landing/components/mobile-login-button";
+import { headerHeight } from "@/features/landing/header-height";
 
-export function Header() {
+export function Header({ banner }: Readonly<{ banner?: React.ReactNode }>) {
   const isScrolled = useScroll(50);
   const location = useLocation();
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ export function Header() {
   const scrollToElement = useCallback((id: string, retries = 5) => {
     const element = document.getElementById(id);
     if (element) {
-      const headerOffset = 80;
+      const headerOffset = headerHeight();
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - headerOffset;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
@@ -52,6 +53,7 @@ export function Header() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
+      {banner}
       <nav className="section-container">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link to="/" className="flex items-center gap-2">
