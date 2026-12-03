@@ -1,4 +1,5 @@
 import { MapPin, Mail, Phone } from "lucide-react";
+import { headerHeight } from "@/features/landing/header-height";
 import { footerLinks, footerContent } from "@/content/landing/footer";
 import rabotkaLogo from "@/assets/rabotka-logo.png?format=webp";
 import { useCallback } from "react";
@@ -35,7 +36,7 @@ export function Footer() {
   const scrollToElement = useCallback((id: string, retries = 5) => {
     const element = document.getElementById(id);
     if (element) {
-      const headerOffset = 80;
+      const headerOffset = headerHeight();
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - headerOffset;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
