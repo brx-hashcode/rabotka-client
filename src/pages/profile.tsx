@@ -15,6 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfileMe } from "@/hooks/use-profile-me";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { usePortfolio } from "@/hooks/use-portfolio";
 import { PenaltiesSheetButton } from "@/features/profile/components/penalties-sheet-button";
 import { EditProfileSheetButton } from "@/features/profile/components/edit-profile-sheet-button";
@@ -32,7 +33,7 @@ import {
 } from "@/features/profile/components/account-switch";
 import { hasAccountSwitch } from "@/features/profile/account-switch-state";
 import type { ProfileMeResponse } from "@/lib/api/profile-controller";
-import { cn, formatAmount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useProfileCv } from "@/hooks/use-profile-cv";
 
 /**
@@ -54,6 +55,10 @@ export default function Profile() {
   const publications = publicationsData ?? [];
   // Bumped to open the edit sheet from the avatar or a checklist step.
   const [editSignal, setEditSignal] = useState(0);
+  // The balance in the profile's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(
+    profile ? [profile.walletBalance] : [],
+  );
 
   if (isLoading) {
     return (
@@ -121,8 +126,8 @@ export default function Profile() {
       <div className="grid grid-cols-3 gap-2.5">
         <StatTile
           // The amount says what it is; « Recharger » is the second line.
-          value={formatAmount(profile.walletBalance)}
-          ariaLabel={`Solde : ${formatAmount(profile.walletBalance)}. Recharger`}
+          value={price(profile.walletBalance)}
+          ariaLabel={`Solde : ${price(profile.walletBalance)}. Recharger`}
           hint="Recharger"
           onClick={() => navigate("/portefeuille")}
         />
@@ -231,7 +236,7 @@ export default function Profile() {
         <Row
           icon={Wallet}
           label="Portefeuille"
-          detail={formatAmount(profile.walletBalance)}
+          detail={price(profile.walletBalance)}
           onClick={() => navigate("/portefeuille")}
         />
         <InvoicesSheetButton asRow />

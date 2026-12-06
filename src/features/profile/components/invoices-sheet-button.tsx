@@ -10,7 +10,9 @@ import {
 import { SheetCloseFooter } from "./sheet-close-footer";
 import { FileText, Download, ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatAmount, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { formatMoney } from "@/lib/money";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { invoicesContent } from "@/content/profile";
 import { useProfileInvoices } from "@/hooks/use-profile-invoices";
 import { useDownloadHint } from "@/hooks/use-download-hint";
@@ -34,6 +36,15 @@ export const InvoicesSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
 
   const hasInvoices = Boolean(Array.isArray(invoices) && invoices.length > 0);
   const list = hasInvoices ? invoices : [];
+  // What the phone was charged when that is known (dollars in the DRC);
+  // otherwise (paid from the wallet) the price in the profile's currency.
+  const { price } = useDisplayCurrency(
+    list.filter((i) => !i.chargedCurrency).map((i) => Number(i.amount)),
+  );
+  const paid = (invoice: (typeof list)[number]) =>
+    invoice.chargedCurrency && invoice.chargedAmount
+      ? formatMoney(Number(invoice.chargedAmount), invoice.chargedCurrency)
+      : price(Number(invoice.amount));
 
   return (
     <>
@@ -92,7 +103,7 @@ export const InvoicesSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
                   >
                     <div className="flex justify-between items-start">
                       <span className="font-medium text-foreground">
-                        {formatAmount(Number(invoice.amount))}
+                        {paid(invoice)}
                       </span>
                       <span className="text-sm text-muted-foreground">
                         {formatDate(invoice.createdAt)}

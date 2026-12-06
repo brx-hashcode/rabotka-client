@@ -9,7 +9,7 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ViewableAvatar } from "@/components/common/viewable-avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScreenHeader } from "@/features/employer";
@@ -79,18 +79,13 @@ export default function RecommendedWorkerDetail() {
           */}
           <div className="rounded-xl bg-card p-4 shadow-soft">
             <div className="flex gap-3">
-              <Avatar className="h-16 w-16 shrink-0">
-                {worker.avatarUrl && (
-                  <AvatarImage
-                    src={worker.avatarUrl}
-                    alt={`${worker.firstName} ${worker.lastName}`}
-                    className="object-cover"
-                  />
-                )}
-                <AvatarFallback className="bg-muted text-lg font-semibold text-muted-foreground">
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
+              <ViewableAvatar
+                src={worker.avatarUrl}
+                name={`${worker.firstName} ${worker.lastName}`.trim()}
+                initials={initials}
+                className="h-16 w-16"
+                fallbackClassName="text-lg"
+              />
 
               <div className="min-w-0 flex-1">
                 <p className="truncate text-lg font-bold text-foreground">
