@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 
-import { cn, formatAmount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import {
   CHART_ACCENT,
   CHART_TRACK,
@@ -187,6 +188,9 @@ export function SpendChart({ points }: Readonly<{ points: SpendPoint[] }>) {
 
   const max = Math.max(...points.map((p) => p.total), 0);
   const total = points.reduce((sum, p) => sum + p.total, 0);
+  // Figures in the employer's own currency (dollars in the DRC); the bars
+  // keep the XAF proportions.
+  const { price } = useDisplayCurrency([...points.map((p) => p.total), total]);
 
   // A fixed coordinate space; the SVG scales itself to the card.
   const W = 320;
@@ -264,7 +268,7 @@ export function SpendChart({ points }: Readonly<{ points: SpendPoint[] }>) {
                       textAnchor="middle"
                       className="fill-foreground text-[10px] font-semibold"
                     >
-                      {p.total.toLocaleString("fr-FR")}
+                      {price(p.total)}
                     </text>
                   )}
                   <text
@@ -288,12 +292,12 @@ export function SpendChart({ points }: Readonly<{ points: SpendPoint[] }>) {
                   {activePoint.label} :{" "}
                 </span>
                 <span className="font-semibold">
-                  {formatAmount(activePoint.total)}
+                  {price(activePoint.total)}
                 </span>
               </span>
             ) : (
               <span className="text-muted-foreground">
-                Total : {formatAmount(total)}
+                Total : {price(total)}
               </span>
             )}
           </p>
@@ -324,7 +328,7 @@ export function SpendChart({ points }: Readonly<{ points: SpendPoint[] }>) {
                       {p.label}
                     </th>
                     <td className="py-1 text-right font-medium tabular-nums text-foreground">
-                      {formatAmount(p.total)}
+                      {price(p.total)}
                     </td>
                   </tr>
                 ))}

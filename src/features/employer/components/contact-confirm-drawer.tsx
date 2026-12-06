@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRecommendedWorker } from "@/hooks/use-recommendations";
-import { formatAmount } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 
 type Props = {
   readonly open: boolean;
@@ -45,6 +45,10 @@ export function ContactConfirmDrawer({
 
   const fee = data?.recommendationFee ?? null;
   const balance = data?.walletBalance ?? null;
+  // In the employer's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(
+    [fee, balance].filter((x): x is number => x !== null),
+  );
   const insufficient =
     fee !== null && balance !== null && balance < fee;
 
@@ -67,7 +71,7 @@ export function ContactConfirmDrawer({
                 <div className="flex items-baseline justify-between gap-3">
                   <dt className="text-muted-foreground">Frais de contact</dt>
                   <dd className="font-semibold text-foreground">
-                    {fee !== null ? formatAmount(fee) : "—"}
+                    {fee !== null ? price(fee) : "—"}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3">
@@ -79,7 +83,7 @@ export function ContactConfirmDrawer({
                         : "font-medium text-foreground"
                     }
                   >
-                    {balance !== null ? formatAmount(balance) : "—"}
+                    {balance !== null ? price(balance) : "—"}
                   </dd>
                 </div>
               </dl>
@@ -111,7 +115,7 @@ export function ContactConfirmDrawer({
           <DrawerFooter>
             <Button variant="whatsapp" disabled={isLoading} onClick={onConfirm}>
               {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-              {fee !== null ? `Continuer — ${formatAmount(fee)}` : "Continuer"}
+              {fee !== null ? `Continuer — ${price(fee)}` : "Continuer"}
             </Button>
             <DrawerClose asChild>
               <Button variant="outline">Annuler</Button>

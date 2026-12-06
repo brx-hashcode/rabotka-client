@@ -36,6 +36,17 @@ describe("referralAmounts", () => {
       const amounts = referralAmounts(summary({ commissionType: "FIXED" }));
       expect(amounts.minQualifyingAmount).toContain("500");
     });
+
+    it("says the amounts in the profile's currency when given one", () => {
+      const dollars = (xaf: number) => `${xaf / 100} $`;
+      const amounts = referralAmounts(
+        summary({ commissionType: "FIXED" }),
+        dollars,
+      );
+      expect(amounts.referrerAmount).toBe("3 $");
+      expect(amounts.refereeAmount).toBe("2 $");
+      expect(amounts.minQualifyingAmount).toBe("5 $");
+    });
   });
 
   describe("PERCENTAGE", () => {

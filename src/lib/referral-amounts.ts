@@ -24,9 +24,13 @@ export type ReferralAmounts = {
  * Lives here rather than in the sheet component so it can be tested without a
  * DOM — jsdom does not load in this install.
  */
-export function referralAmounts(data: ReferralSummary): ReferralAmounts {
+export function referralAmounts(
+  data: ReferralSummary,
+  // How an XAF amount is said: the profile's own currency, from the backend.
+  money: (xaf: number) => string = formatAmount,
+): ReferralAmounts {
   const isPercentage = data.commissionType === "PERCENTAGE";
-  const format = (n: number) => (isPercentage ? `${n} %` : formatAmount(n));
+  const format = (n: number) => (isPercentage ? `${n} %` : money(n));
 
   // Null both when the backend states no threshold — percentage mode has none,
   // because a share always fits inside the payment — and when it sent none at
@@ -37,7 +41,7 @@ export function referralAmounts(data: ReferralSummary): ReferralAmounts {
     referrerAmount: format(data.referrerCreditFcfa),
     refereeAmount: format(data.refereeCreditFcfa),
     minQualifyingAmount:
-      typeof min === "number" && Number.isFinite(min) ? formatAmount(min) : null,
+      typeof min === "number" && Number.isFinite(min) ? money(min) : null,
     isPercentage,
   };
 }

@@ -43,7 +43,7 @@ import {
 import { scrollToTop } from "@/lib/app-scroll";
 import { useProfileMe } from "@/hooks/use-profile-me";
 import { useJobOfferAmountRules } from "@/hooks/use-job-offer-amount-rules";
-import { isCfa, formatMoney } from "@/lib/money";
+import { currencyLabel, isCfa } from "@/lib/money";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OFFLINE_ACTION_HINT, useIsOnline } from "@/hooks/use-is-online";
 import {
@@ -64,12 +64,6 @@ function minScheduledAt(): Date {
 
 const buildCreateSchema = (amountRules?: AmountRules) =>
   jobOfferSchema({ amountRules });
-
-/** « FCFA » for the CFA zone, the narrow symbol (« $ ») otherwise. */
-function currencyLabel(currency: string): string {
-  if (isCfa(currency)) return "FCFA";
-  return formatMoney(0, currency).replace(/[\s\d]/g, "") || currency;
-}
 
 type Props = {
   onCreated: (offer: CreatedJobOffer, recap: CreateJobOfferFormData) => void;

@@ -1,5 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfileMe } from "@/hooks/use-profile-me";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { useAllEmployerJobOffers } from "@/hooks/use-employer-job-offers";
 import { useEmployerApplications } from "@/hooks/use-employer-applications";
 import { useProfileInvoices } from "@/hooks/use-profile-invoices";
@@ -70,6 +71,9 @@ export default function EmployerDashboard() {
   const { data: applications, isLoading: appsLoading } =
     useEmployerApplications(1, DASHBOARD_APPLICATIONS_LIMIT);
   const { data: invoices, isLoading: invoicesLoading } = useProfileInvoices();
+  const walletBalance = profile?.walletBalance ?? 0;
+  // In the employer's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency([walletBalance]);
 
   if (!profileLoading && profile?.profileType !== "EMPLOYER") {
     navigate("/profile");
@@ -87,7 +91,6 @@ export default function EmployerDashboard() {
       ["PENDING", "VIEWED"].includes(a.status),
     ).length ?? 0;
 
-  const walletBalance = profile?.walletBalance ?? 0;
   const invoiceCount = invoices?.length ?? 0;
 
   const stageCounts = countByStage(offers);
@@ -118,7 +121,7 @@ export default function EmployerDashboard() {
         />
         <KpiCard
           label="Solde portefeuille"
-          value={`${walletBalance.toLocaleString("fr-FR")} FCFA`}
+          value={price(walletBalance)}
           icon={Wallet}
           loading={profileLoading}
         />

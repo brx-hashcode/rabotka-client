@@ -8,9 +8,8 @@ import {
   Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn, formatAmount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
-import { formatMoney, isCfa } from "@/lib/money";
 
 type Method = "wallet" | "mobile";
 
@@ -73,11 +72,13 @@ export function PaymentMethodChooser({
 }: Props) {
   const insufficient = walletBalance < amount;
   const busy = Boolean(walletPending || mobilePending);
-  // Mobile money is charged in the profile's own currency (dollars in the
-  // DRC); the wallet holds francs CFA and is debited the price as set.
-  const { currency, price } = useDisplayCurrency([amount]);
-  const local = currency !== null && !isCfa(currency);
-  const fcfa = formatMoney(amount, "XAF");
+  // Every amount in the profile's own currency (dollars in the DRC): the
+  // books keep XAF, the backend converts, nothing is computed here.
+  const { price } = useDisplayCurrency([
+    amount,
+    walletBalance,
+    walletBalance - amount,
+  ]);
 
   // Preselect the cheapest path for the user so the common case is one tap.
   const [method, setMethod] = useState<Method>(
@@ -122,9 +123,6 @@ export function PaymentMethodChooser({
             <span className="text-base font-bold text-foreground">
               {price(amount)}
             </span>
-            {local && (
-              <span className="text-xs font-normal"> ({fcfa})</span>
-            )}
           </p>
         </div>
       </div>
@@ -147,10 +145,10 @@ export function PaymentMethodChooser({
             label="Mon portefeuille"
             hint={
               insufficient
-                ? `Solde insuffisant : ${formatAmount(walletBalance)}`
+                ? `Solde insuffisant : ${price(walletBalance)}`
                 : // Naming what is left afterwards answers the question the
                   // reader is actually asking.
-                  `Solde : ${formatAmount(walletBalance)}`
+                  `Solde : ${price(walletBalance)}`
             }
             hintTone={insufficient ? "warning" : "muted"}
             selected={method === "wallet"}
@@ -171,7 +169,7 @@ export function PaymentMethodChooser({
           <p className="px-1 text-xs text-muted-foreground">
             Il vous restera{" "}
             <span className="font-medium text-foreground">
-              {formatAmount(walletBalance - amount)}
+              {price(walletBalance - amount)}
             </span>{" "}
             après ce paiement.
           </p>
@@ -195,7 +193,7 @@ export function PaymentMethodChooser({
               Paiement en cours…
             </>
           ) : (
-            `Payer ${method === "wallet" ? fcfa : price(amount)}`
+            `Payer ${price(amount)}`
           )}
         </Button>
 

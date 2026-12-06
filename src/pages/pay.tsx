@@ -530,7 +530,7 @@ export default function Pay() {
               id="pay-country"
               options={covered.map((c) => ({
                 value: c.code,
-                label: c.currency ? `${c.name} — ${c.currency}` : c.name,
+                label: c.currency ? `${c.name} - ${c.currency}` : c.name,
               }))}
               value={country}
               placeholder="Choisir un pays"

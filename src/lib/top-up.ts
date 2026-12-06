@@ -17,15 +17,26 @@ export function networkNames(operators: readonly PaymentOperator[]): string[] {
   return names;
 }
 
-/** Why an amount cannot be topped up, or null when it can. */
+/**
+ * Why an amount cannot be topped up, or null when it can. The amount and the
+ * bounds are in the profile's own currency (the backend's top-up options), so
+ * nothing is converted here; the backend checks again.
+ */
 export function topUpError(
   amount: number | null,
   min: number,
   max: number,
+  money: (amount: number) => string = formatAmount,
+  decimals = 0,
 ): string | null {
   if (amount == null) return null;
-  if (!Number.isInteger(amount)) return "Saisissez un montant sans centimes.";
-  if (amount < min) return `Le minimum est de ${formatAmount(min)}.`;
-  if (amount > max) return `Le maximum est de ${formatAmount(max)}.`;
+  if (!Number.isFinite(amount)) return "Montant invalide.";
+  if (Number(amount.toFixed(decimals)) !== amount) {
+    return decimals === 0
+      ? "Saisissez un montant sans centimes."
+      : `Au plus ${decimals} chiffres après la virgule.`;
+  }
+  if (amount < min) return `Le minimum est de ${money(min)}.`;
+  if (amount > max) return `Le maximum est de ${money(max)}.`;
   return null;
 }

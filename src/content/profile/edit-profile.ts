@@ -5,9 +5,13 @@ export const editProfileContent = {
   },
   avatar: {
     uploaded: "Photo de profil",
-    upload: "Ajouter une photo",
-    hint: "PNG, JPG jusqu'a 5Mo",
-    uploading: "Telechargement...",
+    upload: "Importer une photo",
+    build: "Créer un avatar",
+    change: "Modifier la photo",
+    choose: "Une photo de vous, ou un avatar si vous préférez.",
+    buildHint: "Coiffure, teint et couleur au choix",
+    hint: "PNG ou JPG, jusqu’à 5 Mo",
+    uploading: "Envoi en cours…",
     errors: {
       uploadFailed: "Echec du telechargement de l'image",
       fileTooLarge: "Le fichier est trop volumineux (max 5Mo)",

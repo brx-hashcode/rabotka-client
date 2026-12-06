@@ -29,4 +29,25 @@ describe("topUpError", () => {
       "Saisissez un montant sans centimes.",
     );
   });
+
+  it("takes cents in a currency that has them, up to its decimals", () => {
+    const dollars = (n: number) => `${n} $`;
+    expect(topUpError(4.5, 0.86, 850.5, dollars, 2)).toBeNull();
+    expect(topUpError(4.505, 0.86, 850.5, dollars, 2)).toBe(
+      "Au plus 2 chiffres après la virgule.",
+    );
+    expect(topUpError(0.5, 0.86, 850.5, dollars, 2)).toBe(
+      "Le minimum est de 0.86 $.",
+    );
+  });
+
+  it("says the bounds in the profile's currency when given one", () => {
+    const dollars = (xaf: number) => `${xaf / 500} $`;
+    expect(topUpError(100, 500, 500_000, dollars)).toBe(
+      "Le minimum est de 1 $.",
+    );
+    expect(topUpError(600_000, 500, 500_000, dollars)).toBe(
+      "Le maximum est de 1000 $.",
+    );
+  });
 });

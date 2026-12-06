@@ -5,46 +5,57 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScreenHeader } from "@/features/employer";
-import { useWalletBalance, useTopUpWallet } from "@/hooks/use-wallet";
-import { usePaymentGateways } from "@/hooks/use-payment-gateways";
 import {
-  WALLET_MIN_TOP_UP,
-  WALLET_MAX_TOP_UP,
-} from "@/lib/api/wallet-controller";
+  useTopUpOptions,
+  useTopUpWallet,
+  useWalletBalance,
+} from "@/hooks/use-wallet";
+import { usePaymentGateways } from "@/hooks/use-payment-gateways";
 import { networkNames, topUpError } from "@/lib/top-up";
 import { useToast } from "@/hooks/use-toast";
 import { OFFLINE_ACTION_HINT, useIsOnline } from "@/hooks/use-is-online";
-import { cn, formatAmount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
-import { isCfa } from "@/lib/money";
+import { formatMoney, isCfa } from "@/lib/money";
 
-const PRESETS = [1000, 2500, 5000, 10000] as const;
 
 export default function WalletTopUp() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { data: balance, isLoading: balanceLoading } = useWalletBalance();
   const { data: gateways } = usePaymentGateways();
+  const { data: options } = useTopUpOptions();
   const topUp = useTopUpWallet();
   const online = useIsOnline();
   const [amount, setAmount] = useState<number | null>(null);
 
-  const error = topUpError(amount, WALLET_MIN_TOP_UP, WALLET_MAX_TOP_UP);
-  const valid = amount != null && error === null;
-  // The wallet is credited in XAF; mobile money is charged in the profile's
-  // own currency (dollars in the DRC): say what will leave the phone.
-  const { currency, price } = useDisplayCurrency(
-    valid && amount != null ? [amount] : [],
+  // The top-up is chosen and paid in the profile's own currency (dollars in
+  // the DRC, round amounts from the backend); the wallet keeps XAF, and the
+  // backend credits the XAF value. The balance is said in that currency too.
+  const currency = options?.currency ?? null;
+  const money = (n: number) => (currency ? formatMoney(n, currency) : "…");
+  const cfa = currency !== null && isCfa(currency);
+  // Francs add up as they are; another currency's balance is a conversion,
+  // so « after the top-up » is only said where nothing converts.
+  const after =
+    cfa && balance != null && amount != null && amount > 0
+      ? balance + amount
+      : null;
+  const { price } = useDisplayCurrency(
+    [balance, after].filter((x): x is number => x != null),
   );
-  const local = currency !== null && !isCfa(currency);
+  const error = options
+    ? topUpError(amount, options.min, options.max, money, options.decimals)
+    : null;
+  const valid = options != null && amount != null && error === null;
   // The networks really on offer, from the live gateway — the page used to
   // promise « MTN / Airtel » whatever was enabled.
   const live = gateways?.gateways.find((g) => g.key === gateways.active);
   const networks = networkNames(live?.operators ?? []);
 
   const handleRecharge = () => {
-    if (!valid || amount == null) return;
-    topUp.mutate(amount, {
+    if (!valid || amount == null || currency == null) return;
+    topUp.mutate({ amount, currency }, {
       onSuccess: ({ token }) =>
         navigate(`/pay/${token}?return=${encodeURIComponent("/profile")}`),
       onError: (err) =>
@@ -79,17 +90,17 @@ export default function WalletTopUp() {
               ) : (
                 <p className="text-xl font-bold text-foreground">
                   {/* Unknown (offline, never loaded) is not zero. */}
-                  {balance == null ? "—" : formatAmount(balance)}
+                  {balance == null ? "—" : price(balance)}
                 </p>
               )}
             </div>
           </div>
-          {valid && amount != null && !balanceLoading && balance != null && (
+          {valid && after != null && !balanceLoading && (
             <div className="mt-3 flex items-center justify-between rounded-lg bg-lime/50 px-3 py-2 text-sm text-lime-foreground">
               <span>Après la recharge</span>
               <span className="flex items-center gap-1.5 font-semibold">
                 <ArrowRight className="h-3.5 w-3.5" />
-                {formatAmount(balance + amount)}
+                {price(after)}
               </span>
             </div>
           )}
@@ -105,7 +116,7 @@ export default function WalletTopUp() {
             aria-label="Montants suggérés"
             className="grid grid-cols-2 gap-3"
           >
-            {PRESETS.map((preset) => {
+            {(options?.presets ?? []).map((preset) => {
               const selected = amount === preset;
               return (
                 <button
@@ -121,7 +132,7 @@ export default function WalletTopUp() {
                       : "bg-card text-foreground shadow-soft hover:bg-secondary",
                   )}
                 >
-                  {formatAmount(preset)}
+                  {money(preset)}
                 </button>
               );
             })}
@@ -138,10 +149,11 @@ export default function WalletTopUp() {
               <Input
                 id="custom-amount"
                 type="number"
-                inputMode="numeric"
-                min={WALLET_MIN_TOP_UP}
-                max={WALLET_MAX_TOP_UP}
-                placeholder="Ex : 3000"
+                min={options?.min}
+                max={options?.max}
+                step={options?.decimals ? 10 ** -options.decimals : 1}
+                inputMode={options?.decimals ? "decimal" : "numeric"}
+                placeholder={`Ex : ${(options?.presets[1] ?? 3000).toLocaleString("fr-FR")}`}
                 aria-invalid={error !== null}
                 aria-describedby="amount-help"
                 className="pr-16"
@@ -152,7 +164,8 @@ export default function WalletTopUp() {
                 }}
               />
               <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-muted-foreground">
-                FCFA
+                {/* The code, not the symbol: « $ » alone could be any dollar. */}
+                {currency ? (isCfa(currency) ? "FCFA" : currency) : ""}
               </span>
             </div>
             <p
@@ -163,9 +176,9 @@ export default function WalletTopUp() {
               )}
             >
               {error ??
-                (valid && amount != null && local
-                  ? `Le portefeuille est en francs CFA : vous paierez ${price(amount)} par mobile money.`
-                  : `Entre ${formatAmount(WALLET_MIN_TOP_UP)} et ${formatAmount(WALLET_MAX_TOP_UP)}.`)}
+                (options
+                  ? `Entre ${money(options.min)} et ${money(options.max)}.`
+                  : "\u00a0")}
             </p>
           </div>
         </div>
@@ -186,7 +199,7 @@ export default function WalletTopUp() {
           {!online
             ? OFFLINE_ACTION_HINT
             : valid && amount != null
-              ? `Recharger ${formatAmount(amount)}`
+              ? `Recharger ${money(amount)}`
               : "Choisissez un montant"}
         </Button>
         <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">

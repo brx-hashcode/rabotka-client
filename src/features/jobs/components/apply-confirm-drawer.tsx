@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { AlertTriangle, FileText, Loader2, Paperclip, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  FileText,
+  IdCard,
+  Loader2,
+  Paperclip,
+  X,
+} from "lucide-react";
 
 import {
   Drawer,
@@ -234,33 +242,93 @@ function CvPicker({
       </div>
     );
   }
-  const options: { value: CvChoice; label: string }[] = [
-    { value: "UPLOADED", label: `Mon CV · ${uploadedName}` },
-    { value: "RABOTKA", label: "CV Rabotka" },
+  const options: {
+    value: CvChoice;
+    icon: typeof FileText;
+    title: string;
+    detail: React.ReactNode;
+  }[] = [
+    {
+      value: "UPLOADED",
+      icon: FileText,
+      title: "Mon CV",
+      detail: <FileName name={uploadedName} />,
+    },
+    {
+      value: "RABOTKA",
+      icon: IdCard,
+      title: "CV Rabotka",
+      detail: "Fait à partir de votre profil",
+    },
   ];
   return (
-    <fieldset className="space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
+    // `min-w-0`: a fieldset is as wide as its content by default, so a long
+    // file name pushed the sheet sideways instead of being cut.
+    <fieldset className="min-w-0 space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
       <legend className="sr-only">CV envoyé</legend>
       <p className="text-xs font-medium text-muted-foreground">CV envoyé</p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={value === o.value}
-            onClick={() => onChange(o.value)}
-            className={cn(
-              "max-w-full truncate rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-              value === o.value
-                ? "border-whatsapp bg-whatsapp/10 text-whatsapp-dark"
-                : "bg-background text-foreground hover:bg-muted",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
+      <div role="radiogroup" aria-label="CV envoyé" className="space-y-1.5">
+        {options.map((o) => {
+          const selected = value === o.value;
+          const Icon = o.icon;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onChange(o.value)}
+              className={cn(
+                "flex w-full min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
+                selected ? "bg-whatsapp/10" : "bg-background hover:bg-muted",
+              )}
+            >
+              <Icon
+                className={cn(
+                  "size-5 shrink-0",
+                  selected ? "text-whatsapp-dark" : "text-muted-foreground",
+                )}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-foreground">
+                  {o.title}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {o.detail}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className={cn(
+                  "flex size-5 shrink-0 items-center justify-center rounded-full",
+                  selected ? "bg-whatsapp text-white" : "bg-muted",
+                )}
+              >
+                {selected && <Check className="size-3.5" strokeWidth={3} />}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </fieldset>
+  );
+}
+
+/**
+ * A file name on one line, cut in the middle of the name so the extension
+ * stays readable: « Fariol-Blondeau-NZIO….pdf ». The full name is the title.
+ */
+function FileName({ name }: Readonly<{ name: string }>) {
+  const dot = name.lastIndexOf(".");
+  const [base, ext] =
+    dot > 0 && name.length - dot <= 6
+      ? [name.slice(0, dot), name.slice(dot)]
+      : [name, ""];
+  return (
+    <span className="flex min-w-0" title={name}>
+      <span className="truncate">{base}</span>
+      <span className="shrink-0">{ext}</span>
+    </span>
   );
 }
 

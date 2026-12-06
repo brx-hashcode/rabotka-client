@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/hooks/use-seo";
 import { cn } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { statusPagesContent } from "@/content/onboarding/modals";
 
 const content = statusPagesContent.success;
@@ -68,6 +69,8 @@ export default function OnboardingSuccess() {
   const [params] = useSearchParams();
   const email = params.get("email") ?? "";
   const creditAmount = Number(params.get("credit") ?? 0);
+  // The welcome credit in the profile's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(creditAmount > 0 ? [creditAmount] : []);
   const documentsLater = params.get("documents") === "later";
 
   const steps: Step[] = [
@@ -117,7 +120,7 @@ export default function OnboardingSuccess() {
                     {content.creditLabel}
                   </p>
                   <p className="text-lg font-bold leading-tight text-green-800">
-                    {creditAmount.toLocaleString("fr-FR")} FCFA
+                    {price(creditAmount)}
                   </p>
                 </div>
                 <p className="max-w-[9rem] text-right text-xs text-green-700">

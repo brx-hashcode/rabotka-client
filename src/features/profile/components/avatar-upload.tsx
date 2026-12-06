@@ -1,6 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { User, X, Loader2 } from "lucide-react";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
+import { Camera, Loader2, Smile, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_MAX_UPLOAD_BYTES,
@@ -8,6 +17,7 @@ import {
 } from "@/hooks/use-file-upload";
 import { useUpdateAvatar } from "@/hooks/use-update-avatar";
 import { editProfileContent } from "@/content/profile";
+import { AvatarBuilderDrawer } from "./avatar-builder-drawer";
 
 const content = editProfileContent.avatar;
 
@@ -25,6 +35,10 @@ export function AvatarUpload({
   onAvatarChange,
 }: AvatarUploadProps) {
   const { mutate: uploadAvatar, isPending: isUploading } = useUpdateAvatar();
+  // An illustrated avatar just made the photo: shown until the next pick.
+  const [builtUrl, setBuiltUrl] = useState<string | null>(null);
+  const [building, setBuilding] = useState(false);
+  const [choosing, setChoosing] = useState(false);
 
   const [
     { files, isDragging, errors },
@@ -44,6 +58,7 @@ export function AvatarUpload({
     multiple: false,
     onFilesChange: (newFiles) => {
       if (newFiles.length > 0) {
+        setBuiltUrl(null);
         const file = newFiles[0].file;
         uploadAvatar(file, {
           onSuccess: (data) => {
@@ -55,13 +70,7 @@ export function AvatarUpload({
   });
 
   const currentFile = files[0];
-  const previewUrl = currentFile?.preview || defaultAvatar;
-
-  const handleRemove = () => {
-    if (currentFile) {
-      removeFile(currentFile.id);
-    }
-  };
+  const previewUrl = builtUrl || currentFile?.preview || defaultAvatar;
 
   useEffect(() => {
     return () => {
@@ -96,46 +105,91 @@ export function AvatarUpload({
   };
 
   return (
-    <div className={cn("flex flex-col items-center gap-4", className)}>
-      <div className="relative">
-        <button
-          type="button"
-          className={cn(
-            "group/avatar relative h-24 w-24 cursor-pointer overflow-hidden rounded-full border-2 border-dashed transition-colors",
-            isDragging
-              ? "border-primary bg-primary/5"
-              : "border-muted-foreground/25 hover:border-muted-foreground/50",
-            previewUrl && "border-solid border-primary/20",
-            isUploading && "pointer-events-none opacity-70",
-          )}
-          onDragEnter={handleDragEnter}
-          onDragLeave={handleDragLeave}
-          onDragOver={handleDragOver}
-          onDrop={handleDrop}
-          onClick={openFileDialog}
-          aria-label={content.upload}
-        >
-          <input {...getInputProps()} className="sr-only" />
-
-          {renderAvatarContent()}
-        </button>
-
-        {currentFile && !isUploading && (
-          <Button
-            type="button"
-            size="icon"
-            variant="destructive"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleRemove();
-            }}
-            className="absolute top-1 right-0.5 h-6 w-6 rounded-full"
-            aria-label="Remove avatar"
-          >
-            <X className="h-3.5 w-3.5" />
-          </Button>
+    <div className={cn("flex flex-col items-center gap-2", className)}>
+      <input {...getInputProps()} className="sr-only" />
+      {/* The photo opens the choice, as on Instagram or WhatsApp: a small
+          camera badge says it can be changed, one quiet link names it. */}
+      <button
+        type="button"
+        className={cn(
+          "relative size-24 rounded-full transition-transform active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/50 focus-visible:ring-offset-2",
+          isDragging && "ring-2 ring-whatsapp ring-offset-2",
+          isUploading && "pointer-events-none",
         )}
-      </div>
+        onDragEnter={handleDragEnter}
+        onDragLeave={handleDragLeave}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
+        onClick={() => setChoosing(true)}
+        aria-label={content.change}
+      >
+        <span className="block size-full overflow-hidden rounded-full shadow-soft">
+          {renderAvatarContent()}
+        </span>
+        <span
+          aria-hidden
+          className="absolute bottom-0 right-0 flex size-8 items-center justify-center rounded-full bg-whatsapp text-white shadow-soft ring-2 ring-background"
+        >
+          <Camera className="size-4" />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setChoosing(true)}
+        disabled={isUploading}
+        className="rounded-md px-2 py-1 text-sm font-semibold text-whatsapp-dark transition-colors hover:bg-whatsapp/10 disabled:opacity-50"
+      >
+        {isUploading ? content.uploading : content.change}
+      </button>
+
+      <Drawer open={choosing} onOpenChange={setChoosing}>
+        <DrawerContent>
+          <div className="mx-auto w-full">
+            <DrawerHeader className="text-center">
+              <DrawerTitle>{content.uploaded}</DrawerTitle>
+              <DrawerDescription>{content.choose}</DrawerDescription>
+            </DrawerHeader>
+            <div className="space-y-1.5 px-4 pb-2">
+              <ChoiceRow
+                icon={Camera}
+                title={content.upload}
+                detail={content.hint}
+                onClick={() => {
+                  setChoosing(false);
+                  openFileDialog();
+                }}
+              />
+              <ChoiceRow
+                icon={Smile}
+                title={content.build}
+                detail={content.buildHint}
+                onClick={() => {
+                  setChoosing(false);
+                  setBuilding(true);
+                }}
+              />
+            </div>
+            <DrawerFooter>
+              <DrawerClose asChild>
+                <Button type="button" variant="outline">
+                  Annuler
+                </Button>
+              </DrawerClose>
+            </DrawerFooter>
+          </div>
+        </DrawerContent>
+      </Drawer>
+
+      <AvatarBuilderDrawer
+        open={building}
+        onOpenChange={setBuilding}
+        onSaved={(avatarUrl) => {
+          if (currentFile) removeFile(currentFile.id);
+          setBuiltUrl(avatarUrl);
+          onAvatarChange?.(avatarUrl);
+        }}
+      />
 
       {errors.length > 0 && (
         <div className="text-center">
@@ -147,5 +201,35 @@ export function AvatarUpload({
         </div>
       )}
     </div>
+  );
+}
+
+function ChoiceRow({
+  icon: Icon,
+  title,
+  detail,
+  onClick,
+}: Readonly<{
+  icon: typeof Camera;
+  title: string;
+  detail: string;
+  onClick: () => void;
+}>) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-3 rounded-xl bg-card px-4 py-3 text-left shadow-soft transition-colors hover:bg-muted"
+    >
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-whatsapp/10 text-whatsapp-dark">
+        <Icon className="size-5" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold text-foreground">
+          {title}
+        </span>
+        <span className="block text-xs text-muted-foreground">{detail}</span>
+      </span>
+    </button>
   );
 }
