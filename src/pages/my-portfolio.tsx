@@ -23,6 +23,7 @@ import { ProfileIdentity } from "@/features/portfolio/components/profile-identit
 import { ShellFooter } from "@/features/navigation";
 import { PortfolioFeed } from "@/features/portfolio/components/portfolio-feed";
 import { RealizationFormSheet } from "@/features/portfolio/components/realization-form-sheet";
+import { useProfileLinkedin } from "@/hooks/use-profile-linkedin";
 import {
   profileChecklist,
   whatsAppShareLink,
@@ -39,6 +40,9 @@ import {
 export default function MyPortfolio() {
   const navigate = useNavigate();
   const { data: profile, isLoading: profileLoading } = useProfileMe();
+  const { data: linkedin } = useProfileLinkedin(
+    profile?.profileType === "WORKER",
+  );
   const isWorker = profile?.profileType === "WORKER";
   const { data: items = [], isLoading: itemsLoading } = usePortfolio(isWorker);
   const [createOpen, setCreateOpen] = useState(false);
@@ -55,11 +59,16 @@ export default function MyPortfolio() {
     ? `${globalThis.location.origin}/p/${profile.portfolioSlug}`
     : null;
   const checklist = profile
-    ? profileChecklist(profile, items.length)
+    ? profileChecklist(
+        profile,
+        items.length,
+        linkedin ? Boolean(linkedin.url) : undefined,
+      )
     : { steps: [], percent: 0 };
 
   const openStep = (step: ChecklistStep) => {
     if (step.key === "publications") setCreateOpen(true);
+    else if (step.key === "linkedin") navigate("/profile/linkedin");
     // Photo, bio and domains are edited in the profile's own sheet.
     else navigate("/profile");
   };

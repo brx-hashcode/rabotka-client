@@ -17,7 +17,8 @@ import {
 } from "@/components/ui/sheet";
 import { SheetCloseFooter } from "./sheet-close-footer";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatAmount, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { useReferral } from "@/hooks/use-referral";
 import { referralAmounts } from "@/lib/referral-amounts";
 import { referralContent as content } from "@/content/profile";
@@ -63,6 +64,20 @@ export const ReferralSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
   // Only fetch once opened: this call mints the code on first use, and every
   // visit to the profile page should not.
   const { data, isLoading } = useReferral({ enabled: isOpen });
+  // In the profile's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(
+    data
+      ? [
+          data.totalEarnedFcfa,
+          ...(data.commissionType === "PERCENTAGE"
+            ? []
+            : [data.referrerCreditFcfa, data.refereeCreditFcfa]),
+          ...(typeof data.minQualifyingAmountFcfa === "number"
+            ? [data.minQualifyingAmountFcfa]
+            : []),
+        ]
+      : [],
+  );
 
   const shareMessage = data ? content.shareMessage(referralLink(data.code)) : "";
 
@@ -208,7 +223,7 @@ export const ReferralSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
                   as how it works instead of as a catch. */}
               <ol className="bg-card shadow-soft space-y-4 rounded-lg p-4">
                 {content
-                  .steps(referralAmounts(data))
+                  .steps(referralAmounts(data, price))
                   .map((step, i) => (
                     <Step
                       key={step.title}
@@ -246,7 +261,7 @@ export const ReferralSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
                     </div>
                     <div>
                       <p className="text-whatsapp text-xl font-semibold">
-                        {formatAmount(data.totalEarnedFcfa)}
+                        {price(data.totalEarnedFcfa)}
                       </p>
                       <p className="text-muted-foreground text-xs">
                         {content.stats.earned}

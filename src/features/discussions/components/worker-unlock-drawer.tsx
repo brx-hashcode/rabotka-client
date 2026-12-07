@@ -9,7 +9,7 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
-import { formatAmount } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import type { WorkerUnlockState } from "@/lib/api/worker-mission-controller";
 
 type Props = Readonly<{
@@ -42,6 +42,8 @@ export function WorkerUnlockDrawer({
 }: Props) {
   const fee = unlock.workerFee;
   const balance = unlock.walletBalance;
+  // In the worker's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency([fee, balance]);
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -58,12 +60,12 @@ export function WorkerUnlockDrawer({
             <dl className="space-y-2 rounded-xl bg-card p-3 text-left text-sm shadow-soft">
               <div className="flex items-baseline justify-between gap-3">
                 <dt className="text-muted-foreground">Votre part</dt>
-                <dd className="font-semibold text-foreground">{formatAmount(fee)}</dd>
+                <dd className="font-semibold text-foreground">{price(fee)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
                 <dt className="text-muted-foreground">Votre portefeuille</dt>
                 <dd className="font-semibold text-foreground">
-                  {formatAmount(balance)}
+                  {price(balance)}
                 </dd>
               </div>
             </dl>
@@ -88,7 +90,7 @@ export function WorkerUnlockDrawer({
           </div>
 
           <DrawerFooter>
-            <Button onClick={onConfirm}>Continuer — {formatAmount(fee)}</Button>
+            <Button onClick={onConfirm}>Continuer — {price(fee)}</Button>
             <DrawerClose asChild>
               <Button variant="outline">Annuler</Button>
             </DrawerClose>

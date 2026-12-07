@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/sheet";
 import { FileWarning, ChevronRight, Check } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatAmount, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { penaltiesContent } from "@/content/profile";
 import { useProfilePenalties } from "@/hooks/use-profile-penalties";
 
@@ -29,6 +30,11 @@ export const PenaltiesSheetButton = ({ asRow = false }: { asRow?: boolean }) => 
   const list = hasPenalties ? penalties : [];
   const unpaid = list.filter((p) => !p.paidAt);
   const unpaidTotal = unpaid.reduce((sum, p) => sum + p.amount, 0);
+  // In the profile's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency([
+    ...list.map((p) => p.amount),
+    unpaidTotal,
+  ]);
 
   return (
     <>
@@ -95,7 +101,7 @@ export const PenaltiesSheetButton = ({ asRow = false }: { asRow?: boolean }) => 
                               : "font-medium text-destructive"
                           }
                         >
-                          {formatAmount(p.amount)}
+                          {price(p.amount)}
                         </span>
                         <span className="text-sm text-muted-foreground">
                           {formatDate(p.appliedAt)}
@@ -134,7 +140,7 @@ export const PenaltiesSheetButton = ({ asRow = false }: { asRow?: boolean }) => 
                   navigate("/penalites/paiement");
                 }}
               >
-                Payer {formatAmount(unpaidTotal)}
+                Payer {price(unpaidTotal)}
               </Button>
             )}
             <SheetClose asChild>

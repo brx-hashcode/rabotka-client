@@ -26,3 +26,9 @@ export function formatMoney(amount: number, currency: string): string {
     return `${amount.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} ${currency}`;
   }
 }
+
+/** « FCFA » for the CFA zone, the narrow symbol (« $ ») otherwise. */
+export function currencyLabel(currency: string): string {
+  if (isCfa(currency)) return "FCFA";
+  return formatMoney(0, currency).replace(/[\s\d]/g, "") || currency;
+}

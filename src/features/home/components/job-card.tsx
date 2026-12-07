@@ -225,6 +225,7 @@ export function JobCard({ job, canApply }: Props) {
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={job.title}
+        employmentType={job.employmentType}
         scheduledAt={job.scheduledAt}
         address={jobLocationLabel(job)}
         amount={job.amount}

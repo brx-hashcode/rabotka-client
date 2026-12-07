@@ -161,14 +161,16 @@ export function BottomNav() {
                   </>
                 ) : (
                   <>
-                    {/* 1.75, not lucide's default 2. At 20px a 2px stroke
-                        fills the counters of a glyph and the row reads as
-                        heavy rather than crisp — which is most of what made
-                        the first version look unfinished. Set here rather
-                        than per icon in `tabs.tsx`, so the bar cannot drift
-                        out of step with itself. */}
+                    {/* Phosphor duotone, filled on the tab one is on: the
+                        weight carries « you are here » along with the colour.
+                        Set here rather than per icon in `tabs.tsx`, so the
+                        bar cannot drift out of step with itself. 22px: its
+                        glyphs sit smaller in their box than lucide's. */}
                     <span className="relative">
-                      <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
+                      <Icon
+                        weight={isActive ? "fill" : "duotone"}
+                        className="h-[22px] w-[22px] shrink-0"
+                      />
                       {badge && (
                         <span
                           aria-hidden

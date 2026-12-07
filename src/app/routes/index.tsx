@@ -28,6 +28,7 @@ const AddAccount = lazy(() => import("@/pages/add-account"));
 const IdentityVerification = lazy(() => import("@/pages/identity-verification"));
 const MyPortfolio = lazy(() => import("@/pages/my-portfolio"));
 const MyCv = lazy(() => import("@/pages/my-cv"));
+const MyLinkedin = lazy(() => import("@/pages/my-linkedin"));
 const Login = lazy(() => import("@/pages/login"));
 const Terms = lazy(() => import("@/pages/terms"));
 const DevelopersApiDocumentation = lazy(
@@ -461,6 +462,18 @@ export function AppRoutes() {
             <AuthGuard>
               <AppShell>
                 <MyCv />
+              </AppShell>
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      <Route
+        path="/profile/linkedin"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell>
+                <MyLinkedin />
               </AppShell>
             </AuthGuard>
           </Suspense>

@@ -25,13 +25,15 @@ import {
 } from "@/hooks/use-application";
 import {
   ScreenHeader,
+  ApplicantLinkedinLine,
   APPLICATION_STATUS_LABELS,
   getApplicationStatusVariant,
   isClosedToNewCandidates,
   closedToCandidatesReason,
 } from "@/features/employer";
 import type { ApplicationDetailApplication } from "@/lib/api/application-controller";
-import { formatAmount, formatDate, formatOfferAmount } from "@/lib/utils";
+import { formatDate, formatOfferAmount } from "@/lib/utils";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 
 export default function ApplicationDetail() {
   const navigate = useNavigate();
@@ -42,6 +44,10 @@ export default function ApplicationDetail() {
   const reject = useRejectApplication(id);
   const [confirmReject, setConfirmReject] = useState(false);
   const [confirmAccept, setConfirmAccept] = useState(false);
+  // The fee in the employer's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(
+    data?.quote ? [data.quote.employerFee] : [],
+  );
 
   const goToPayment = () => navigate(`/candidatures/${id}/paiement`);
 
@@ -175,7 +181,7 @@ export default function ApplicationDetail() {
               <>
                 Des frais de déverrouillage de{" "}
                 <span className="font-semibold text-foreground">
-                  {formatAmount(data.quote.employerFee)}
+                  {price(data.quote.employerFee)}
                 </span>{" "}
                 vous seront demandés à l'étape suivante pour recevoir les
                 coordonnées
@@ -266,6 +272,7 @@ const WorkerCard = ({
           {worker.description}
         </p>
       )}
+      <ApplicantLinkedinLine url={worker.linkedinUrl} />
 
       {/* The two ways to look into this candidate, at the bottom of the card
           they act on — the way every other card in the app carries its own

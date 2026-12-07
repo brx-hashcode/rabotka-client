@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { useNavigate, useParams } from "react-router";
 import { UserRound } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -36,6 +37,8 @@ export default function RecommendationContact() {
   // screen at all, and this route is reachable directly by URL.
   const { blocked: accountBlocked, reason: accountReason } = useAccountGate();
   const [paid, setPaid] = useState(false);
+  // The fee in the employer's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(data ? [data.recommendationFee] : []);
   const goBack = () => navigate(BACK_TO);
 
   const worker = data?.worker;
@@ -85,7 +88,7 @@ export default function RecommendationContact() {
               ? [
                   {
                     label: "Montant",
-                    value: `${data.recommendationFee.toLocaleString("fr-FR")} FCFA`,
+                    value: price(data.recommendationFee),
                     emphasis: true,
                   },
                 ]

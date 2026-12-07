@@ -16,7 +16,7 @@ import { Seo } from "@/hooks/use-seo";
 import { useProfileMe } from "@/hooks/use-profile-me";
 import { useKycGate } from "@/hooks/use-kyc-gate";
 import { Skeleton } from "@/components/ui/skeleton";
-import { KycNotice } from "@/features/kyc";
+import { KycNotice, VerifyProfilePrompt } from "@/features/kyc";
 import { kycVerificationContent } from "@/content/kyc";
 import { ScreenHeader } from "@/features/employer";
 import { DomainBadges } from "@/features/profile/components/domain-badges";
@@ -118,6 +118,10 @@ export default function ProfileDetails() {
                 <div className="p-4">
                   <KycNotice reason={kycReason} />
                 </div>
+              )}
+              {/* Not blocked but not verified either: ask, don't wall. */}
+              {!kycBlocked && (
+                <VerifyProfilePrompt profile={profile} className="m-4" />
               )}
               {/* Verified: the warning gives way to the good news, so the
                   section does not just go quiet once the check passes. */}

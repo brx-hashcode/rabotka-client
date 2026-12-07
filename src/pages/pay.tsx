@@ -47,6 +47,9 @@ import {
 
 type LocalStatus = "form" | "processing" | "approved" | "rejected" | "timeout";
 
+/** The « Autre pays » entry of the country list: lists every country. */
+const OTHER_COUNTRY = "__other__";
+
 export default function Pay() {
   const { token } = useParams<{ token: string }>();
   const navigate = useNavigate();
@@ -66,6 +69,8 @@ export default function Pay() {
   // The country whose networks are offered, as pawaPay's own checkout shows
   // it. Null until the payer picks one: then it is their profile's country.
   const [pickedCountry, setPickedCountry] = useState<string | null>(null);
+  // The other countries, listed once the payer asks for them (« Autre pays »).
+  const [showAllCountries, setShowAllCountries] = useState(false);
   const [localStatus, setLocalStatus] = useState<LocalStatus>("form");
   const [phoneError, setPhoneError] = useState("");
   const [paidAt, setPaidAt] = useState<Date | null>(null);
@@ -122,6 +127,10 @@ export default function Pay() {
   );
   // From the selector: the number typed was for the old country.
   const chooseCountry = (next: string) => {
+    if (next === OTHER_COUNTRY) {
+      setShowAllCountries(true);
+      return;
+    }
     if (next === country) return;
     setPickedCountry(next);
     setPhone(null);
@@ -460,6 +469,20 @@ export default function Pay() {
   const payerCountryName = payerCountryCode ? regionName(payerCountryCode) : null;
   const payerNotCovered =
     needsOperator && covered.length > 0 && !!payerCountryCode && !payerCovered;
+  // The payer's own country alone, while it is the one chosen: the other
+  // countries only behind « Autre pays », for a number from elsewhere.
+  const countryOption = (c: PayCountry) => ({
+    value: c.code,
+    label: c.currency ? `${c.name} - ${c.currency}` : c.name,
+  });
+  const ownOnly =
+    payerCovered &&
+    !showAllCountries &&
+    current?.alpha2 === payerCountryCode?.toUpperCase();
+  const countryOptions =
+    ownOnly && current
+      ? [countryOption(current), { value: OTHER_COUNTRY, label: "Autre pays" }]
+      : covered.map(countryOption);
 
   return (
     <PageWrapper align="top">
@@ -528,17 +551,14 @@ export default function Pay() {
             </label>
             <NativeSelect
               id="pay-country"
-              options={covered.map((c) => ({
-                value: c.code,
-                label: c.currency ? `${c.name} — ${c.currency}` : c.name,
-              }))}
+              options={countryOptions}
               value={country}
               placeholder="Choisir un pays"
               onValueChange={chooseCountry}
             />
             {payerNotCovered && (
               <p className="text-xs text-muted-foreground">
-                Les paiements Rabotka se font en franc CFA : le mobile money
+                Le mobile money
                 {payerCountryName ? ` de « ${payerCountryName} »` : " de votre pays"}{" "}
                 n'est pas encore accepté. Payez avec un numéro d'un des pays
                 ci-dessus.

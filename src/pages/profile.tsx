@@ -15,12 +15,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfileMe } from "@/hooks/use-profile-me";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { usePortfolio } from "@/hooks/use-portfolio";
 import { PenaltiesSheetButton } from "@/features/profile/components/penalties-sheet-button";
 import { EditProfileSheetButton } from "@/features/profile/components/edit-profile-sheet-button";
 import { InvoicesSheetButton } from "@/features/profile/components/invoices-sheet-button";
 import { ReferralSheetButton } from "@/features/profile/components/referral-sheet-button";
 import { ProfileIdentity } from "@/features/portfolio/components/profile-identity";
+import { VerifyProfileBadge } from "@/features/kyc";
 import {
   profileChecklist,
   type ChecklistStep,
@@ -32,8 +34,11 @@ import {
 } from "@/features/profile/components/account-switch";
 import { hasAccountSwitch } from "@/features/profile/account-switch-state";
 import type { ProfileMeResponse } from "@/lib/api/profile-controller";
-import { cn, formatAmount } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useProfileCv } from "@/hooks/use-profile-cv";
+import { useProfileLinkedin } from "@/hooks/use-profile-linkedin";
+import { linkedinContent } from "@/content/profile/linkedin";
+import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 
 /**
  * The profile tab, as a hub: who you are in one compact card, the three
@@ -51,9 +56,17 @@ export default function Profile() {
   const isWorker = profile?.profileType === "WORKER";
   const { data: publicationsData } = usePortfolio(isWorker);
   const { data: cv } = useProfileCv(isWorker);
+  const { data: linkedin, isPending: linkedinPending } =
+    useProfileLinkedin(isWorker);
+  // Shown on the identity card: it goes with every application.
+  const hasLinkedin = isWorker && Boolean(linkedin?.url);
   const publications = publicationsData ?? [];
   // Bumped to open the edit sheet from the avatar or a checklist step.
   const [editSignal, setEditSignal] = useState(0);
+  // The balance in the profile's own currency (dollars in the DRC).
+  const { price } = useDisplayCurrency(
+    profile ? [profile.walletBalance] : [],
+  );
 
   if (isLoading) {
     return (
@@ -78,14 +91,25 @@ export default function Profile() {
 
   const fullName = `${profile.firstName} ${profile.lastName}`.trim();
   const isEmployer = profile.profileType === "EMPLOYER";
+  // VerifyProfileBadge shows: not verified, and already allowed to work.
+  const asksVerification =
+    profile.verificationStatus !== "VERIFIED" && profile.canWork === true;
   // Only once the publications are in: computed before, it showed « 0/3 »
   // and a low percentage on every reload, then jumped.
-  const checklist = isWorker && publicationsData
-    ? profileChecklist(profile, publications.length)
+  // The same for the LinkedIn link; failing to load it leaves its step out.
+  const checklist = isWorker && publicationsData && !linkedinPending
+    ? profileChecklist(
+        profile,
+        publications.length,
+        linkedin ? Boolean(linkedin.url) : undefined,
+      )
     : null;
   const openEdit = () => setEditSignal((n) => n + 1);
-  const openStep = (step: ChecklistStep) =>
-    step.key === "publications" ? navigate("/profile/portfolio") : openEdit();
+  const openStep = (step: ChecklistStep) => {
+    if (step.key === "publications") navigate("/profile/portfolio");
+    else if (step.key === "linkedin") navigate("/profile/linkedin");
+    else openEdit();
+  };
 
   return (
     <div className="space-y-6 px-4 pb-8 pt-6">
@@ -104,9 +128,25 @@ export default function Profile() {
         footer={
           // The account in use (worker ⇄ employer on the same number), and
           // the status only when it needs saying: « Actif » is the normal case.
-          hasAccountSwitch(profile) || profile.status !== "ACTIVE" ? (
+          hasAccountSwitch(profile) ||
+          profile.status !== "ACTIVE" ||
+          hasLinkedin ||
+          asksVerification ? (
             <div className="flex flex-wrap items-center gap-2">
               {hasAccountSwitch(profile) && <AccountTypeTag profile={profile} />}
+              {hasLinkedin && (
+                <button
+                  type="button"
+                  onClick={() => navigate("/profile/linkedin")}
+                  className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#0A66C2]/10 px-2 py-0.5 text-xs font-semibold text-[#0A66C2]"
+                >
+                  <LinkedinIcon className="size-3.5" />
+                  {linkedinContent.title}
+                </button>
+              )}
+              {/* Unverified but already working: verify, for everyone's
+                  safety. A tag, so the card stays short. */}
+              <VerifyProfileBadge profile={profile} />
               {profile.status !== "ACTIVE" && (
                 <AccountStatusBadge status={profile.status} />
               )}
@@ -121,8 +161,8 @@ export default function Profile() {
       <div className="grid grid-cols-3 gap-2.5">
         <StatTile
           // The amount says what it is; « Recharger » is the second line.
-          value={formatAmount(profile.walletBalance)}
-          ariaLabel={`Solde : ${formatAmount(profile.walletBalance)}. Recharger`}
+          value={price(profile.walletBalance)}
+          ariaLabel={`Solde : ${price(profile.walletBalance)}. Recharger`}
           hint="Recharger"
           onClick={() => navigate("/portefeuille")}
         />
@@ -231,7 +271,7 @@ export default function Profile() {
         <Row
           icon={Wallet}
           label="Portefeuille"
-          detail={formatAmount(profile.walletBalance)}
+          detail={price(profile.walletBalance)}
           onClick={() => navigate("/portefeuille")}
         />
         <InvoicesSheetButton asRow />
@@ -250,6 +290,21 @@ export default function Profile() {
             label="Mon CV"
             detail={cv ? (cv.uploaded ? "Ajouté" : "À ajouter") : undefined}
             onClick={() => navigate("/profile/cv")}
+          />
+        )}
+        {isWorker && (
+          <Row
+            icon={LinkedinIcon}
+            iconClassName="text-[#0A66C2]"
+            label={linkedinContent.title}
+            detail={
+              linkedin
+                ? linkedin.url
+                  ? linkedinContent.row.added
+                  : linkedinContent.row.missing
+                : undefined
+            }
+            onClick={() => navigate("/profile/linkedin")}
           />
         )}
       </Group>
@@ -324,11 +379,14 @@ function Row({
   label,
   detail,
   onClick,
+  iconClassName = "text-muted-foreground",
 }: Readonly<{
   icon: React.ElementType;
   label: string;
   detail?: string;
   onClick: () => void;
+  /** A brand mark keeps its own colour. */
+  iconClassName?: string;
 }>) {
   return (
     <button
@@ -336,7 +394,7 @@ function Row({
       onClick={onClick}
       className="flex w-full items-center gap-3 px-4 py-3.5 text-left text-foreground active:bg-muted"
     >
-      <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <Icon className={cn("h-4 w-4 shrink-0", iconClassName)} />
       <span className="flex-1 text-sm font-medium">{label}</span>
       {detail && (
         <span className="max-w-[45%] truncate text-xs text-muted-foreground">

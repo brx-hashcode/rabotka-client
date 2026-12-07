@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { AlertTriangle, FileText, Loader2, Paperclip, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  FileText,
+  IdCard,
+  Loader2,
+  Paperclip,
+  X,
+} from "lucide-react";
 
 import {
   Drawer,
@@ -26,6 +34,7 @@ import { initialCvChoice } from "@/lib/profile-cv";
 import { CvUploadButton } from "@/features/profile-cv/components/cv-upload-button";
 import { formatDateTime, formatOfferAmount } from "@/lib/utils";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
+import { isDatedMission } from "@/lib/employment-type";
 
 type Props = {
   /** The offer: its questions, if any, are asked here before applying. */
@@ -33,7 +42,9 @@ type Props = {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly title: string;
-  /** Null for a CDI, CDD or stage — formatDateTime renders «—». */
+  /** MISSION, CDD, CDI…: the engagement warning is a mission's only. */
+  readonly employmentType: string | null | undefined;
+  /** The mission's start; null (or a closing date) for a CDI, CDD or stage. */
   readonly scheduledAt: string | null;
   readonly address: string;
   readonly amount?: number | null;
@@ -48,16 +59,18 @@ type Props = {
  * Bottom sheet shown before a worker applies, carrying the engagement warning
  * the WhatsApp flow used to show.
  *
- * Applying is not a free action — it shares the worker's contact details with
- * the employer, spends one of their applications for the day, and binds them to
- * a penalty if they cancel late. That has to be visible before they commit, not
- * discovered afterwards.
+ * Applying to a mission is not a free action — it binds the worker to be there
+ * on the day, and to a penalty if they cancel late. That has to be visible
+ * before they commit, not discovered afterwards. A CDI, CDD or stage has no
+ * start to be late for (the backend never penalises leaving one), so its sheet
+ * has neither the warning nor a date: the profile sent is shown below either way.
  */
 export function ApplyConfirmDrawer({
   jobOfferId,
   open,
   onOpenChange,
   title,
+  employmentType,
   scheduledAt,
   address,
   amount,
@@ -65,6 +78,7 @@ export function ApplyConfirmDrawer({
   isPending,
   onConfirm,
 }: Props) {
+  const mission = isDatedMission(employmentType);
   const { data: terms } = useApplicationTerms();
   const { price } = useDisplayCurrency(
     terms ? [terms.lateCancellationPenaltyFcfa] : [],
@@ -120,42 +134,46 @@ export function ApplyConfirmDrawer({
               />
             )}
             <dl className="space-y-2 rounded-xl bg-card p-3 text-left text-sm shadow-soft">
-              <RecapRow label="Date" value={formatDateTime(scheduledAt)} />
+              {mission && (
+                <RecapRow label="Date" value={formatDateTime(scheduledAt)} />
+              )}
               {amount != null && (
                 <RecapRow label="Montant" value={formatOfferAmount(amount, currency)} />
               )}
               <RecapRow label="Adresse" value={address} />
             </dl>
 
-            <div className="flex gap-3 rounded-xl bg-destructive/10 p-3 text-left">
-              <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
-              <div className="space-y-1 text-sm">
-                <p className="font-medium text-destructive">
-                  Engagement important
-                </p>
-                <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
-                  <li>Vos informations seront partagées avec le recruteur.</li>
-                  <li>Vous vous engagez à être présent et ponctuel.</li>
-                  <li>
-                    {terms ? (
-                      <>
-                        Une annulation moins de {terms.cancellationThresholdHours}{" "}
-                        heures avant le début entraîne une pénalité de{" "}
-                        <span className="font-medium text-foreground">
-                          {price(terms.lateCancellationPenaltyFcfa)}
-                        </span>
-                        .
-                      </>
-                    ) : (
-                      <>
-                        Une annulation tardive entraîne une pénalité.
-                      </>
-                    )}
-                  </li>
-                  <li>Votre score de fiabilité est impacté.</li>
-                </ul>
+            {mission && (
+              <div className="flex gap-3 rounded-xl bg-destructive/10 p-3 text-left">
+                <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
+                <div className="space-y-1 text-sm">
+                  <p className="font-medium text-destructive">
+                    Engagement important
+                  </p>
+                  <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
+                    <li>Vos informations seront partagées avec le recruteur.</li>
+                    <li>Vous vous engagez à être présent et ponctuel.</li>
+                    <li>
+                      {terms ? (
+                        <>
+                          Une annulation moins de {terms.cancellationThresholdHours}{" "}
+                          heures avant le début entraîne une pénalité de{" "}
+                          <span className="font-medium text-foreground">
+                            {price(terms.lateCancellationPenaltyFcfa)}
+                          </span>
+                          .
+                        </>
+                      ) : (
+                        <>
+                          Une annulation tardive entraîne une pénalité.
+                        </>
+                      )}
+                    </li>
+                    <li>Votre score de fiabilité est impacté.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
+            )}
 
             {me && (
               <div className="space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
@@ -234,33 +252,93 @@ function CvPicker({
       </div>
     );
   }
-  const options: { value: CvChoice; label: string }[] = [
-    { value: "UPLOADED", label: `Mon CV · ${uploadedName}` },
-    { value: "RABOTKA", label: "CV Rabotka" },
+  const options: {
+    value: CvChoice;
+    icon: typeof FileText;
+    title: string;
+    detail: React.ReactNode;
+  }[] = [
+    {
+      value: "UPLOADED",
+      icon: FileText,
+      title: "Mon CV",
+      detail: <FileName name={uploadedName} />,
+    },
+    {
+      value: "RABOTKA",
+      icon: IdCard,
+      title: "CV Rabotka",
+      detail: "Fait à partir de votre profil",
+    },
   ];
   return (
-    <fieldset className="space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
+    // `min-w-0`: a fieldset is as wide as its content by default, so a long
+    // file name pushed the sheet sideways instead of being cut.
+    <fieldset className="min-w-0 space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
       <legend className="sr-only">CV envoyé</legend>
       <p className="text-xs font-medium text-muted-foreground">CV envoyé</p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={value === o.value}
-            onClick={() => onChange(o.value)}
-            className={cn(
-              "max-w-full truncate rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-              value === o.value
-                ? "border-whatsapp bg-whatsapp/10 text-whatsapp-dark"
-                : "bg-background text-foreground hover:bg-muted",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
+      <div role="radiogroup" aria-label="CV envoyé" className="space-y-1.5">
+        {options.map((o) => {
+          const selected = value === o.value;
+          const Icon = o.icon;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onChange(o.value)}
+              className={cn(
+                "flex w-full min-w-0 items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
+                selected ? "bg-whatsapp/10" : "bg-background hover:bg-muted",
+              )}
+            >
+              <Icon
+                className={cn(
+                  "size-5 shrink-0",
+                  selected ? "text-whatsapp-dark" : "text-muted-foreground",
+                )}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-foreground">
+                  {o.title}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {o.detail}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className={cn(
+                  "flex size-5 shrink-0 items-center justify-center rounded-full",
+                  selected ? "bg-whatsapp text-white" : "bg-muted",
+                )}
+              >
+                {selected && <Check className="size-3.5" strokeWidth={3} />}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </fieldset>
+  );
+}
+
+/**
+ * A file name on one line, cut in the middle of the name so the extension
+ * stays readable: « Fariol-Blondeau-NZIO….pdf ». The full name is the title.
+ */
+function FileName({ name }: Readonly<{ name: string }>) {
+  const dot = name.lastIndexOf(".");
+  const [base, ext] =
+    dot > 0 && name.length - dot <= 6
+      ? [name.slice(0, dot), name.slice(dot)]
+      : [name, ""];
+  return (
+    <span className="flex min-w-0" title={name}>
+      <span className="truncate">{base}</span>
+      <span className="shrink-0">{ext}</span>
+    </span>
   );
 }
 
