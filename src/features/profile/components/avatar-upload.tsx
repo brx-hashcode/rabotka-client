@@ -9,7 +9,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { Camera, Loader2, Smile, User } from "lucide-react";
+import { Camera, Loader2, Plus, Smile, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_MAX_UPLOAD_BYTES,
@@ -26,6 +26,8 @@ type AvatarUploadProps = Readonly<{
   readonly className?: string;
   readonly defaultAvatar?: string | null;
   readonly onAvatarChange?: (avatarUrl: string) => void;
+  /** `lg` where the photo is the whole screen (onboarding). */
+  readonly size?: "md" | "lg";
 }>;
 
 export function AvatarUpload({
@@ -33,7 +35,9 @@ export function AvatarUpload({
   className,
   defaultAvatar,
   onAvatarChange,
+  size = "md",
 }: AvatarUploadProps) {
+  const large = size === "lg";
   const { mutate: uploadAvatar, isPending: isUploading } = useUpdateAvatar();
   // An illustrated avatar just made the photo: shown until the next pick.
   const [builtUrl, setBuiltUrl] = useState<string | null>(null);
@@ -97,12 +101,21 @@ export function AvatarUpload({
       );
     }
 
+    // No photo yet: a tinted disc that reads as « put yourself here », not a
+    // grey hole that blends into the page.
     return (
-      <div className="flex h-full w-full items-center justify-center bg-muted">
-        <User className="h-8 w-8 text-muted-foreground" />
+      <div className="flex h-full w-full items-center justify-center bg-whatsapp/10">
+        <User
+          className={cn("text-whatsapp-dark", large ? "size-14" : "size-9")}
+          strokeWidth={1.5}
+        />
       </div>
     );
   };
+
+  const hasPhoto = Boolean(previewUrl);
+  const label = hasPhoto ? content.change : content.add;
+  const BadgeIcon = hasPhoto ? Camera : Plus;
 
   return (
     <div className={cn("flex flex-col items-center gap-2", className)}>
@@ -112,7 +125,8 @@ export function AvatarUpload({
       <button
         type="button"
         className={cn(
-          "relative size-24 rounded-full transition-transform active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/50 focus-visible:ring-offset-2",
+          "relative rounded-full transition-transform active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/50 focus-visible:ring-offset-2",
+          large ? "size-32" : "size-24",
           isDragging && "ring-2 ring-whatsapp ring-offset-2",
           isUploading && "pointer-events-none",
         )}
@@ -121,16 +135,25 @@ export function AvatarUpload({
         onDragOver={handleDragOver}
         onDrop={handleDrop}
         onClick={() => setChoosing(true)}
-        aria-label={content.change}
+        aria-label={label}
       >
-        <span className="block size-full overflow-hidden rounded-full shadow-soft">
+        <span
+          className={cn(
+            "block size-full overflow-hidden rounded-full",
+            // The shadow lifts a photo; an empty disc stays flat.
+            hasPhoto && "shadow-soft",
+          )}
+        >
           {renderAvatarContent()}
         </span>
         <span
           aria-hidden
-          className="absolute bottom-0 right-0 flex size-8 items-center justify-center rounded-full bg-whatsapp text-white shadow-soft ring-2 ring-background"
+          className={cn(
+            "absolute flex items-center justify-center rounded-full bg-whatsapp text-white shadow-soft ring-4 ring-background",
+            large ? "bottom-1 right-1 size-10" : "bottom-0 right-0 size-8",
+          )}
         >
-          <Camera className="size-4" />
+          <BadgeIcon className={large ? "size-5" : "size-4"} />
         </span>
       </button>
 
@@ -138,9 +161,9 @@ export function AvatarUpload({
         type="button"
         onClick={() => setChoosing(true)}
         disabled={isUploading}
-        className="rounded-md px-2 py-1 text-sm font-semibold text-whatsapp-dark transition-colors hover:bg-whatsapp/10 disabled:opacity-50"
+        className="mt-1 rounded-full px-3 py-1.5 text-sm font-semibold text-whatsapp-dark transition-colors hover:bg-whatsapp/10 active:bg-whatsapp/15 disabled:opacity-50"
       >
-        {isUploading ? content.uploading : content.change}
+        {isUploading ? content.uploading : label}
       </button>
 
       <Drawer open={choosing} onOpenChange={setChoosing}>

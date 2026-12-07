@@ -32,15 +32,17 @@ export default function OnboardingAvatar() {
       <div className="flex min-h-dvh w-full flex-col bg-background px-6 pt-[max(0px,calc(2.5rem-env(safe-area-inset-top)))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="flex flex-1 flex-col items-center justify-center py-8">
           <AvatarUpload
+            size="lg"
             defaultAvatar={profile?.avatarUrl}
             onAvatarChange={() => setUploaded(true)}
           />
-          <h1 className="text-2xl font-bold text-foreground mt-6 mb-1">
+          <h1 className="mt-6 mb-2 text-2xl font-bold text-foreground">
             Photo de profil
           </h1>
-          <p className="w-full text-center text-sm text-muted-foreground">
-            Ajoutez une photo pour vous identifier. Vous pouvez le faire plus
-            tard depuis votre profil.
+          <p className="max-w-xs text-center text-sm text-muted-foreground">
+            Un visage inspire confiance : les profils avec photo sont plus
+            souvent contactés. Vous pouvez aussi le faire plus tard depuis
+            votre profil.
           </p>
         </div>
 
