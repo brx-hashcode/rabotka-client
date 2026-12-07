@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { LucideIcon } from "lucide-react";
-import { AlertTriangle, ChevronRight, Clock, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Clock, ShieldAlert, ShieldCheck } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { kycContent } from "@/content/kyc";
@@ -24,7 +24,13 @@ type VerifyProfilePromptProps = Readonly<{
 function promptFor(
   profile: VerifyProfilePromptProps["profile"],
 ): {
-  copy: { title: string; body: string; actionLabel: string; hint: string };
+  copy: {
+    title: string;
+    body: string;
+    actionLabel: string;
+    hint: string;
+    badge: string;
+  };
   Icon: LucideIcon;
   refused: boolean;
 } | null {
@@ -41,46 +47,36 @@ function promptFor(
   return { copy: kycContent.prompt.pending, Icon: Clock, refused: false };
 }
 
+/** Where the identity check is asked for: « Mes informations ». */
+const PROFILE_DETAILS_PATH = "/profile/informations";
+
 /**
- * The same ask as one row, for the identity card on the profile page: next to
- * the name it qualifies, shaped like the account rows below it.
+ * « Non vérifié » (or « En vérification ») as a tag on the identity card,
+ * beside « Travailleur » and « LinkedIn »: a status, not the ask itself. It
+ * opens « Mes informations », where VerifyProfilePrompt leads to the check.
  */
-export function VerifyProfileRow({
+export function VerifyProfileBadge({
   profile,
 }: Readonly<{ profile: VerifyProfilePromptProps["profile"] }>) {
   const prompt = promptFor(profile);
   if (!prompt) return null;
-  const { copy, Icon, refused } = prompt;
+  const { copy, refused } = prompt;
+  const pending = kycBlockReason(profile.verificationStatus) === "PENDING";
+  const Icon = pending ? Clock : ShieldAlert;
   return (
-    <div className="mt-4 border-t border-border/60 pt-3">
-      <Link
-        to={KYC_VERIFICATION_PATH}
-        className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left active:bg-muted"
-      >
-        <span
-          className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-full",
-            refused
-              ? "bg-destructive/10 text-destructive"
-              : "bg-amber-100 text-amber-700",
-          )}
-        >
-          <Icon className="size-5" aria-hidden />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold text-foreground">
-            {copy.title}
-          </span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {copy.hint}
-          </span>
-        </span>
-        <ChevronRight
-          className="size-4 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-      </Link>
-    </div>
+    <Link
+      to={PROFILE_DETAILS_PATH}
+      title={copy.hint}
+      className={cn(
+        "mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
+        refused
+          ? "bg-destructive/10 text-destructive"
+          : "bg-amber-100 text-amber-800",
+      )}
+    >
+      <Icon className="size-3.5" aria-hidden />
+      {copy.badge}
+    </Link>
   );
 }
 
