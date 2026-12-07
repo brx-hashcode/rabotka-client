@@ -1,19 +1,20 @@
-import type { LucideIcon } from "lucide-react";
 import {
-  Home,
-  User,
-  Users,
-  Briefcase,
-  FileText,
-  CalendarCheck,
-  MessageCircle,
-} from "lucide-react";
+  BriefcaseIcon,
+  CalendarCheckIcon,
+  ChatCircleIcon,
+  FileTextIcon,
+  HouseIcon,
+  UserIcon,
+  UsersIcon,
+  type Icon,
+} from "@phosphor-icons/react";
 import type { ProfileMeResponse } from "@/lib/api/profile-controller";
 import type { TabMatch } from "./active-tab";
 
 export type NavTab = TabMatch & {
   readonly label: string;
-  readonly icon: LucideIcon;
+  /** Phosphor: duotone in the bar, filled on the tab one is on (`BottomNav`). */
+  readonly icon: Icon;
 };
 
 /**
@@ -33,7 +34,8 @@ export type NavTab = TabMatch & {
  * MessagesSquare (two stacked bubbles), Inbox (a tray with slots) and
  * ClipboardList (a board plus ruled lines), and the bar read as busy rather
  * than as five clear targets. Single silhouettes survive the size; detail does
- * not. The stroke weight is set once in `BottomNav`, not here.
+ * not. The weight (duotone, filled when active) is set once in `BottomNav`,
+ * not here.
  */
 // `match`: the detail screens each tab owns when someone lands on them cold
 // (a notification, a shared link). See active-tab.ts.
@@ -41,26 +43,26 @@ export const WORKER_TABS: readonly NavTab[] = [
   {
     to: "/home",
     label: "Accueil",
-    icon: Home,
+    icon: HouseIcon,
     match: ["/offres", "/recherche-offres", "/favoris"],
   },
   // The applications this worker SENT — one document, not a clipboard.
-  { to: "/mes-candidatures", label: "Candidatures", icon: FileText },
+  { to: "/mes-candidatures", label: "Candidatures", icon: FileTextIcon },
   // Confirmed engagements, so a calendar with a tick rather than a clock: the
   // clock said "time", which is not what a mission is.
   {
     to: "/applications",
     label: "Missions",
-    icon: CalendarCheck,
+    icon: CalendarCheckIcon,
     match: ["/missions"],
   },
   // Réclamations gave up this slot; it lives in the Profile menu, where it
   // already had a row.
-  { to: "/discussions", label: "Discussion", icon: MessageCircle },
+  { to: "/discussions", label: "Discussion", icon: ChatCircleIcon },
   {
     to: "/profile",
     label: "Profil",
-    icon: User,
+    icon: UserIcon,
     match: ["/claims", "/portefeuille"],
   },
 ];
@@ -69,26 +71,26 @@ export const EMPLOYER_TABS: readonly NavTab[] = [
   {
     to: "/home",
     label: "Accueil",
-    icon: Home,
+    icon: HouseIcon,
     match: ["/recherche", "/recommandations"],
   },
-  { to: "/jobs", label: "Mes offres", icon: Briefcase, match: ["/job-offers"] },
+  { to: "/jobs", label: "Mes offres", icon: BriefcaseIcon, match: ["/job-offers"] },
   // What arrives here is PEOPLE, not mail. The tray metaphor was borrowed from
   // email and said nothing about candidates.
   {
     to: "/candidatures",
     label: "Candidatures",
-    icon: Users,
+    icon: UsersIcon,
     match: ["/missions"],
   },
   // Missions gave up this slot. Candidatures stays, and the two views are
   // close, so the loss of reach is small — but /missions was NOT in the
   // Profile menu before this change, so a row was added there first.
-  { to: "/discussions", label: "Discussion", icon: MessageCircle },
+  { to: "/discussions", label: "Discussion", icon: ChatCircleIcon },
   {
     to: "/profile",
     label: "Profil",
-    icon: User,
+    icon: UserIcon,
     match: ["/claims", "/portefeuille", "/profils-contactes"],
   },
 ];
