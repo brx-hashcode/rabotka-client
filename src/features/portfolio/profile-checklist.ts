@@ -9,7 +9,7 @@
 export const TARGET_PUBLICATIONS = 3;
 
 export type ChecklistStep = {
-  key: "photo" | "bio" | "domains" | "publications";
+  key: "photo" | "bio" | "domains" | "publications" | "linkedin";
   label: string;
   done: boolean;
 };
@@ -21,6 +21,11 @@ export function profileChecklist(
     categoryIds: readonly string[];
   },
   publications: number,
+  /**
+   * Whether their LinkedIn link is in: it goes with every application. Left
+   * out (undefined) while unknown, so the percentage never jumps.
+   */
+  hasLinkedin?: boolean,
 ): { steps: ChecklistStep[]; percent: number } {
   const shown = Math.min(publications, TARGET_PUBLICATIONS);
   const steps: ChecklistStep[] = [
@@ -41,6 +46,13 @@ export function profileChecklist(
       done: publications >= TARGET_PUBLICATIONS,
     },
   ];
+  if (hasLinkedin !== undefined) {
+    steps.push({
+      key: "linkedin",
+      label: "Ajouter votre LinkedIn",
+      done: hasLinkedin,
+    });
+  }
   const done = steps.filter((s) => s.done).length;
   return { steps, percent: Math.round((done / steps.length) * 100) };
 }

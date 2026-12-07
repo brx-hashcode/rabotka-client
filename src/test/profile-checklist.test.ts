@@ -37,6 +37,24 @@ describe("profileChecklist", () => {
     expect(percent).toBe(100);
   });
 
+  it("asks for the LinkedIn link once it is known", () => {
+    // Unknown (still loading, or failed): no step, so the percentage holds.
+    expect(
+      profileChecklist(bare, 0).steps.some((s) => s.key === "linkedin"),
+    ).toBe(false);
+    const missing = profileChecklist(bare, 0, false).steps.find(
+      (s) => s.key === "linkedin",
+    );
+    expect(missing).toMatchObject({ label: "Ajouter votre LinkedIn", done: false });
+    const full = {
+      avatarUrl: "a.jpg",
+      description: "Plombier depuis dix ans à Brazzaville",
+      categoryIds: ["c1"],
+    };
+    expect(profileChecklist(full, 3, false).percent).toBe(80);
+    expect(profileChecklist(full, 3, true).percent).toBe(100);
+  });
+
   it("does not count a two-word bio", () => {
     const { steps } = profileChecklist({ ...bare, description: "Plombier" }, 0);
     expect(steps.find((s) => s.key === "bio")?.done).toBe(false);
