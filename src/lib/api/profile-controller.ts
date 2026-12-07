@@ -95,6 +95,12 @@ export type ProfileMeResponse = {
    * reviewer.
    */
   verificationStatus: VerificationStatus;
+  /**
+   * May apply, publish and reach contacts: verified, or unverified while the
+   * admin lets unverified profiles work. The backend decides; gate on this,
+   * not on `verificationStatus`. Absent from an older API.
+   */
+  canWork?: boolean;
   /** The reviewer's words on a refusal; null otherwise. */
   rejectionReason?: string | null;
   reliabilityScore: number | null;

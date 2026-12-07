@@ -22,6 +22,7 @@ import { EditProfileSheetButton } from "@/features/profile/components/edit-profi
 import { InvoicesSheetButton } from "@/features/profile/components/invoices-sheet-button";
 import { ReferralSheetButton } from "@/features/profile/components/referral-sheet-button";
 import { ProfileIdentity } from "@/features/portfolio/components/profile-identity";
+import { VerifyProfileRow } from "@/features/kyc";
 import {
   profileChecklist,
   type ChecklistStep,
@@ -119,7 +120,14 @@ export default function Profile() {
           ) : null
         }
         // The other account on the same number, one tap away (or to add).
-        below={<AccountSwitch profile={profile} />}
+        // Unverified but already working: verify, for everyone's safety —
+        // then the other account on the same number.
+        below={
+          <>
+            <VerifyProfileRow profile={profile} />
+            <AccountSwitch profile={profile} />
+          </>
+        }
       />
 
       {/* The three numbers, each a way into what it counts. */}
