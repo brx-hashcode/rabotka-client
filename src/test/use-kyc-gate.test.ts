@@ -14,9 +14,10 @@ const { useKycGate, kycBlockReason } = await import("@/hooks/use-kyc-gate");
 function gateFor(
   verificationStatus?: "PENDING" | "VERIFIED" | "REJECTED" | "NOT_SUBMITTED" | "SOMETHING_NEW",
   isLoading = false,
+  canWork?: boolean,
 ) {
   useProfileMe.mockReturnValue({
-    data: verificationStatus ? { verificationStatus } : undefined,
+    data: verificationStatus ? { verificationStatus, canWork } : undefined,
     isLoading,
   });
   return useKycGate();
@@ -85,5 +86,25 @@ describe("documents not sent (« Plus tard »)", () => {
     expect(kycBlockReason("PENDING")).toBe("PENDING");
     expect(kycBlockReason(null)).toBe("PENDING");
     expect(kycBlockReason(undefined)).toBe("PENDING");
+  });
+
+  // Phase 3: the backend's `canWork` decides — unverified profiles may work
+  // while the admin allows it.
+  describe("canWork from the backend", () => {
+    it.each(["PENDING", "REJECTED", "NOT_SUBMITTED"] as const)(
+      "lets an unverified (%s) profile act when it may work",
+      (status) => {
+        const gate = gateFor(status, false, true);
+        expect(gate.blocked).toBe(false);
+        expect(gate.reason).toBeNull();
+        expect(gate.isVerified).toBe(false);
+      },
+    );
+
+    it("blocks again once the admin turns it off", () => {
+      const gate = gateFor("PENDING", false, false);
+      expect(gate.blocked).toBe(true);
+      expect(gate.reason).toBe("PENDING");
+    });
   });
 });

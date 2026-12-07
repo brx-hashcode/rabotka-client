@@ -174,7 +174,9 @@ export default function AddAccount() {
                 d'identité : rien à renvoyer.{" "}
                 {verified
                   ? "Votre identité est déjà vérifiée, le compte est prêt tout de suite."
-                  : "Il sera prêt dès que votre identité sera vérifiée."}{" "}
+                  : profile?.canWork
+                    ? "Le compte est prêt tout de suite ; vérifiez votre identité pour obtenir le badge « vérifié »."
+                    : "Il sera prêt dès que votre identité sera vérifiée."}{" "}
                 Vous passez d'un compte à l'autre depuis votre profil.
               </p>
             </section>

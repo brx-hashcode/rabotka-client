@@ -5,15 +5,23 @@ export const kycVerificationContent = {
   missing: {
     intro:
       "Envoyez votre pièce d'identité et un selfie. Un agent Rabotka les vérifie ; une fois votre identité validée, vous pourrez postuler et publier des missions.",
+    // While unverified profiles may work: nothing waits on the documents,
+    // they earn the badge.
+    introWorking:
+      "Vous pouvez déjà postuler et publier des missions. Envoyez votre pièce d'identité et un selfie pour obtenir le badge « vérifié » : il inspire confiance et vous place en tête des suggestions.",
   },
   rejected: {
     intro:
       "Votre vérification a été refusée. Corrigez ce qui est indiqué ci-dessous et envoyez de nouveaux documents.",
+    introWorking:
+      "Votre vérification a été refusée, mais vous pouvez toujours postuler et publier des missions. Pour obtenir le badge « vérifié », corrigez ce qui est indiqué ci-dessous et envoyez de nouveaux documents.",
     reasonLabel: "Motif du refus",
   },
   pending: {
     title: "Documents reçus",
     body: "Un agent Rabotka vérifie votre identité. Vous recevrez un message sur WhatsApp dès que c'est terminé.",
+    bodyWorking:
+      "Un agent Rabotka vérifie votre identité. Vous pouvez déjà postuler et publier des missions ; le badge « vérifié » s'affichera sur votre profil une fois la vérification terminée.",
     // No delay promised: a person checks each file, and the time varies.
     timelineTitle: "Où en est votre dossier",
     steps: {
@@ -22,6 +30,10 @@ export const kycVerificationContent = {
       active: {
         worker: { title: "Compte activé", body: "Vous pourrez postuler aux missions." },
         employer: { title: "Compte activé", body: "Vous pourrez publier vos missions." },
+      },
+      badge: {
+        worker: { title: "Badge « vérifié »", body: "Les recruteurs vous voient en premier." },
+        employer: { title: "Badge « vérifié »", body: "Les travailleurs vous font davantage confiance." },
       },
     },
     meanwhileTitle: "En attendant",

@@ -24,7 +24,11 @@ export type KycGate = {
   isRejected: boolean;
   /** Signed up without identity documents: they have to be sent. */
   isMissing: boolean;
-  /** True when the current profile may not apply, hire, or publish. */
+  /**
+   * True when the current profile may not apply, hire, or publish. The
+   * backend's `canWork` decides (unverified profiles may work while the admin
+   * allows it); an older API without it falls back to « verified only ».
+   */
   blocked: boolean;
   /** Which copy to show. Null when nothing is blocked. */
   reason: KycBlockReason | null;
@@ -39,7 +43,7 @@ export type KycGate = {
  *
  * Optimistic while loading — `blocked` stays false — matching how `useCanApply`
  * treats an in-flight quota. Safe because the server enforces the same rule via
- * KycVerifiedGuard, so the worst case is a button that briefly looks enabled.
+ * WorkAllowedGuard, so the worst case is a button that briefly looks enabled.
  */
 export function useKycGate(): KycGate {
   const { data: profile, isLoading } = useProfileMe();
@@ -49,7 +53,8 @@ export function useKycGate(): KycGate {
   const isPending = status === "PENDING";
   const isRejected = status === "REJECTED";
   const isMissing = status === "NOT_SUBMITTED";
-  const blocked = !isLoading && status != null && !isVerified;
+  const canWork = profile?.canWork ?? isVerified;
+  const blocked = !isLoading && status != null && !canWork;
 
   const reason: KycBlockReason | null = blocked ? kycBlockReason(status) : null;
 

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Seo } from "@/hooks/use-seo";
 import { cn } from "@/lib/utils";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
+import { useProfileMe } from "@/hooks/use-profile-me";
 import { statusPagesContent } from "@/content/onboarding/modals";
 
 const content = statusPagesContent.success;
@@ -73,14 +74,29 @@ export default function OnboardingSuccess() {
   const { price } = useDisplayCurrency(creditAmount > 0 ? [creditAmount] : []);
   const documentsLater = params.get("documents") === "later";
 
-  const steps: Step[] = [
-    { icon: Check, tone: "done", ...content.steps.account },
-    { icon: Camera, tone: "next", ...content.steps.photo },
-    documentsLater
-      ? { icon: IdCard, tone: "todo", ...content.steps.identityToSend }
-      : { icon: Clock, tone: "waiting", ...content.steps.identityPending },
-    { icon: Briefcase, tone: "later", ...content.steps.work },
-  ];
+  // Open at once while unverified profiles may work (the backend says so):
+  // work comes now, and the identity check only earns the badge. Until the
+  // profile loads — or on an older API — the steps read as before.
+  const { data: profile } = useProfileMe();
+  const canWork = profile?.canWork === true;
+
+  const steps: Step[] = canWork
+    ? [
+        { icon: Check, tone: "done", ...content.steps.account },
+        { icon: Briefcase, tone: "next", ...content.steps.workNow },
+        { icon: Camera, tone: "next", ...content.steps.photo },
+        documentsLater
+          ? { icon: IdCard, tone: "todo", ...content.steps.identityToSendWorking }
+          : { icon: Clock, tone: "waiting", ...content.steps.identityPendingWorking },
+      ]
+    : [
+        { icon: Check, tone: "done", ...content.steps.account },
+        { icon: Camera, tone: "next", ...content.steps.photo },
+        documentsLater
+          ? { icon: IdCard, tone: "todo", ...content.steps.identityToSend }
+          : { icon: Clock, tone: "waiting", ...content.steps.identityPending },
+        { icon: Briefcase, tone: "later", ...content.steps.work },
+      ];
 
   return (
     <>

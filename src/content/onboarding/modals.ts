@@ -29,6 +29,20 @@ export const statusPagesContent = {
         title: "Postulez ou publiez une mission",
         body: "Dès que votre identité est vérifiée.",
       },
+      // While unverified profiles may work: the account is open now, and the
+      // identity check earns the « vérifié » badge.
+      workNow: {
+        title: "Postulez ou publiez une mission",
+        body: "Dès maintenant : votre compte est actif.",
+      },
+      identityToSendWorking: {
+        title: "Obtenez le badge « vérifié »",
+        body: "Envoyez votre pièce d'identité et un selfie depuis votre profil, rubrique Vérification d'identité.",
+      },
+      identityPendingWorking: {
+        title: "Vérification de votre identité",
+        body: "Un agent Rabotka examine vos documents ; une fois validés, votre profil portera le badge « vérifié ».",
+      },
     },
     emailSent: "Un e-mail de confirmation a été envoyé à {profile_email}.",
     button: "Continuer",

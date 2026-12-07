@@ -85,11 +85,12 @@ export default function IdentityVerification() {
           <DocumentsForm
             rejected={status === "REJECTED"}
             rejectionReason={profile.rejectionReason ?? null}
+            canWork={profile.canWork === true}
           />
         ) : (
           // PENDING, and any status this client does not know yet: nothing
           // to send from here.
-          <PendingState role={role} />
+          <PendingState role={role} canWork={profile.canWork === true} />
         )}
       </main>
     </div>
@@ -137,7 +138,10 @@ function StatusHeader({
  * doing meanwhile — a page that only said « reçus » left nothing to do but
  * leave.
  */
-function PendingState({ role }: Readonly<{ role: Role }>) {
+function PendingState({
+  role,
+  canWork,
+}: Readonly<{ role: Role; canWork: boolean }>) {
   const steps = content.pending.steps;
   return (
     <div className="space-y-5">
@@ -145,7 +149,7 @@ function PendingState({ role }: Readonly<{ role: Role }>) {
         tone="amber"
         icon={Clock}
         title={content.pending.title}
-        body={content.pending.body}
+        body={canWork ? content.pending.bodyWorking : content.pending.body}
       />
 
       <section className="rounded-2xl bg-card p-4">
@@ -155,7 +159,12 @@ function PendingState({ role }: Readonly<{ role: Role }>) {
         <ol>
           <TimelineStep tone="done" icon={Check} {...steps.sent} />
           <TimelineStep tone="current" icon={Clock} {...steps.review} />
-          <TimelineStep tone="next" icon={ShieldCheck} {...steps.active[role]} last />
+          <TimelineStep
+            tone="next"
+            icon={ShieldCheck}
+            {...(canWork ? steps.badge : steps.active)[role]}
+            last
+          />
         </ol>
       </section>
 
@@ -256,7 +265,13 @@ function VerifiedState({ role }: Readonly<{ role: Role }>) {
 function DocumentsForm({
   rejected,
   rejectionReason,
-}: Readonly<{ rejected: boolean; rejectionReason: string | null }>) {
+  canWork,
+}: Readonly<{
+  rejected: boolean;
+  rejectionReason: string | null;
+  /** May already work: the documents earn the badge, nothing waits on them. */
+  canWork: boolean;
+}>) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [documentType, setDocumentType] =
@@ -367,7 +382,13 @@ function DocumentsForm({
   return (
     <div className="space-y-5">
       <p className="text-sm text-muted-foreground">
-        {rejected ? content.rejected.intro : content.missing.intro}
+        {rejected
+          ? canWork
+            ? content.rejected.introWorking
+            : content.rejected.intro
+          : canWork
+            ? content.missing.introWorking
+            : content.missing.intro}
       </p>
 
       {rejected && rejectionReason?.trim() && (
