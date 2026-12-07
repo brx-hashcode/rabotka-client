@@ -8,6 +8,8 @@ export const editProfileContent = {
     upload: "Importer une photo",
     build: "Créer un avatar",
     change: "Modifier la photo",
+    // No photo yet: there is nothing to change.
+    add: "Ajouter une photo",
     choose: "Une photo de vous, ou un avatar si vous préférez.",
     buildHint: "Coiffure, teint et couleur au choix",
     hint: "PNG ou JPG, jusqu’à 5 Mo",
