@@ -34,6 +34,7 @@ import { initialCvChoice } from "@/lib/profile-cv";
 import { CvUploadButton } from "@/features/profile-cv/components/cv-upload-button";
 import { formatDateTime, formatOfferAmount } from "@/lib/utils";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
+import { isDatedMission } from "@/lib/employment-type";
 
 type Props = {
   /** The offer: its questions, if any, are asked here before applying. */
@@ -41,7 +42,9 @@ type Props = {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly title: string;
-  /** Null for a CDI, CDD or stage — formatDateTime renders «—». */
+  /** MISSION, CDD, CDI…: the engagement warning is a mission's only. */
+  readonly employmentType: string | null | undefined;
+  /** The mission's start; null (or a closing date) for a CDI, CDD or stage. */
   readonly scheduledAt: string | null;
   readonly address: string;
   readonly amount?: number | null;
@@ -56,16 +59,18 @@ type Props = {
  * Bottom sheet shown before a worker applies, carrying the engagement warning
  * the WhatsApp flow used to show.
  *
- * Applying is not a free action — it shares the worker's contact details with
- * the employer, spends one of their applications for the day, and binds them to
- * a penalty if they cancel late. That has to be visible before they commit, not
- * discovered afterwards.
+ * Applying to a mission is not a free action — it binds the worker to be there
+ * on the day, and to a penalty if they cancel late. That has to be visible
+ * before they commit, not discovered afterwards. A CDI, CDD or stage has no
+ * start to be late for (the backend never penalises leaving one), so its sheet
+ * has neither the warning nor a date: the profile sent is shown below either way.
  */
 export function ApplyConfirmDrawer({
   jobOfferId,
   open,
   onOpenChange,
   title,
+  employmentType,
   scheduledAt,
   address,
   amount,
@@ -73,6 +78,7 @@ export function ApplyConfirmDrawer({
   isPending,
   onConfirm,
 }: Props) {
+  const mission = isDatedMission(employmentType);
   const { data: terms } = useApplicationTerms();
   const { price } = useDisplayCurrency(
     terms ? [terms.lateCancellationPenaltyFcfa] : [],
@@ -128,42 +134,46 @@ export function ApplyConfirmDrawer({
               />
             )}
             <dl className="space-y-2 rounded-xl bg-card p-3 text-left text-sm shadow-soft">
-              <RecapRow label="Date" value={formatDateTime(scheduledAt)} />
+              {mission && (
+                <RecapRow label="Date" value={formatDateTime(scheduledAt)} />
+              )}
               {amount != null && (
                 <RecapRow label="Montant" value={formatOfferAmount(amount, currency)} />
               )}
               <RecapRow label="Adresse" value={address} />
             </dl>
 
-            <div className="flex gap-3 rounded-xl bg-destructive/10 p-3 text-left">
-              <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
-              <div className="space-y-1 text-sm">
-                <p className="font-medium text-destructive">
-                  Engagement important
-                </p>
-                <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
-                  <li>Vos informations seront partagées avec le recruteur.</li>
-                  <li>Vous vous engagez à être présent et ponctuel.</li>
-                  <li>
-                    {terms ? (
-                      <>
-                        Une annulation moins de {terms.cancellationThresholdHours}{" "}
-                        heures avant le début entraîne une pénalité de{" "}
-                        <span className="font-medium text-foreground">
-                          {price(terms.lateCancellationPenaltyFcfa)}
-                        </span>
-                        .
-                      </>
-                    ) : (
-                      <>
-                        Une annulation tardive entraîne une pénalité.
-                      </>
-                    )}
-                  </li>
-                  <li>Votre score de fiabilité est impacté.</li>
-                </ul>
+            {mission && (
+              <div className="flex gap-3 rounded-xl bg-destructive/10 p-3 text-left">
+                <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
+                <div className="space-y-1 text-sm">
+                  <p className="font-medium text-destructive">
+                    Engagement important
+                  </p>
+                  <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
+                    <li>Vos informations seront partagées avec le recruteur.</li>
+                    <li>Vous vous engagez à être présent et ponctuel.</li>
+                    <li>
+                      {terms ? (
+                        <>
+                          Une annulation moins de {terms.cancellationThresholdHours}{" "}
+                          heures avant le début entraîne une pénalité de{" "}
+                          <span className="font-medium text-foreground">
+                            {price(terms.lateCancellationPenaltyFcfa)}
+                          </span>
+                          .
+                        </>
+                      ) : (
+                        <>
+                          Une annulation tardive entraîne une pénalité.
+                        </>
+                      )}
+                    </li>
+                    <li>Votre score de fiabilité est impacté.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
+            )}
 
             {me && (
               <div className="space-y-2 rounded-xl bg-card p-3 text-left shadow-soft">
