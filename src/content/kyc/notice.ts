@@ -30,18 +30,22 @@ export const kycContent = {
       body: "Pour la sécurité de tous sur Rabotka, envoyez votre pièce d'identité et un selfie. Votre profil portera ensuite le badge « vérifié » et passera en tête des suggestions.",
       actionLabel: "Vérifier mon profil",
       hint: "Pour la sécurité de tous, et le badge « vérifié »",
+      // A status, not an action: verifying is done from « Mes informations ».
+      badge: "Non vérifié",
     },
     rejected: {
       title: "Vérification refusée",
       body: "Pour la sécurité de tous sur Rabotka, envoyez de nouveaux documents : votre dossier sera réexaminé, et une fois validé votre profil portera le badge « vérifié ».",
       actionLabel: "Envoyer de nouveaux documents",
       hint: "Envoyez de nouveaux documents",
+      badge: "Non vérifié",
     },
     pending: {
       title: "Vérification en cours",
       body: "Un agent Rabotka examine vos documents. Une fois validés, votre profil portera le badge « vérifié ».",
       actionLabel: "Voir mon dossier",
       hint: "Un agent examine vos documents",
+      badge: "En vérification",
     },
   },
 } as const;

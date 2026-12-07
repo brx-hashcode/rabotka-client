@@ -22,7 +22,7 @@ import { EditProfileSheetButton } from "@/features/profile/components/edit-profi
 import { InvoicesSheetButton } from "@/features/profile/components/invoices-sheet-button";
 import { ReferralSheetButton } from "@/features/profile/components/referral-sheet-button";
 import { ProfileIdentity } from "@/features/portfolio/components/profile-identity";
-import { VerifyProfileRow } from "@/features/kyc";
+import { VerifyProfileBadge } from "@/features/kyc";
 import {
   profileChecklist,
   type ChecklistStep,
@@ -91,6 +91,9 @@ export default function Profile() {
 
   const fullName = `${profile.firstName} ${profile.lastName}`.trim();
   const isEmployer = profile.profileType === "EMPLOYER";
+  // VerifyProfileBadge shows: not verified, and already allowed to work.
+  const asksVerification =
+    profile.verificationStatus !== "VERIFIED" && profile.canWork === true;
   // Only once the publications are in: computed before, it showed « 0/3 »
   // and a low percentage on every reload, then jumped.
   // The same for the LinkedIn link; failing to load it leaves its step out.
@@ -127,7 +130,8 @@ export default function Profile() {
           // the status only when it needs saying: « Actif » is the normal case.
           hasAccountSwitch(profile) ||
           profile.status !== "ACTIVE" ||
-          hasLinkedin ? (
+          hasLinkedin ||
+          asksVerification ? (
             <div className="flex flex-wrap items-center gap-2">
               {hasAccountSwitch(profile) && <AccountTypeTag profile={profile} />}
               {hasLinkedin && (
@@ -140,6 +144,9 @@ export default function Profile() {
                   {linkedinContent.title}
                 </button>
               )}
+              {/* Unverified but already working: verify, for everyone's
+                  safety. A tag, so the card stays short. */}
+              <VerifyProfileBadge profile={profile} />
               {profile.status !== "ACTIVE" && (
                 <AccountStatusBadge status={profile.status} />
               )}
@@ -147,14 +154,7 @@ export default function Profile() {
           ) : null
         }
         // The other account on the same number, one tap away (or to add).
-        // Unverified but already working: verify, for everyone's safety —
-        // then the other account on the same number.
-        below={
-          <>
-            <VerifyProfileRow profile={profile} />
-            <AccountSwitch profile={profile} />
-          </>
-        }
+        below={<AccountSwitch profile={profile} />}
       />
 
       {/* The three numbers, each a way into what it counts. */}
