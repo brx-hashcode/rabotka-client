@@ -25,6 +25,7 @@ import {
 } from "@/hooks/use-application";
 import {
   ScreenHeader,
+  ApplicantLinkedinLine,
   APPLICATION_STATUS_LABELS,
   getApplicationStatusVariant,
   isClosedToNewCandidates,
@@ -271,6 +272,7 @@ const WorkerCard = ({
           {worker.description}
         </p>
       )}
+      <ApplicantLinkedinLine url={worker.linkedinUrl} />
 
       {/* The two ways to look into this candidate, at the bottom of the card
           they act on — the way every other card in the app carries its own

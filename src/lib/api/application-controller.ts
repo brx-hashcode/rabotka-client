@@ -34,6 +34,8 @@ export type ApplicationDetailApplication = {
     avatarUrl: string | null;
     reliabilityScore: number | null;
     description: string | null;
+    /** The worker's public LinkedIn profile, sent with every application. */
+    linkedinUrl: string | null;
   };
   jobOffer: {
     id: string;
@@ -95,6 +97,7 @@ type BackendApplication = {
     avatar_url?: string | null;
     reliability_score?: number | null;
     description?: string | null;
+    linkedin_url?: string | null;
   };
   job_offer?: {
     id: string;
@@ -140,6 +143,7 @@ function mapApplication(a: BackendApplication): ApplicationDetailApplication {
       avatarUrl: a.worker?.avatar_url ?? null,
       reliabilityScore: a.worker?.reliability_score ?? null,
       description: a.worker?.description ?? null,
+      linkedinUrl: a.worker?.linkedin_url ?? null,
     },
     jobOffer: {
       id: a.job_offer?.id ?? "",

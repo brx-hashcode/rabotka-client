@@ -18,3 +18,4 @@ export {
   isClosedToApplications,
   closedToCandidatesReason,
 } from "./config/job-status";
+export { ApplicantLinkedinLine } from "./components/applicant-linkedin";
