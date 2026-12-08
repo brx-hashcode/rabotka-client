@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   Check,
   FileText,
   IdCard,
   Loader2,
+  Mic,
   Paperclip,
+  Square,
   X,
 } from "lucide-react";
 
@@ -381,7 +383,14 @@ function Questions({
                 </span>
               )}
             </legend>
-            {q.kind === "FILE" ? (
+            {q.kind === "VOICE" ? (
+              <VoiceAnswer
+                jobOfferId={jobOfferId}
+                value={value}
+                onChange={(v) => onChange(q.id, v)}
+                onUploading={(on) => onUploading(q.id, on)}
+              />
+            ) : q.kind === "FILE" ? (
               <FileAnswer
                 jobOfferId={jobOfferId}
                 value={value}
@@ -530,6 +539,261 @@ function FileAnswer({
           }}
         />
       </label>
+      {error && <p className="text-xs text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+const VOICE_MAX_SECONDS = 120;
+const VOICE_MAX_BYTES = 8 * 1024 * 1024;
+
+function pickVoiceMime(): string | undefined {
+  if (typeof MediaRecorder === "undefined") return undefined;
+  return ["audio/webm;codecs=opus", "audio/mp4"].find((m) =>
+    MediaRecorder.isTypeSupported(m),
+  );
+}
+
+function formatClock(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  return `${m}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+/**
+ * A « Réponse vocale » question: up to 2 minutes recorded in the app, sent as
+ * soon as it stops (so an optional answer is never silently left out), and
+ * listened back; its answer (`<id>:<name>`) goes with the application. Where
+ * the mic is unavailable or refused, a file picker (the phone's recorder).
+ */
+function VoiceAnswer({
+  jobOfferId,
+  value,
+  onChange,
+  onUploading,
+}: Readonly<{
+  jobOfferId: string;
+  value: string;
+  onChange: (value: string) => void;
+  onUploading: (on: boolean) => void;
+}>) {
+  const canRecord =
+    typeof navigator !== "undefined" &&
+    !!navigator.mediaDevices?.getUserMedia &&
+    typeof MediaRecorder !== "undefined";
+  const [fallback, setFallback] = useState(!canRecord);
+  const [recording, setRecording] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [clip, setClip] = useState<{ file: File; url: string } | null>(null);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const urlRef = useRef<string | null>(null);
+
+  function releaseMic() {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = null;
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  }
+
+  useEffect(
+    () => () => {
+      const rec = recorderRef.current;
+      if (rec && rec.state !== "inactive") {
+        rec.onstop = null;
+        rec.stop();
+      }
+      releaseMic();
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    },
+    [],
+  );
+
+  function keep(file: File) {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    const url = URL.createObjectURL(file);
+    urlRef.current = url;
+    setClip({ file, url });
+    void send(file);
+  }
+
+  function discard() {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = null;
+    setClip(null);
+    setSeconds(0);
+    setError("");
+    onChange("");
+  }
+
+  async function start() {
+    setError("");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      const mimeType = pickVoiceMime();
+      const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const chunks: Blob[] = [];
+      rec.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+      rec.onstop = () => {
+        releaseMic();
+        setRecording(false);
+        const type = rec.mimeType || mimeType || "audio/webm";
+        const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+        const blob = new Blob(chunks, { type });
+        if (blob.size === 0) {
+          setError("Rien n'a été enregistré. Réessayez.");
+          return;
+        }
+        keep(new File([blob], `reponse-vocale.${ext}`, { type }));
+      };
+      recorderRef.current = rec;
+      rec.start();
+      setSeconds(0);
+      setRecording(true);
+      const began = Date.now();
+      timerRef.current = setInterval(() => {
+        const s = Math.floor((Date.now() - began) / 1000);
+        setSeconds(Math.min(s, VOICE_MAX_SECONDS));
+        if (s >= VOICE_MAX_SECONDS) stop();
+      }, 250);
+    } catch {
+      releaseMic();
+      setFallback(true);
+      setError("Le micro n'est pas accessible. Choisissez plutôt un enregistrement.");
+    }
+  }
+
+  function stop() {
+    const rec = recorderRef.current;
+    if (rec && rec.state !== "inactive") rec.stop();
+  }
+
+  async function send(file: File) {
+    if (file.size > VOICE_MAX_BYTES) {
+      setError("Cet enregistrement dépasse 8 Mo.");
+      return;
+    }
+    setError("");
+    setPending(true);
+    onUploading(true);
+    try {
+      const sent = await uploadAnswerFile(jobOfferId, file, "VOICE");
+      onChange(sent.value);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "L'enregistrement n'a pas pu être envoyé. Réessayez.",
+      );
+    } finally {
+      setPending(false);
+      onUploading(false);
+    }
+  }
+
+  if (clip) {
+    return (
+      <div className="space-y-2">
+        <audio src={clip.url} controls className="w-full" />
+        <div className="flex items-center gap-2">
+          {pending ? (
+            <span className="flex flex-1 items-center gap-2 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
+              Envoi…
+            </span>
+          ) : value ? (
+            <span className="flex flex-1 items-center gap-2 text-sm font-medium">
+              <Check className="size-4 shrink-0 text-whatsapp-dark" />
+              Réponse vocale prête
+            </span>
+          ) : (
+            <Button
+              type="button"
+              size="sm"
+              className="flex-1"
+              onClick={() => void send(clip.file)}
+            >
+              Réessayer l'envoi
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={pending}
+            onClick={discard}
+          >
+            Recommencer
+          </Button>
+        </div>
+        {error && <p className="text-xs text-destructive">{error}</p>}
+      </div>
+    );
+  }
+
+  // Sent earlier (the drawer was reopened): nothing to play back here.
+  if (value) {
+    return (
+      <div className="flex items-center gap-2 rounded-lg bg-background px-3 py-2">
+        <Check className="size-4 shrink-0 text-whatsapp-dark" />
+        <span className="min-w-0 flex-1 text-sm font-medium">
+          Réponse vocale prête
+        </span>
+        <button
+          type="button"
+          onClick={discard}
+          className="rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          Recommencer
+        </button>
+      </div>
+    );
+  }
+
+  if (fallback) {
+    return (
+      <div className="space-y-1">
+        <p className="text-xs text-muted-foreground">
+          L'enregistrement n'est pas disponible ici : choisissez un enregistrement
+          audio de votre téléphone.
+        </p>
+        <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed bg-background px-3 py-2.5 text-sm hover:bg-muted">
+          <Mic className="size-4 shrink-0" />
+          <span className="font-medium">Choisir un enregistrement</span>
+          <input
+            type="file"
+            accept="audio/*"
+            className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) keep(f);
+            }}
+          />
+        </label>
+        {error && <p className="text-xs text-destructive">{error}</p>}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-1">
+      {recording ? (
+        <Button type="button" size="sm" variant="destructive" onClick={stop}>
+          <Square className="size-4" />
+          Arrêter · {formatClock(seconds)} / {formatClock(VOICE_MAX_SECONDS)}
+        </Button>
+      ) : (
+        <Button type="button" size="sm" variant="outline" onClick={() => void start()}>
+          <Mic className="size-4" />
+          Enregistrer (2 min au plus)
+        </Button>
+      )}
       {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );

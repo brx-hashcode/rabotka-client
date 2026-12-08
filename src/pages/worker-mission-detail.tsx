@@ -275,7 +275,9 @@ export default function WorkerMissionDetail() {
                   <div key={answer.label}>
                     <dt className="text-muted-foreground">{answer.label}</dt>
                     <dd className="mt-0.5 whitespace-pre-line break-words font-medium text-foreground">
-                      {answer.value}
+                      {answer.kind === "VOICE"
+                        ? "Réponse vocale envoyée"
+                        : answer.value}
                     </dd>
                   </div>
                 ))}

@@ -24,7 +24,7 @@ export type ApplicationState =
 /** A question the employer asks when applying (offer detail only). */
 export type ApplyQuestion = {
   id: string;
-  kind: "YES_NO" | "CHOICE" | "SHORT_TEXT" | "LONG_TEXT" | "NUMBER" | "DATE" | "FILE";
+  kind: "YES_NO" | "CHOICE" | "SHORT_TEXT" | "LONG_TEXT" | "NUMBER" | "DATE" | "FILE" | "VOICE";
   label: string;
   options: string[];
   required: boolean;
@@ -277,10 +277,12 @@ class JobFeedController extends RabotkaBaseController {
   async uploadAnswerFile(
     jobOfferId: string,
     file: File,
+    kind?: "VOICE",
   ): Promise<{ id: string; name: string; value: string }> {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      if (kind) formData.append("kind", kind);
       return await this.post<{ id: string; name: string; value: string }>(
         `/profile/jobs/${jobOfferId}/answer-files`,
         formData,
