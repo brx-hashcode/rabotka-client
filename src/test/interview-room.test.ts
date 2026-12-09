@@ -10,6 +10,9 @@ describe("interviewRoom", () => {
     expect(interviewRoom("https://business.rabotka.work/visio/Rabotka-abc123/")).toBe(
       "Rabotka-abc123",
     );
+    expect(interviewRoom("https://business.rabotka.work/video/Rabotka-abc123")).toBe(
+      "Rabotka-abc123",
+    );
   });
 
   it("leaves another service's link to open outside the app", () => {
