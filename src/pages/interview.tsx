@@ -25,6 +25,9 @@ import type {
 } from "@/lib/api/interview-controller";
 import { cn } from "@/lib/utils";
 import { interviewRoom } from "@/features/interview/interview-room";
+import { PracticeCard } from "@/features/interview/components/practice-card";
+import { usePracticeState } from "@/hooks/use-interview-practice";
+import { showPracticeCard } from "@/lib/interview-practice";
 
 const longWhen = (iso: string) => {
   const d = new Date(iso);
@@ -411,6 +414,17 @@ function InterviewDetails({
           )}
         </section>
       )}
+
+      {/* Practising it with the AI: the worker's alone, never the recruiter's.
+          Last, under the answer the recruiter waits for. */}
+      <Practice interviewId={i.id} />
     </>
   );
+}
+
+/** « S'entraîner à l'entretien »: hidden when closed with no past session. */
+function Practice({ interviewId }: Readonly<{ interviewId: string }>) {
+  const { data: state } = usePracticeState(interviewId);
+  if (!state || !showPracticeCard(state)) return null;
+  return <PracticeCard interviewId={interviewId} state={state} />;
 }

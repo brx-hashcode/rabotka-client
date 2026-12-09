@@ -1,0 +1,173 @@
+/*
+ * The practice's orb: a round, cloudy Rabotka-green ball that drifts and
+ * swells with the sound. `--orb-level` (0 to 1) is set every frame from
+ * JavaScript; everything else is CSS. Three looks: the AI speaking (bright,
+ * lime clouds, quick drift), listening (deeper green, the glow follows the
+ * voice), thinking (dimmed, slow breathing).
+ */
+.practice-orb {
+  --orb-level: 0;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  transform: scale(calc(0.9 + var(--orb-level) * 0.24));
+  filter: brightness(calc(0.96 + var(--orb-level) * 0.3));
+  transition: transform 80ms linear, filter 80ms linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.practice-orb__glow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    hsl(var(--whatsapp) / 0.45) 0%,
+    hsl(var(--whatsapp) / 0.18) 45%,
+    transparent 70%
+  );
+  filter: blur(22px);
+  opacity: calc(0.45 + var(--orb-level) * 0.55);
+}
+
+.practice-orb__body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    hsl(var(--lime)) 0%,
+    hsl(var(--whatsapp)) 48%,
+    hsl(var(--whatsapp-dark)) 100%
+  );
+  /* Safari clips blurred children to the circle only with this. */
+  isolation: isolate;
+  transform: translateZ(0);
+  /* A clip the GPU draws as a circle too: overflow and the radius alone left
+     a dark seam at the edge while the clouds turned. */
+  clip-path: circle(50% at 50% 50%);
+}
+
+.practice-orb__cloud {
+  position: absolute;
+  inset: -30%;
+  filter: blur(16px);
+  mix-blend-mode: screen;
+  animation: practice-orb-drift 16s linear infinite;
+}
+
+.practice-orb__cloud--a {
+  background:
+    radial-gradient(circle at 30% 38%, hsl(var(--lime) / 0.9) 0 14%, transparent 40%),
+    radial-gradient(circle at 68% 70%, hsl(0 0% 100% / 0.35) 0 10%, transparent 34%);
+}
+
+.practice-orb__cloud--b {
+  background:
+    radial-gradient(circle at 65% 30%, hsl(var(--whatsapp-light) / 0.55) 0 12%, transparent 36%),
+    radial-gradient(circle at 35% 72%, hsl(var(--lime) / 0.6) 0 12%, transparent 38%);
+  animation-duration: 23s;
+  animation-direction: reverse;
+}
+
+.practice-orb__cloud--c {
+  /* Shade, not ink: a multiplied dark green turned near black over the
+     listening look's deeper body. */
+  background: radial-gradient(
+    circle at 50% 50%,
+    hsl(var(--whatsapp-dark) / 0.45) 0 16%,
+    transparent 46%
+  );
+  mix-blend-mode: normal;
+  animation-name: practice-orb-wander;
+  animation-duration: 19s;
+}
+
+/* The AI speaking: bright, quick. */
+.practice-orb[data-mode="speaking"] .practice-orb__cloud {
+  animation-duration: 7s;
+}
+.practice-orb[data-mode="speaking"] .practice-orb__cloud--b {
+  animation-duration: 11s;
+}
+
+/* Listening: deeper green, the light low, the glow wide. */
+.practice-orb[data-mode="listening"] .practice-orb__body {
+  background: radial-gradient(
+    circle at 50% 70%,
+    hsl(var(--whatsapp)) 0%,
+    hsl(var(--whatsapp-dark)) 100%
+  );
+}
+.practice-orb[data-mode="listening"] .practice-orb__glow {
+  inset: -22%;
+}
+.practice-orb[data-mode="listening"] .practice-orb__cloud {
+  animation-duration: 12s;
+}
+
+/* Thinking: dimmed, breathing on its own. */
+.practice-orb[data-mode="thinking"] {
+  animation: practice-orb-breathe 2.4s ease-in-out infinite;
+}
+.practice-orb[data-mode="thinking"] .practice-orb__body {
+  filter: saturate(0.65);
+}
+.practice-orb[data-mode="thinking"] .practice-orb__cloud {
+  animation-duration: 5s;
+}
+
+/* Waiting for a tap. */
+.practice-orb[data-mode="idle"] .practice-orb__cloud {
+  animation-duration: 28s;
+}
+
+@keyframes practice-orb-drift {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes practice-orb-wander {
+  0%,
+  100% {
+    transform: translate(-8%, 6%) scale(1);
+  }
+  33% {
+    transform: translate(10%, -4%) scale(1.15);
+  }
+  66% {
+    transform: translate(-4%, -10%) scale(0.92);
+  }
+}
+
+@keyframes practice-orb-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Still: only a gentle change of light with the sound. */
+@media (prefers-reduced-motion: reduce) {
+  .practice-orb,
+  .practice-orb * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .practice-orb {
+    transform: none;
+    filter: none;
+    opacity: calc(0.78 + var(--orb-level) * 0.22);
+  }
+}

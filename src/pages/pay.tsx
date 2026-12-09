@@ -25,6 +25,7 @@ import { useInitiatePayment } from "@/hooks/use-initiate-payment";
 import { useGoBack } from "@/hooks/use-go-back";
 import { usePaymentSocket } from "@/hooks/use-payment-socket";
 import { getQueryClient } from "@/app/providers";
+import { safeDestination } from "@/lib/safe-destination";
 import {
   ArrowLeft,
   Check,
@@ -56,7 +57,9 @@ export default function Pay() {
   const [searchParams] = useSearchParams();
   // Present only when the pay page was opened from inside the app (not an
   // external WhatsApp link) — lets us offer a "Retour" button back into the app.
-  const returnTo = searchParams.get("return");
+  // Only ever a path inside the app: the link can be edited by anyone.
+  const rawReturn = searchParams.get("return");
+  const returnTo = rawReturn ? safeDestination(rawReturn) : null;
   const goBack = useGoBack("/home");
   const { data: payment, isLoading, error } = usePaymentByToken(token);
   const { mutate: initiate, isPending } = useInitiatePayment(token ?? "");

@@ -52,4 +52,11 @@ describe("safeDestination", () => {
   it("keeps a dotted segment that is not traversal", () => {
     expect(safeDestination("p/awa.menagere")).toBe("/p/awa.menagere");
   });
+
+  it("keeps the query of the pay page's way back", () => {
+    // pay.tsx: `?return=` after a practice session bought by mobile money.
+    expect(safeDestination("/entretiens/abc/entrainement?paye=1")).toBe(
+      "/entretiens/abc/entrainement?paye=1",
+    );
+  });
 });
