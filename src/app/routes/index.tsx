@@ -59,6 +59,7 @@ const Applications = lazy(() => import("@/pages/applications"));
 const WorkerMissionDetail = lazy(() => import("@/pages/worker-mission-detail"));
 const InterviewPage = lazy(() => import("@/pages/interview"));
 const InterviewCall = lazy(() => import("@/pages/interview-call"));
+const InterviewPractice = lazy(() => import("@/pages/interview-practice"));
 const WorkerApplications = lazy(() => import("@/pages/worker-applications"));
 const WorkerMissionPayment = lazy(
   () => import("@/pages/worker-mission-payment"),
@@ -163,6 +164,21 @@ export function AppRoutes() {
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
               <InterviewCall />
+            </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/* « S'entraîner à l'entretien »: the worker's practice with the AI.
+          A focused flow: no tab bar under the voice controls, and no pull
+          to refresh that would cut a session mid-answer. */}
+      <Route
+        path="/entretiens/:id/entrainement"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell withNav={false}>
+                <InterviewPractice />
+              </AppShell>
             </AuthGuard>
           </Suspense>
         }
