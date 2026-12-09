@@ -48,3 +48,18 @@ export function serverMessage(error: unknown): string | null {
   const message = error.message.trim();
   return message.length > 0 ? message : null;
 }
+
+/**
+ * The server says the thing does not exist (any more).
+ *
+ * Same caveat as `isUnauthorized`: only callers that check before
+ * `handleError` still have `statusCode`.
+ */
+export function isNotFound(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "statusCode" in error &&
+    (error as { statusCode: unknown }).statusCode === 404
+  );
+}

@@ -12,6 +12,7 @@ import {
   Calendar,
   Coins,
   FileText,
+  FileX,
   Globe,
   MapPin,
   Star,
@@ -161,7 +162,30 @@ export default function WorkerMissionDetail() {
         </div>
       )}
 
-      {!isLoading && (isError || !mission) && (
+      {/* Deleted, or its offer was archived: retrying cannot bring it back. */}
+      {!isLoading && !isError && mission === null && (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
+          <div className="bg-muted flex size-14 items-center justify-center rounded-full">
+            <FileX className="text-muted-foreground size-7" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-foreground text-sm font-medium">
+              Cette candidature n'est plus disponible.
+            </p>
+            <p className="text-muted-foreground max-w-xs text-xs">
+              L'offre ou la candidature a été retirée de Rabotka.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={() => navigate("/mes-candidatures", { replace: true })}
+          >
+            Voir mes candidatures
+          </Button>
+        </div>
+      )}
+
+      {!isLoading && (isError || mission === undefined) && (
         <QueryErrorState
           className="flex-1"
           message="Impossible de charger cette mission."

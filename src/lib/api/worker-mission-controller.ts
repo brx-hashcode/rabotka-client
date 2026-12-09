@@ -1,4 +1,5 @@
 import { RabotkaBaseController } from "./base-controller";
+import { isNotFound } from "./errors";
 import type { EmploymentTypeValue } from "@/lib/employment-type";
 import type { JobOfferStatus } from "./job-offer-controller";
 
@@ -130,10 +131,12 @@ class WorkerMissionController extends RabotkaBaseController {
     }
   }
 
-  async getWorkerMission(id: string): Promise<WorkerMission> {
+  /** Null when it is gone: deleted, or its offer was archived by an admin. */
+  async getWorkerMission(id: string): Promise<WorkerMission | null> {
     try {
       return await this.get<WorkerMission>(`/profile/worker/missions/${id}`);
     } catch (error) {
+      if (isNotFound(error)) return null;
       this.handleError(error);
     }
   }
