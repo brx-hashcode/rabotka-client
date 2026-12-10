@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { VideoOff } from "lucide-react";
 
 /**
- * A call on our own Jitsi, embedded in the page: the event visio (/reunion)
- * and the interview visio (/entretiens/:id/visio) both use it. The token and
+ * A call on our own Jitsi, embedded in the page: the event visio (/meeting)
+ * and the interview visio (/interviews/:id/video) both use it. The token and
  * the room come from the API.
  */
 export type HostedJoin = {

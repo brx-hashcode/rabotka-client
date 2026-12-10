@@ -53,6 +53,12 @@ const NUMERIC = /^\d+$/;
 const OPAQUE = /^[A-Za-z0-9_-]{16,}$/;
 
 /**
+ * A route name of several lowercase words, `received-applications`: long
+ * enough for OPAQUE, but no token is lowercase words joined by hyphens.
+ */
+const ROUTE_WORDS = /^[a-z]+(?:-[a-z]+)+$/;
+
+/**
  * Takes a pathname only — never a full URL.
  *
  * The query string and the fragment are dropped by never being passed in,
@@ -78,6 +84,7 @@ export function sanitizePath(pathname: string): string {
     }
     if (UUID.test(segment)) return ":id";
     if (NUMERIC.test(segment)) return ":id";
+    if (ROUTE_WORDS.test(segment)) return segment;
     if (OPAQUE.test(segment)) return ":id";
     return segment;
   });

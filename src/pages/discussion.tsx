@@ -252,7 +252,7 @@ export default function Discussion() {
    * that case falls back to the conversation list.
    */
   const goBack = () =>
-    location.key === "default" ? navigate("/discussions") : navigate(-1);
+    location.key === "default" ? navigate("/messages") : navigate(-1);
 
   // The live page and whatever history has been opened, as one thread. The API
   // returns newest-first for pagination; a thread reads oldest-first.
@@ -509,7 +509,7 @@ export default function Discussion() {
    */
   return (
     <div
-      className="flex h-dvh flex-col"
+      className="relative flex h-dvh flex-col"
       style={
         keyboard
           ? {
@@ -522,15 +522,19 @@ export default function Discussion() {
           : undefined
       }
     >
-      {/* ── Header: who you are talking to, and whether they are there. ── */}
-      <header className="z-10 flex shrink-0 items-center gap-2 bg-card px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-soft">
+      {/* ── Header: who you are talking to, and whether they are there. ──
+          As in today's WhatsApp: the chat's own colour, translucent and
+          blurred, floating over the thread (the messages pass under it), with
+          no edge of its own. The thread leaves its height at the top. */}
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center gap-2 bg-chat-wallpaper/80 px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl backdrop-saturate-150">
+        {/* The same back button as every other screen (ScreenHeader). */}
         <button
           type="button"
           aria-label="Retour"
           onClick={goBack}
-          className="flex h-10 w-9 shrink-0 items-center justify-center rounded-md active:bg-muted"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-foreground shadow-soft transition-transform duration-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-foreground/25 motion-reduce:active:scale-100"
         >
-          <ArrowLeft className="h-5 w-5" strokeWidth={1.75} />
+          <ArrowLeft className="h-5 w-5" />
         </button>
 
         {/* Tappable ONE WAY ONLY. An employer opens the worker they are talking
@@ -540,7 +544,7 @@ export default function Discussion() {
         <ProfileLink
           enabled={canOpenProfile}
           name={name}
-          onOpen={() => navigate(`/recommandations/${discussion?.counterpartId}`)}
+          onOpen={() => navigate(`/recommendations/${discussion?.counterpartId}`)}
         >
           {discussion ? (
             <CounterpartAvatar
@@ -555,7 +559,7 @@ export default function Discussion() {
 
           <div className="min-w-0 flex-1 pl-1 text-left">
             {discussion ? (
-              <p className="truncate text-[15px] font-semibold leading-tight">
+              <p className="truncate text-base font-semibold leading-tight">
                 {name}
               </p>
             ) : (
@@ -565,7 +569,7 @@ export default function Discussion() {
                 says. */}
             <p
               className={cn(
-                "truncate text-xs leading-tight",
+                "mt-0.5 truncate text-[12.5px] leading-tight",
                 counterpartTyping || discussion?.counterpartOnline
                   ? "text-whatsapp"
                   : "text-muted-foreground",
@@ -609,7 +613,9 @@ export default function Discussion() {
           // `overscroll-contain`: without it, dragging past the top of the thread
           // rubber-bands the whole page, which is the clearest tell that this is
           // a web page and not an app.
-          className="chat-wallpaper flex-1 overflow-y-auto overscroll-contain px-3 pb-2 pt-3"
+          // The top clears the floating header (its height and the notch),
+          // so the first message starts under it, not behind it.
+          className="chat-wallpaper flex-1 overflow-y-auto overscroll-contain px-3 pb-2 pt-[calc(max(0.5rem,env(safe-area-inset-top))+4.25rem)]"
         >
           {/* The standing rule, as a system notice at the head of the thread —
               the same place and shape WhatsApp uses for its encryption notice,
@@ -855,7 +861,7 @@ export default function Discussion() {
           workerId={discussion.counterpartId}
           workerName={discussion.counterpartName}
           onConfirm={() =>
-            navigate(`/recommandations/${discussion.counterpartId}/contact`)
+            navigate(`/recommendations/${discussion.counterpartId}/contact`)
           }
         />
       )}
@@ -867,7 +873,7 @@ export default function Discussion() {
           employerName={discussion.counterpartName}
           unlock={workerUnlock}
           onConfirm={() =>
-            navigate(`/applications/${discussion.applicationId}/paiement`)
+            navigate(`/applications/${discussion.applicationId}/payment`)
           }
         />
       )}

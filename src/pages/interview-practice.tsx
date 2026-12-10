@@ -29,13 +29,13 @@ import { VOICE_MAX_SECONDS, formatMinutes } from "@/lib/voice-recording";
 const PAYMENT_WAIT_MS = 60_000;
 
 /**
- * « S'entraîner à l'entretien » (/entretiens/:id/entrainement): the worker
- * practises their interview with the AI. Without `?seance=` it is the
+ * « S'entraîner à l'entretien » (/interviews/:id/practice): the worker
+ * practises their interview with the AI. Without `?session=` it is the
  * introduction (how it works, then start, resume or pay); with it, that
  * session: its next question, or its debrief once answered, which is also
  * how a past session's debrief opens. Only the worker sees any of it.
  *
- * `?paye=1` is the way back from the pay page: until the payment is counted
+ * `?paid=1` is the way back from the pay page: until the payment is counted
  * (a minute at most) the page asks again, and says so, so that a payment
  * still landing is not paid a second time.
  */
@@ -43,8 +43,8 @@ export default function InterviewPractice() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const practiceId = searchParams.get("seance");
-  const backFromPayment = searchParams.get("paye") === "1";
+  const practiceId = searchParams.get("session");
+  const backFromPayment = searchParams.get("paid") === "1";
   const [waitingSince] = useState(() => Date.now());
   const [paymentWaitOver, setPaymentWaitOver] = useState(false);
 
@@ -71,7 +71,7 @@ export default function InterviewPractice() {
       setSearchParams(
         (p) => {
           const next = new URLSearchParams(p);
-          next.delete("paye");
+          next.delete("paid");
           return next;
         },
         { replace: true },
@@ -84,7 +84,7 @@ export default function InterviewPractice() {
       <ScreenHeader
         title="S'entraîner à l'entretien"
         subtitle={interview?.jobTitle}
-        onBack={() => navigate(`/entretiens/${id}`)}
+        onBack={() => navigate(`/interviews/${id}`)}
       />
       <Seo title="S'entraîner à l'entretien — Rabotka" noIndex />
       <main className="space-y-4 px-4 pb-8 pt-2">
@@ -105,7 +105,7 @@ export default function InterviewPractice() {
               serverMessage(stateQuery.error) ??
               "L'entraînement n'a pas pu être chargé. Vérifiez votre connexion et réessayez."
             }
-            onBack={() => navigate(`/entretiens/${id}`)}
+            onBack={() => navigate(`/interviews/${id}`)}
           />
         ) : (
           <Intro
@@ -190,7 +190,7 @@ function Session({
           serverMessage(error) ??
           "Cette séance n'a pas pu être chargée. Vérifiez votre connexion et réessayez."
         }
-        onBack={() => navigate(`/entretiens/${interviewId}`)}
+        onBack={() => navigate(`/interviews/${interviewId}`)}
       />
     );
   }
@@ -273,7 +273,7 @@ function DebriefActions({
         type="button"
         variant="secondary"
         className="h-12 w-full rounded-full"
-        onClick={() => navigate(`/entretiens/${interviewId}`)}
+        onClick={() => navigate(`/interviews/${interviewId}`)}
       >
         Retour à l'entretien
       </Button>

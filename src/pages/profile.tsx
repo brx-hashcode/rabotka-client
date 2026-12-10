@@ -164,7 +164,7 @@ export default function Profile() {
           value={price(profile.walletBalance)}
           ariaLabel={`Solde : ${price(profile.walletBalance)}. Recharger`}
           hint="Recharger"
-          onClick={() => navigate("/portefeuille")}
+          onClick={() => navigate("/wallet")}
         />
         {isEmployer ? (
           <StatTile
@@ -176,7 +176,7 @@ export default function Profile() {
           <StatTile
             value={String(profile.applicationsCount)}
             label="Candidatures"
-            onClick={() => navigate("/mes-candidatures")}
+            onClick={() => navigate("/my-applications")}
           />
         )}
         <StatTile
@@ -252,7 +252,7 @@ export default function Profile() {
               <Row
                 icon={UsersRound}
                 label="Profils contactés"
-                onClick={() => navigate("/profils-contactes")}
+                onClick={() => navigate("/contacted-profiles")}
               />
             </div>
           </>
@@ -272,7 +272,7 @@ export default function Profile() {
           icon={Wallet}
           label="Portefeuille"
           detail={price(profile.walletBalance)}
-          onClick={() => navigate("/portefeuille")}
+          onClick={() => navigate("/wallet")}
         />
         <InvoicesSheetButton asRow />
         <ReferralSheetButton asRow />

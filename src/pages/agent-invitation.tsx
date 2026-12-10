@@ -109,7 +109,7 @@ export default function AgentInvitation() {
                       label: "Voir ma candidature",
                       to: `/applications/${state.applicationId}`,
                     }
-                  : { label: "Mes candidatures", to: "/mes-candidatures" }
+                  : { label: "Mes candidatures", to: "/my-applications" }
               }
             />
           );

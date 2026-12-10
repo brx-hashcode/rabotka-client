@@ -2,7 +2,7 @@
  * Which tab the bottom bar lights for a path.
  *
  * NavLink's `end` lit a tab on its own path only, so every detail screen
- * (/offres/:id, /applications/:id, …) showed the bar with nothing lit. Path
+ * (/offers/:id, /applications/:id, …) showed the bar with nothing lit. Path
  * prefixes alone cannot fix that: a worker reaches /applications/:id from
  * both Candidatures and Missions. So the tab the person came from wins, and
  * prefixes are the fallback for arriving cold — a notification, a shared link.
@@ -31,7 +31,7 @@ export function activeTab<T extends TabMatch>(
   );
 }
 
-/** `/offres/12` is under `/offres`; `/offres-speciales` is not. */
+/** `/offers/12` is under `/offers`; `/offers-archive` is not. */
 function underPrefix(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }

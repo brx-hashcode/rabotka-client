@@ -137,7 +137,7 @@ export const PenaltiesSheetButton = ({ asRow = false }: { asRow?: boolean }) => 
                 className="w-full bg-whatsapp text-white hover:bg-whatsapp active:bg-whatsapp-dark"
                 onClick={() => {
                   setIsOpen(false);
-                  navigate("/penalites/paiement");
+                  navigate("/penalties/payment");
                 }}
               >
                 Payer {price(unpaidTotal)}

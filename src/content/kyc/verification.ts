@@ -46,7 +46,7 @@ export const kycVerificationContent = {
       ],
       employer: [
         { label: "Complétez vos informations", hint: "Description, domaines, coordonnées", to: "/profile/informations" },
-        { label: "Découvrez des profils", hint: "Les travailleurs de vos domaines", to: "/recherche" },
+        { label: "Découvrez des profils", hint: "Les travailleurs de vos domaines", to: "/search" },
       ],
     },
   },

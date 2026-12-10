@@ -32,7 +32,7 @@ export function applyButton(input: {
       // A dead application has no detail to open, but it is still listed.
       to: input.applicationId
         ? `/applications/${input.applicationId}`
-        : "/mes-candidatures",
+        : "/my-applications",
     };
   }
   // About the offer, not the worker — so it is checked first.

@@ -90,7 +90,7 @@ export function AccountSwitch({ profile }: Readonly<{ profile: ProfileMeResponse
       ) : toAdd ? (
         <button
           type="button"
-          onClick={() => navigate(`/profile/ajouter-compte?type=${toAdd}`)}
+          onClick={() => navigate(`/profile/add-account?type=${toAdd}`)}
           className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left active:bg-muted"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">

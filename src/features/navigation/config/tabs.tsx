@@ -44,10 +44,10 @@ export const WORKER_TABS: readonly NavTab[] = [
     to: "/home",
     label: "Accueil",
     icon: HouseIcon,
-    match: ["/offres", "/recherche-offres", "/favoris"],
+    match: ["/offers", "/job-search", "/saved-jobs"],
   },
   // The applications this worker SENT — one document, not a clipboard.
-  { to: "/mes-candidatures", label: "Candidatures", icon: FileTextIcon },
+  { to: "/my-applications", label: "Candidatures", icon: FileTextIcon },
   // Confirmed engagements, so a calendar with a tick rather than a clock: the
   // clock said "time", which is not what a mission is.
   {
@@ -58,12 +58,12 @@ export const WORKER_TABS: readonly NavTab[] = [
   },
   // Réclamations gave up this slot; it lives in the Profile menu, where it
   // already had a row.
-  { to: "/discussions", label: "Discussion", icon: ChatCircleIcon },
+  { to: "/messages", label: "Discussion", icon: ChatCircleIcon },
   {
     to: "/profile",
     label: "Profil",
     icon: UserIcon,
-    match: ["/claims", "/portefeuille"],
+    match: ["/claims", "/wallet"],
   },
 ];
 
@@ -72,13 +72,13 @@ export const EMPLOYER_TABS: readonly NavTab[] = [
     to: "/home",
     label: "Accueil",
     icon: HouseIcon,
-    match: ["/recherche", "/recommandations"],
+    match: ["/search", "/recommendations"],
   },
   { to: "/jobs", label: "Mes offres", icon: BriefcaseIcon, match: ["/job-offers"] },
   // What arrives here is PEOPLE, not mail. The tray metaphor was borrowed from
   // email and said nothing about candidates.
   {
-    to: "/candidatures",
+    to: "/received-applications",
     label: "Candidatures",
     icon: UsersIcon,
     match: ["/missions"],
@@ -86,12 +86,12 @@ export const EMPLOYER_TABS: readonly NavTab[] = [
   // Missions gave up this slot. Candidatures stays, and the two views are
   // close, so the loss of reach is small — but /missions was NOT in the
   // Profile menu before this change, so a row was added there first.
-  { to: "/discussions", label: "Discussion", icon: ChatCircleIcon },
+  { to: "/messages", label: "Discussion", icon: ChatCircleIcon },
   {
     to: "/profile",
     label: "Profil",
     icon: UserIcon,
-    match: ["/claims", "/portefeuille", "/profils-contactes"],
+    match: ["/claims", "/wallet", "/contacted-profiles"],
   },
 ];
 

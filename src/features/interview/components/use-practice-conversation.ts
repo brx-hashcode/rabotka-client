@@ -6,6 +6,7 @@ import { pickVoiceMime } from "@/hooks/use-voice-recorder";
 import {
   createEndpoint,
   heardSpeech,
+  resumeEndpoint,
   rmsLevel,
   stepEndpoint,
   type EndpointState,
@@ -75,8 +76,10 @@ const ORB: Record<ConversationPhase, OrbMode> = {
  * question. The sound comes from the tap that opened the session
  * (practice-audio); opened without one, `start` is that tap.
  *
- * Every step carries a run number: pausing, replaying or leaving bumps it,
- * and whatever was still under way from the old run stops there.
+ * Every step carries a run number: replaying or leaving bumps it, and
+ * whatever was still under way from the old run stops there. Pausing holds
+ * what is under way when it can (the question being said, the answer being
+ * recorded) and « Reprendre » goes on from there; otherwise it is a new run.
  */
 export function usePracticeConversation({
   interviewId,
@@ -129,6 +132,12 @@ export function usePracticeConversation({
   const micRef = useRef<{ stream: MediaStream; analyser: AnalyserNode | null } | null>(null);
   const micLevelRef = useRef(0);
   const pendingRef = useRef<Pending | null>(null);
+  /**
+   * What « Pause » held, to go on with: the question's recording where it
+   * stopped, or the answer being recorded (with when it was paused). Null:
+   * nothing held, « Reprendre » says the question again.
+   */
+  const heldRef = useRef<{ what: "question" } | { what: "answer"; at: number } | null>(null);
 
   const audioKey = useCallback(
     (i: number) => ["interview-practice", interviewId, "audio", session.id, i],
@@ -310,6 +319,44 @@ export function usePracticeConversation({
 
   // ── Listening ───────────────────────────────────────────────────────
 
+  /** Reads the answer as it is said: its length, and when it is over. */
+  const watch = useCallback(
+    (run: number) => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      let shown = -1;
+      timerRef.current = setInterval(() => {
+        if (run !== runRef.current) return;
+        const analyser = micRef.current?.analyser ?? null;
+        const s = Math.floor((Date.now() - beganRef.current) / 1000);
+        if (s !== shown) {
+          shown = s;
+          setSeconds(s);
+        }
+        if (!analyser) {
+          if (s >= maxSeconds) finishAnswer(run);
+          return;
+        }
+        analyser.getByteTimeDomainData(samplesRef.current);
+        const level = rmsLevel(samplesRef.current);
+        micLevelRef.current = Math.min(1, level * 5);
+        const step = stepEndpoint(
+          endpointRef.current ?? createEndpoint(performance.now()),
+          performance.now(),
+          level,
+        );
+        endpointRef.current = step.state;
+        if (step.verdict === "done" || step.verdict === "max" || s >= maxSeconds) {
+          finishAnswer(run);
+        } else if (step.verdict === "silent") {
+          dropRecording();
+          levelSourceRef.current = "none";
+          setPhase("silent");
+        }
+      }, 50);
+    },
+    [dropRecording, finishAnswer, maxSeconds, setPhase],
+  );
+
   const listen = useCallback(
     async (run: number) => {
       const audio = audioRef.current;
@@ -364,39 +411,9 @@ export function usePracticeConversation({
       levelSourceRef.current = "mic";
       setSeconds(0);
       setPhase("listening");
-
-      let shown = 0;
-      timerRef.current = setInterval(() => {
-        if (run !== runRef.current) return;
-        const analyser = micRef.current?.analyser ?? null;
-        const s = Math.floor((Date.now() - beganRef.current) / 1000);
-        if (s !== shown) {
-          shown = s;
-          setSeconds(s);
-        }
-        if (!analyser) {
-          if (s >= maxSeconds) finishAnswer(run);
-          return;
-        }
-        analyser.getByteTimeDomainData(samplesRef.current);
-        const level = rmsLevel(samplesRef.current);
-        micLevelRef.current = Math.min(1, level * 5);
-        const step = stepEndpoint(
-          endpointRef.current ?? createEndpoint(performance.now()),
-          performance.now(),
-          level,
-        );
-        endpointRef.current = step.state;
-        if (step.verdict === "done" || step.verdict === "max" || s >= maxSeconds) {
-          finishAnswer(run);
-        } else if (step.verdict === "silent") {
-          dropRecording();
-          levelSourceRef.current = "none";
-          setPhase("silent");
-        }
-      }, 50);
+      watch(run);
     },
-    [dropRecording, finishAnswer, maxSeconds, setPhase],
+    [dropRecording, setPhase, watch],
   );
 
   // ── Speaking ────────────────────────────────────────────────────────
@@ -524,7 +541,33 @@ export function usePracticeConversation({
     if (session.answered !== indexRef.current) void speak(session.answered);
   }, [session.answered, session.status, speak]);
 
+  /**
+   * « Pause »: the question being said stops where it is, the answer being
+   * recorded is held (its timer and its end-of-answer watch too); either
+   * goes on with « Reprendre ». Anything else (the question on its way, the
+   * recruiter's word) stops, and « Reprendre » says the question again.
+   */
   const pause = useCallback(() => {
+    const from = phaseRef.current;
+    const rec = recorderRef.current;
+    const el = audioRef.current?.element;
+    if (from === "listening" && rec?.state === "recording" && typeof rec.pause === "function") {
+      if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = null;
+      rec.pause();
+      heldRef.current = { what: "answer", at: Date.now() };
+      levelSourceRef.current = "none";
+      setPhase("paused");
+      return;
+    }
+    if (from === "speaking" && levelSourceRef.current === "output" && el && !el.paused) {
+      el.pause();
+      heldRef.current = { what: "question" };
+      levelSourceRef.current = "none";
+      setPhase("paused");
+      return;
+    }
+    heldRef.current = null;
     runRef.current++;
     stopActivity();
     setPhase("paused");
@@ -559,6 +602,7 @@ export function usePracticeConversation({
    */
   const replay = useCallback(() => {
     audioRef.current = primePracticeAudio();
+    heldRef.current = null;
     pendingRef.current = null;
     void speak(sessionRef.current.answered);
   }, [speak]);
@@ -578,13 +622,60 @@ export function usePracticeConversation({
   /** A new answer to the same question, without hearing it again. */
   const restartAnswer = useCallback(() => {
     audioRef.current = primePracticeAudio();
+    heldRef.current = null;
     const run = ++runRef.current;
     stopActivity();
     pendingRef.current = null;
     void listen(run);
   }, [listen, stopActivity]);
 
-  const finish = useCallback(() => finishAnswer(runRef.current), [finishAnswer]);
+  /**
+   * « Reprendre »: what « Pause » held goes on where it stopped — the
+   * question's last words, or the answer, its timer and its watch as they
+   * were. When it cannot (nothing held, the microphone lost while away, the
+   * sound refused), the question is said again.
+   */
+  const resume = useCallback(() => {
+    const held = heldRef.current;
+    heldRef.current = null;
+    const audio = primePracticeAudio();
+    audioRef.current = audio;
+    const run = runRef.current;
+    const rec = recorderRef.current;
+    const live = micRef.current?.stream.getAudioTracks().some((t) => t.readyState === "live");
+    if (held?.what === "answer" && rec?.state === "paused" && live) {
+      const pausedMs = Date.now() - held.at;
+      beganRef.current += pausedMs;
+      if (endpointRef.current) endpointRef.current = resumeEndpoint(endpointRef.current, pausedMs);
+      void audio.context?.resume().catch(() => {});
+      rec.resume();
+      levelSourceRef.current = "mic";
+      setPhase("listening");
+      watch(run);
+      return;
+    }
+    if (held?.what === "question" && audio.element.src && !audio.element.ended) {
+      void audio.context?.resume().catch(() => {});
+      levelSourceRef.current = "output";
+      setPhase("speaking");
+      audio.element.play().catch(() => {
+        if (run === runRef.current) replay();
+      });
+      return;
+    }
+    replay();
+  }, [replay, setPhase, watch]);
+
+  /** « J'ai terminé »: the answer is sent, even one held by « Pause ». */
+  const finish = useCallback(() => {
+    const held = heldRef.current;
+    if (held?.what === "answer") {
+      heldRef.current = null;
+      // The pause is no part of the answer's length.
+      beganRef.current += Date.now() - held.at;
+    }
+    finishAnswer(runRef.current);
+  }, [finishAnswer]);
 
   const retrySend = useCallback(() => {
     const pending = pendingRef.current;
@@ -623,8 +714,10 @@ export function usePracticeConversation({
     getLevel,
     start,
     pause,
-    resume: replay,
+    resume,
     replay,
+    /** An answer is held by « Pause »: « Recommencer » would drop it. */
+    holdsAnswer: heldRef.current?.what === "answer",
     tapToListen,
     restartAnswer,
     finish,

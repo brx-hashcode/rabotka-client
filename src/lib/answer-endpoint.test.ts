@@ -5,6 +5,7 @@ import {
   createEndpoint,
   ENDPOINT,
   heardSpeech,
+  resumeEndpoint,
   rmsLevel,
   stepEndpoint,
   voiceThreshold,
@@ -143,5 +144,25 @@ describe("rmsLevel", () => {
     expect(rmsLevel([128, 128, 128])).toBe(0);
     expect(rmsLevel([0, 256, 0, 256])).toBeCloseTo(1);
     expect(rmsLevel([120, 136])).toBeCloseTo(8 / 128);
+  });
+});
+
+describe("resumeEndpoint", () => {
+  it("takes the pause as neither silence nor length", () => {
+    // Spoke 3 s, then paused for a minute.
+    let r = feed(createEndpoint(0), 0, 500, NOISE);
+    r = feed(r.state, 500, 3500, VOICE);
+    const back = resumeEndpoint(r.state, 60_000);
+    // Without it, a minute of pause reads as the answer's end.
+    expect(stepEndpoint(r.state, 63_600, NOISE).verdict).toBe("done");
+    const after = stepEndpoint(back, 63_600, NOISE);
+    expect(after.verdict).toBe("pause");
+    expect(heardSpeech(after.state)).toBe(true);
+  });
+
+  it("keeps the 20 s with nothing said from counting the pause", () => {
+    const r = feed(createEndpoint(0), 0, 5000, NOISE);
+    const back = resumeEndpoint(r.state, 30_000);
+    expect(stepEndpoint(back, 35_100, NOISE).verdict).toBe("waiting");
   });
 });
