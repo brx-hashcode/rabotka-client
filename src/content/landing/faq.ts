@@ -25,6 +25,11 @@ export const faqContent = {
         "Chaque profil est vérifié à partir d'une pièce d'identité valide et d'une photo de vous-même (selfie), examinées par notre équipe, et affiche ensuite un badge de vérification. Chaque profil porte aussi un score de fiabilité, visible avant tout engagement : il évolue avec les missions terminées et les évaluations mutuelles de 1 à 5 étoiles échangées après chaque mission.",
     },
     {
+      question: "Comment me préparer à un entretien?",
+      answer:
+        "Quand un recruteur vous invite à un entretien, vous pouvez vous entraîner dans l'application : vous répondez à voix haute à 5 questions préparées pour le poste, puis vous recevez un bilan avec ce qui marche et ce que vous pouvez améliorer. Ce bilan est pour vous seul, le recruteur ne le voit pas.",
+    },
+    {
       question: "Qu'est-ce que VoVa AI?",
       answer:
         "VoVa AI est l'assistant de Rabotka. Il répond à vos questions directement sur WhatsApp, dans la même conversation que le reste : comment fonctionne la vérification, ce qu'est le déblocage de contact, où en sont vos candidatures, quel est votre solde. Ses réponses viennent de la documentation Rabotka et de votre propre compte — quand il n'a pas la réponse, il vous le dit et vous oriente vers l'équipe plutôt que d'inventer. Il répond en français et en anglais.",
