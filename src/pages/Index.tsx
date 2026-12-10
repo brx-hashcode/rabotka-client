@@ -4,6 +4,7 @@ import {
   WhyWhatsAppSection,
   WhatIsRabotkaSection,
   HowItWorksSection,
+  PrepareSection,
   VovaSection,
   DirectContactSection,
   TrustSection,
@@ -88,6 +89,7 @@ export default function Index() {
       <WhyWhatsAppSection />
       <WhatIsRabotkaSection />
       <HowItWorksSection />
+      <PrepareSection />
       <VovaSection />
       <DirectContactSection />
       <TrustSection />
