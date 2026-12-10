@@ -20,7 +20,7 @@ import { KycPaymentScreen } from "@/features/kyc";
 
 type Outcome = "awaiting-worker" | "contact-sent";
 
-const BACK_TO = "/candidatures";
+const BACK_TO = "/received-applications";
 const BACK_LABEL = "Retour aux candidatures";
 
 /**
@@ -121,7 +121,7 @@ function ApplicationPaymentInner() {
           title="Candidature en attente"
           description="Acceptez d'abord cette candidature pour régler les frais de déverrouillage."
           secondaryLabel="Voir la candidature"
-          onSecondary={() => navigate(`/candidatures/${id}`)}
+          onSecondary={() => navigate(`/received-applications/${id}`)}
           actionLabel={BACK_LABEL}
           onAction={goBack}
         />
@@ -160,7 +160,7 @@ function ApplicationPaymentInner() {
           }
           secondaryLabel={penalised ? "Régler mes pénalités" : undefined}
           onSecondary={
-            penalised ? () => navigate("/penalites/paiement") : undefined
+            penalised ? () => navigate("/penalties/payment") : undefined
           }
           actionLabel={BACK_LABEL}
           onAction={goBack}

@@ -147,3 +147,18 @@ export function rmsLevel(samples: ArrayLike<number>): number {
   }
   return Math.sqrt(sum / samples.length);
 }
+
+/**
+ * The same answer after a pause of `pausedMs`: its clock moved on by the
+ * pause, so the pause counts neither as silence (which would end it) nor
+ * towards its length. What was heard stays heard.
+ */
+export function resumeEndpoint(state: EndpointState, pausedMs: number): EndpointState {
+  const shift = (t: number | null) => (t === null ? null : t + pausedMs);
+  return {
+    ...state,
+    startedAt: state.startedAt + pausedMs,
+    lastAt: shift(state.lastAt),
+    lastVoiceAt: shift(state.lastVoiceAt),
+  };
+}

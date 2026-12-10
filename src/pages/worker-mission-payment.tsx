@@ -21,7 +21,7 @@ import { KycPaymentScreen } from "@/features/kyc";
 
 type Outcome = "awaiting-employer" | "contact-sent";
 
-const BACK_TO = "/mes-candidatures";
+const BACK_TO = "/my-applications";
 const BACK_LABEL = "Retour à mes candidatures";
 
 /**

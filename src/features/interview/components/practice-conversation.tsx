@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { Check, Pause, Play, RotateCcw, Volume2, X } from "lucide-react";
+import { Check, Pause, Play, RotateCcw, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 import type { PracticeSession } from "@/lib/api/interview-practice-controller";
 import { formatClock } from "@/lib/voice-recording";
@@ -15,9 +17,11 @@ import {
 /**
  * A practice session as a conversation, hands-free: the orb says each
  * question (written under it too), listens to the answer until it ends,
- * sends it and says the next one. Round buttons at the bottom pause, replay
- * the question, restart the answer, end it (« J'ai terminé ») or close; the
- * session can be resumed later. Without a microphone, the manual screen
+ * sends it and says the next one. Round buttons at the bottom, each with its
+ * word under it (a phone shows no tooltip): pause, start over (the question
+ * said again, then a new answer), end it (« J'ai terminé ») or close; the
+ * session can be resumed later. Starting over drops the answer under way:
+ * asked first once there is one. Without a microphone, the manual screen
  * (record or attach a recording, then send).
  */
 export function PracticeConversation({
@@ -31,6 +35,8 @@ export function PracticeConversation({
 }>) {
   const navigate = useNavigate();
   const c = usePracticeConversation({ interviewId, session, maxSeconds });
+  // « Recommencer » over an answer under way: asked first.
+  const [dropping, setDropping] = useState(false);
 
   if (c.phase === "no-mic") {
     return (
@@ -62,7 +68,14 @@ export function PracticeConversation({
   };
   const tap = orbTap[c.phase];
   const canPause = ["loading", "speaking", "listening", "blocked", "reacting"].includes(c.phase);
-  const canRestart = ["listening", "silent", "retry", "failed"].includes(c.phase);
+  // A few seconds said: worth not losing by a wrong tap.
+  const holding = c.phase === "paused" && c.holdsAnswer;
+  // An answer worth not losing by a wrong tap: a few seconds said (paused or
+  // not), or one kept because it could not be sent.
+  const answering =
+    ((c.phase === "listening" || holding) && c.seconds >= ANSWER_WORTH_KEEPING_S) ||
+    c.phase === "retry";
+  const startOver = () => (answering ? setDropping(true) : c.replay());
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-background text-foreground">
@@ -129,47 +142,89 @@ export function PracticeConversation({
         {c.phase === "paused" || c.phase === "ready" ? (
           <RoundButton
             label="Reprendre"
+            caption="Reprendre"
             onClick={c.phase === "ready" ? c.start : c.resume}
           >
             <Play className="size-6 fill-current" />
           </RoundButton>
         ) : (
-          <RoundButton label="Pause" disabled={!canPause} onClick={c.pause}>
+          <RoundButton label="Pause" caption="Pause" disabled={!canPause} onClick={c.pause}>
             <Pause className="size-6 fill-current" />
           </RoundButton>
         )}
+        {/* One way to start over: the question said again, then a new answer. */}
         <RoundButton
-          label="Réécouter la question"
+          label="Recommencer : la question est relue, puis vous répondez à nouveau"
+          caption="Recommencer"
           disabled={busy || c.phase === "ready"}
-          onClick={c.replay}
-        >
-          <Volume2 className="size-6" />
-        </RoundButton>
-        <RoundButton
-          label="Recommencer ma réponse"
-          disabled={!canRestart}
-          onClick={c.restartAnswer}
+          onClick={startOver}
         >
           <RotateCcw className="size-6" />
         </RoundButton>
         <RoundButton
           label="J'ai terminé"
+          caption="Terminé"
           primary
-          disabled={c.phase !== "listening"}
+          disabled={c.phase !== "listening" && !holding}
           onClick={c.finish}
         >
           <Check className="size-7" strokeWidth={3} />
         </RoundButton>
         <RoundButton
           label="Fermer : vous pourrez reprendre plus tard"
-          onClick={() => navigate(`/entretiens/${interviewId}`)}
+          caption="Fermer"
+          onClick={() => navigate(`/interviews/${interviewId}`)}
         >
           <X className="size-6" />
         </RoundButton>
       </div>
+
+      {/* Drawn inside the screen, over its buttons: a floating dialog could
+          open behind this full-screen layer and the tap would seem to do nothing. */}
+      {dropping && (
+        <div className="absolute inset-0 z-10 flex flex-col justify-end bg-black/40" onClick={() => setDropping(false)}>
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="drop-answer-title"
+            aria-describedby="drop-answer-text"
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto w-full max-w-lg space-y-4 rounded-t-3xl bg-card p-6 pb-[max(env(safe-area-inset-bottom),1.5rem)]"
+          >
+            <div className="space-y-1.5">
+              <p id="drop-answer-title" className="text-lg font-semibold">
+                Effacer votre réponse ?
+              </p>
+              <p id="drop-answer-text" className="text-sm leading-relaxed text-muted-foreground">
+                {c.phase === "retry"
+                  ? "Votre réponse n'a pas pu être envoyée : elle sera effacée, la question relue, et vous répondrez à nouveau."
+                  : "La question est relue, puis votre réponse recommence à zéro."}
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <Button
+                size="lg"
+                variant="destructive"
+                onClick={() => {
+                  setDropping(false);
+                  c.replay();
+                }}
+              >
+                Effacer et recommencer
+              </Button>
+              <Button size="lg" variant="secondary" autoFocus onClick={() => setDropping(false)}>
+                Continuer ma réponse
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
+/** Seconds of an answer under way after which a wrong tap would cost something. */
+const ANSWER_WORTH_KEEPING_S = 3;
 
 function statusLabel(phase: ConversationPhase, seconds: number): string {
   switch (phase) {
@@ -217,33 +272,44 @@ function InlineAction({
 
 function RoundButton({
   label,
+  caption,
   primary = false,
   disabled = false,
   onClick,
   children,
 }: Readonly<{
-  /** Said by screen readers and shown on hover: the buttons carry no caption. */
+  /** Said by screen readers and shown on hover. */
   label: string;
+  /** The word under the button: what a phone shows, with no hover. */
+  caption: string;
   primary?: boolean;
   disabled?: boolean;
   onClick: () => void;
   children: ReactNode;
 }>) {
   return (
-    <button
-        type="button"
-        aria-label={label}
-        title={label}
-        disabled={disabled}
-        onClick={onClick}
-        className={cn(
-          "flex items-center justify-center rounded-full transition-transform active:scale-95 disabled:opacity-40 motion-reduce:active:scale-100",
-          primary
-            ? "size-16 bg-whatsapp text-primary-foreground"
-            : "size-14 bg-card text-foreground",
-        )}
-      >
-        {children}
-      </button>
+    <div className={cn("flex flex-col items-center gap-1.5", primary ? "min-w-16" : "min-w-14")}>
+      {/* As tall as the big « Terminé »: the words under the buttons line up. */}
+      <div className="flex h-16 items-center">
+        <button
+          type="button"
+          aria-label={label}
+          title={label}
+          disabled={disabled}
+          onClick={onClick}
+          className={cn(
+            "flex items-center justify-center rounded-full transition-transform active:scale-95 disabled:opacity-40 motion-reduce:active:scale-100",
+            primary
+              ? "size-16 bg-whatsapp text-primary-foreground"
+              : "size-14 bg-card text-foreground",
+          )}
+        >
+          {children}
+        </button>
+      </div>
+      <span aria-hidden className={cn("whitespace-nowrap text-center text-[11px] font-medium leading-tight text-muted-foreground", disabled && "opacity-40")}>
+        {caption}
+      </span>
+    </div>
   );
 }

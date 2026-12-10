@@ -48,7 +48,7 @@ export default function InterviewCall() {
   const [left, setLeft] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const back = () => navigate(`/entretiens/${id}`);
+  const back = () => navigate(`/interviews/${id}`);
   const onLeave = useCallback(() => setLeft(true), []);
   // Built once per answer: the call restarts whenever this object changes.
   const hosted = useMemo(

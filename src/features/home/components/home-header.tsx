@@ -35,7 +35,7 @@ type Props = {
  * keyboard appears to stay up. Shared by both home variants.
  */
 export function HomeHeader({
-  to = "/recherche",
+  to = "/search",
   placeholder = "Nom, mots-clés...",
   trailing,
   variant = "default",

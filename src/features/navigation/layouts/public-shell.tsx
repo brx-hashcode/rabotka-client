@@ -18,7 +18,7 @@ type PublicShellProps = {
  * Frame only — no header, no bottom nav. Deliberately NOT `AppShell` itself,
  * for two reasons that both matter here:
  *
- * 1. **No bottom nav.** Its tabs go to `/home`, `/candidatures`, `/profile` —
+ * 1. **No bottom nav.** Its tabs go to `/home`, `/received-applications`, `/profile` —
  *    screens this visitor has no account for. Offering them is worse than
  *    offering nothing.
  * 2. **No `useProfileMe` / `useJobEvents`.** `AppShell` calls both. On a page

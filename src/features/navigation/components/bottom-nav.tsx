@@ -86,7 +86,7 @@ export function BottomNav() {
         {tabs.map(({ to, label, icon: Icon }) => {
           const isProfile = to === "/profile";
           const isActive = current === to;
-          const badge = to === "/discussions" ? badgeText(unreadMessages) : null;
+          const badge = to === "/messages" ? badgeText(unreadMessages) : null;
           return (
             <li key={to} className="flex-1">
               <Link

@@ -4,16 +4,16 @@ import { shouldChime } from "@/lib/notification-sound";
 
 describe("shouldChime", () => {
   it("chimes for a notification while the app is on screen", () => {
-    expect(shouldChime({ link: "/candidatures/a1" }, "/home", true)).toBe(true);
+    expect(shouldChime({ link: "/received-applications/a1" }, "/home", true)).toBe(true);
     expect(shouldChime({ link: null }, "/home", true)).toBe(true);
   });
 
   it("stays quiet when the page is hidden — the push makes its own sound", () => {
-    expect(shouldChime({ link: "/candidatures/a1" }, "/home", false)).toBe(false);
+    expect(shouldChime({ link: "/received-applications/a1" }, "/home", false)).toBe(false);
   });
 
   it("stays quiet on the screen the notification points to", () => {
-    expect(shouldChime({ link: "/discussions/c1" }, "/discussions/c1", true)).toBe(
+    expect(shouldChime({ link: "/messages/c1" }, "/messages/c1", true)).toBe(
       false,
     );
   });

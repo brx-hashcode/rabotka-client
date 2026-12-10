@@ -82,7 +82,7 @@ export function JobCard({ job, canApply }: Props) {
 
   const flowLabel = PAYMENT_FLOW_LABELS[job.paymentFlow] ?? "";
   const hasAmount = job.amount != null && job.amount !== 0;
-  const goDetail = () => navigate(`/offres/${job.id}`);
+  const goDetail = () => navigate(`/offers/${job.id}`);
 
   // About the offer rather than the worker, so it takes precedence: a filled
   // offer can never accept the application, whatever the worker's quota says.

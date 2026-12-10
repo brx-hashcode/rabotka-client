@@ -6,11 +6,11 @@ import type {
 
 /** The page of the practice, for links and the pay page's way back. */
 export const practicePath = (interviewId: string) =>
-  `/entretiens/${interviewId}/entrainement`;
+  `/interviews/${interviewId}/practice`;
 
 /** One session of the practice: its questions, or its debrief once done. */
 export const practiceSessionPath = (interviewId: string, practiceId: string) =>
-  `${practicePath(interviewId)}?seance=${encodeURIComponent(practiceId)}`;
+  `${practicePath(interviewId)}?session=${encodeURIComponent(practiceId)}`;
 
 /** What the worker can do now, as one action. */
 export type PracticeAction =

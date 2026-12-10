@@ -232,7 +232,7 @@ function InterviewDetails({
         <section className="space-y-2">
           {interviewRoom(i.location) ? (
             <Button asChild className="h-12 w-full rounded-full">
-              <Link to={`/entretiens/${i.id}/visio`}>
+              <Link to={`/interviews/${i.id}/video`}>
                 <Video className="mr-2 size-4" />
                 Rejoindre la visio
               </Link>

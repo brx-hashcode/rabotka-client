@@ -180,8 +180,8 @@ describe("debriefPending", () => {
 
 describe("paths and voice", () => {
   it("builds the practice links", () => {
-    expect(practicePath("i1")).toBe("/entretiens/i1/entrainement");
-    expect(practiceSessionPath("i1", "s 1")).toBe("/entretiens/i1/entrainement?seance=s%201");
+    expect(practicePath("i1")).toBe("/interviews/i1/practice");
+    expect(practiceSessionPath("i1", "s 1")).toBe("/interviews/i1/practice?session=s%201");
   });
 
   it("picks the device voice by language", () => {

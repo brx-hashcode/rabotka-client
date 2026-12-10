@@ -136,7 +136,7 @@ export default function ContactedProfiles() {
       <Seo
         title="Profils contactés - Rabotka"
         description="Retrouvez les profils dont vous avez débloqué le contact."
-        canonical="/profils-contactes"
+        canonical="/contacted-profiles"
         noIndex
       />
       <div className="flex min-h-screen flex-col">
@@ -165,7 +165,7 @@ export default function ContactedProfiles() {
               Vous n’avez encore débloqué aucun contact. Les profils que vous
               contactez apparaîtront ici, avec leur téléphone et leur e-mail.
             </p>
-            <Button variant="outline" onClick={() => navigate("/recherche")}>
+            <Button variant="outline" onClick={() => navigate("/search")}>
               Rechercher des profils
             </Button>
           </div>

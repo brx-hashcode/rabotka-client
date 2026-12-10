@@ -36,14 +36,14 @@ describe("sanitizePath", () => {
 
   it("replaces uuids wherever they appear", () => {
     expect(sanitizePath("/claims/7c9e6679-7425-40de-944b-e07fc1f90ae7")).toBe("/claims/:id");
-    expect(sanitizePath("/candidatures/7c9e6679-7425-40de-944b-e07fc1f90ae7/paiement")).toBe(
-      "/candidatures/:id/paiement",
+    expect(sanitizePath("/received-applications/7c9e6679-7425-40de-944b-e07fc1f90ae7/payment")).toBe(
+      "/received-applications/:id/payment",
     );
   });
 
   it("replaces bare numbers and long opaque tokens", () => {
-    expect(sanitizePath("/offres/12345")).toBe("/offres/:id");
-    expect(sanitizePath("/offres/aVeryLongOpaqueToken123")).toBe("/offres/:id");
+    expect(sanitizePath("/offers/12345")).toBe("/offers/:id");
+    expect(sanitizePath("/offers/aVeryLongOpaqueToken123")).toBe("/offers/:id");
   });
 
   it("leaves static route names alone", () => {
@@ -53,6 +53,8 @@ describe("sanitizePath", () => {
     expect(sanitizePath("/profile/portfolio")).toBe("/profile/portfolio");
     expect(sanitizePath("/onboarding/success")).toBe("/onboarding/success");
     expect(sanitizePath("/verify/whatsapp")).toBe("/verify/whatsapp");
+    // Long, but words: a route name, not a token.
+    expect(sanitizePath("/received-applications")).toBe("/received-applications");
     expect(sanitizePath("/")).toBe("/");
   });
 

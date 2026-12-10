@@ -226,7 +226,7 @@ function PayChoice({
     byMobile.mutate(undefined, {
       onSuccess: ({ payToken }) =>
         navigate(
-          `/pay/${payToken}?return=${encodeURIComponent(`${practicePath(interviewId)}?paye=1`)}`,
+          `/pay/${payToken}?return=${encodeURIComponent(`${practicePath(interviewId)}?paid=1`)}`,
         ),
       onError: fail,
     });

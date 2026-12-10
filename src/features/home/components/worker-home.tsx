@@ -114,7 +114,7 @@ export function WorkerHome() {
         search={
           <HomeHeader
             variant="onLime"
-            to="/recherche-offres"
+            to="/job-search"
             placeholder="Poste, domaine, adresse, réf…"
           />
         }
@@ -172,13 +172,13 @@ export function WorkerHome() {
           icon={<Bookmark className="h-5 w-5" />}
           title="Offres"
           subtitle="enregistrées"
-          onClick={() => navigate("/favoris")}
+          onClick={() => navigate("/saved-jobs")}
         />
         <QuickCard
           icon={<ClipboardList className="h-5 w-5" />}
           title="Mes"
           subtitle="candidatures"
-          onClick={() => navigate("/mes-candidatures")}
+          onClick={() => navigate("/my-applications")}
         />
       </div>
 
@@ -229,7 +229,7 @@ export function WorkerHome() {
             )}
             <Button
               variant={categoryId ? "outline" : "default"}
-              onClick={() => navigate("/recherche-offres")}
+              onClick={() => navigate("/job-search")}
             >
               <Search className="h-4 w-4" />
               Rechercher des offres

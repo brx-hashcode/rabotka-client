@@ -47,7 +47,7 @@ export function RecommendedWorkerCard({
       */}
       <button
         type="button"
-        onClick={() => navigate(`/recommandations/${worker.id}`)}
+        onClick={() => navigate(`/recommendations/${worker.id}`)}
         className="flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/40 rounded-lg"
       >
       <div className="flex gap-3">
@@ -136,7 +136,7 @@ export function RecommendedWorkerCard({
         onOpenChange={setConfirmOpen}
         workerId={worker.id}
         workerName={`${worker.firstName} ${worker.lastName}`.trim()}
-        onConfirm={() => navigate(`/recommandations/${worker.id}/contact`)}
+        onConfirm={() => navigate(`/recommendations/${worker.id}/contact`)}
       />
     </div>
   );

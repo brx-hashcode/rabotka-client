@@ -178,7 +178,7 @@ export default function WorkerMissionDetail() {
           </div>
           <Button
             variant="outline"
-            onClick={() => navigate("/mes-candidatures", { replace: true })}
+            onClick={() => navigate("/my-applications", { replace: true })}
           >
             Voir mes candidatures
           </Button>
@@ -396,7 +396,7 @@ export default function WorkerMissionDetail() {
           {awaitingPayment && (
             <Button
               className="w-full bg-whatsapp text-white hover:bg-whatsapp active:bg-whatsapp-dark"
-              onClick={() => navigate(`/applications/${id}/paiement`)}
+              onClick={() => navigate(`/applications/${id}/payment`)}
             >
               Payer ma part et recevoir le contact
             </Button>

@@ -202,7 +202,7 @@ export default function Discussions() {
           <DiscussionRow
             key={discussion.id}
             discussion={discussion}
-            onOpen={() => navigate(`/discussions/${discussion.id}`)}
+            onOpen={() => navigate(`/messages/${discussion.id}`)}
             onActions={() => setActionsFor(discussion)}
           />
         ))}

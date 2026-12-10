@@ -80,7 +80,7 @@ export function StartChatButton({
       target.kind === "application"
         ? openDiscussion(id)
         : openDiscussionWithProfile(id),
-    onSuccess: ({ conversation }) => navigate(`/discussions/${conversation.id}`),
+    onSuccess: ({ conversation }) => navigate(`/messages/${conversation.id}`),
     onError: (error: unknown) => {
       // The profile path has a daily cap and says so in French. Showing the
       // server's sentence beats a generic failure that leaves somebody
