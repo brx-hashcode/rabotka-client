@@ -49,7 +49,7 @@ export default function ApplicationDetail() {
     data?.quote ? [data.quote.employerFee] : [],
   );
 
-  const goToPayment = () => navigate(`/candidatures/${id}/paiement`);
+  const goToPayment = () => navigate(`/received-applications/${id}/payment`);
 
   // The offer, not just the candidature, decides whether accepting is possible:
   // a FILLED offer rejects any further accept with a 409. Without this the

@@ -92,15 +92,15 @@ export function PaymentMethodChooser({
       {/* Action bar. The back arrow duplicates the Annuler button on purpose:
           this route is reachable by direct URL, and the top-left arrow is where
           a thumb goes first. */}
-      {/* Same arrow and title treatment as `ScreenHeader`, so the payment
-          screens do not look like a different app. */}
+      {/* The same round back button and title as `ScreenHeader`, so the
+          payment screens do not look like a different app. */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onCancel}
           disabled={busy}
           aria-label={cancelLabel}
-          className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/40 disabled:opacity-50"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-foreground shadow-soft transition-transform duration-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-foreground/25 disabled:opacity-50 motion-reduce:active:scale-100"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -109,21 +109,24 @@ export function PaymentMethodChooser({
         </h1>
       </div>
 
-      {/* What is being paid for, and how much — one card, read left to right. */}
-      <div className="flex items-center gap-3.5 rounded-xl bg-card p-3.5 shadow-soft">
-        {icon && <div className="shrink-0">{icon}</div>}
-        <div className="min-w-0 flex-1">
+      {/* What is being paid for, then how much on its own row: the one
+          figure the reader checks before paying, set apart from the text. */}
+      <div className="space-y-3 rounded-xl bg-card p-3.5 shadow-soft">
+        <div className="flex items-center gap-3.5">
+          {icon && <div className="shrink-0">{icon}</div>}
           {description && (
-            <p className="text-sm leading-snug text-muted-foreground">
+            <p className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
               {description}
             </p>
           )}
-          <p className="mt-2 text-sm font-medium text-muted-foreground">
-            {amountLabel} :{" "}
-            <span className="text-base font-bold text-foreground">
-              {price(amount)}
-            </span>
-          </p>
+        </div>
+        <div className="flex items-baseline justify-between gap-3 rounded-lg bg-muted/60 px-3.5 py-2.5">
+          <span className="text-sm font-medium text-muted-foreground">
+            {amountLabel}
+          </span>
+          <span className="text-lg font-bold tabular-nums text-foreground">
+            {price(amount)}
+          </span>
         </div>
       </div>
 
@@ -158,7 +161,9 @@ export function PaymentMethodChooser({
           <MethodTile
             icon={<Smartphone className="h-5 w-5" />}
             label="Mobile Money"
-            hint="MTN / Airtel — confirmation sur votre téléphone"
+            // The networks differ by country (Airtel, Orange, Vodacom in the
+            // DRC): the payment page offers the right ones.
+            hint="Confirmation sur votre téléphone"
             selected={method === "mobile"}
             disabled={busy}
             onSelect={() => setMethod("mobile")}

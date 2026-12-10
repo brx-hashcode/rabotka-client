@@ -120,7 +120,7 @@ export function EmployerHome() {
           <SectionHeader
             title="Profils recommandés"
             actionLabel="Voir tout"
-            onAction={() => navigate("/recherche")}
+            onAction={() => navigate("/search")}
           />
           {/* Single column: the feed is already ranked best-first, so a
               carousel just hid the ranking behind a horizontal swipe. */}
@@ -166,7 +166,7 @@ function QuickActions() {
         <Shortcut
           icon={<Inbox className="h-5 w-5" />}
           label="Candidatures"
-          onClick={() => navigate("/candidatures")}
+          onClick={() => navigate("/received-applications")}
         />
         <Shortcut
           icon={<Clock className="h-5 w-5" />}

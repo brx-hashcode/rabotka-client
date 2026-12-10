@@ -345,7 +345,7 @@ export function useIncomingMessages(enabled: boolean) {
       if (
         message?.conversationId &&
         shouldChime(
-          { link: `/discussions/${message.conversationId}` },
+          { link: `/messages/${message.conversationId}` },
           window.location.pathname,
           document.visibilityState === "visible",
         )

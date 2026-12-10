@@ -4,7 +4,6 @@ import type { Value as PhoneValue } from "react-phone-number-input";
 import { isValidPhoneNumber } from "react-phone-number-input";
 import mtnLogo from "@/assets/MTN-logo.jpg?format=webp";
 import airtelLogo from "@/assets/airtel-new-logo.jpg?format=webp";
-import rabotkaLogo from "@/assets/rabotka-logo.png?format=webp";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,6 +24,7 @@ import { useInitiatePayment } from "@/hooks/use-initiate-payment";
 import { useGoBack } from "@/hooks/use-go-back";
 import { usePaymentSocket } from "@/hooks/use-payment-socket";
 import { getQueryClient } from "@/app/providers";
+import { safeDestination } from "@/lib/safe-destination";
 import {
   ArrowLeft,
   Check,
@@ -56,7 +56,9 @@ export default function Pay() {
   const [searchParams] = useSearchParams();
   // Present only when the pay page was opened from inside the app (not an
   // external WhatsApp link) — lets us offer a "Retour" button back into the app.
-  const returnTo = searchParams.get("return");
+  // Only ever a path inside the app: the link can be edited by anyone.
+  const rawReturn = searchParams.get("return");
+  const returnTo = rawReturn ? safeDestination(rawReturn) : null;
   const goBack = useGoBack("/home");
   const { data: payment, isLoading, error } = usePaymentByToken(token);
   const { mutate: initiate, isPending } = useInitiatePayment(token ?? "");
@@ -491,30 +493,27 @@ export default function Pay() {
             sent the user here; from a WhatsApp link there may be no history
             at all, and useGoBack falls back to /home instead of doing
             nothing. Same button as the in-app payment chooser. */}
-        {/* At the far end of the logo row, so the logo keeps its place on
-            the column's edge. Labelled, since on its own an arrow beside a
-            logo reads as decoration. */}
-        <div className="flex items-center justify-between gap-3">
-          <img src={rabotkaLogo} alt="Rabotka" className="h-10 w-auto" />
+        {/* The same header as every other screen: the round back button,
+            then the title. No logo: this is already inside the app. */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
+            aria-label="Retour"
             onClick={() => (returnTo ? navigate(returnTo) : goBack())}
             disabled={isPending}
-            className="-mr-2 flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp/40 disabled:opacity-50"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-foreground shadow-soft transition-transform duration-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-foreground/25 disabled:opacity-50 motion-reduce:active:scale-100"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Retour
+            <ArrowLeft className="h-5 w-5" />
           </button>
-        </div>
-
-        <div className="space-y-0.5">
-          <h1 className="text-2xl font-bold text-foreground">Paiement</h1>
-          <p className="text-sm text-muted-foreground">
-            Pour{" "}
-            <span className="font-semibold text-foreground">
-              {payment.profileName}
-            </span>
-          </p>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-xl font-bold leading-tight text-foreground">Paiement</h1>
+            <p className="truncate text-sm text-muted-foreground">
+              Pour{" "}
+              <span className="font-semibold text-foreground">
+                {payment.profileName}
+              </span>
+            </p>
+          </div>
         </div>
 
         {/* The one number on the screen that matters, so it gets a label and

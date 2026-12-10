@@ -65,7 +65,7 @@ export function AddAccountDrawer({
             className="h-12 rounded-full"
             onClick={() => {
               onOpenChange(false);
-              navigate(`/profile/ajouter-compte?type=${type}`);
+              navigate(`/profile/add-account?type=${type}`);
             }}
           >
             {copy.title}

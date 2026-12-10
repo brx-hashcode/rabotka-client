@@ -458,7 +458,7 @@ const WorkerCard = ({ item }: Readonly<{ item: JobOfferWorkerItem }>) => {
       type="button"
       onClick={() => {
         tapFeedback();
-        navigate(`/recommandations/${worker.id}`);
+        navigate(`/recommendations/${worker.id}`);
       }}
       aria-label={`Voir le profil de ${worker.firstName} ${worker.lastName}`}
       className="flex flex-col items-center gap-2 rounded-xl p-1 text-center transition active:scale-[0.97] active:bg-muted/50 motion-reduce:transition-none motion-reduce:active:scale-100"

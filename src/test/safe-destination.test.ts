@@ -14,7 +14,7 @@ describe("safeDestination", () => {
     // The real case: mint() failed, so the button carried the destination.
     expect(safeDestination("profile")).toBe("/profile");
     expect(safeDestination("claims/new")).toBe("/claims/new");
-    expect(safeDestination("/mes-candidatures")).toBe("/mes-candidatures");
+    expect(safeDestination("/my-applications")).toBe("/my-applications");
   });
 
   it("decodes percent-encoding before deciding", () => {
@@ -51,5 +51,12 @@ describe("safeDestination", () => {
 
   it("keeps a dotted segment that is not traversal", () => {
     expect(safeDestination("p/awa.menagere")).toBe("/p/awa.menagere");
+  });
+
+  it("keeps the query of the pay page's way back", () => {
+    // pay.tsx: `?return=` after a practice session bought by mobile money.
+    expect(safeDestination("/interviews/abc/practice?paid=1")).toBe(
+      "/interviews/abc/practice?paid=1",
+    );
   });
 });

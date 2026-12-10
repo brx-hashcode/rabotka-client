@@ -27,7 +27,7 @@ describe("applyButton", () => {
 
   it("falls back to the list for an application that is no longer live", () => {
     const b = applyButton({ ...open, applied: true });
-    expect(b.kind === "view-application" && b.to).toBe("/mes-candidatures");
+    expect(b.kind === "view-application" && b.to).toBe("/my-applications");
   });
 
   it("puts the offer before the worker, and the account before KYC", () => {

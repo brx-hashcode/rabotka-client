@@ -218,7 +218,7 @@ export default function RecommendedWorkerDetail() {
             onOpenChange={setConfirmOpen}
             workerId={worker.id}
             workerName={`${worker.firstName} ${worker.lastName}`.trim()}
-            onConfirm={() => navigate(`/recommandations/${worker.id}/contact`)}
+            onConfirm={() => navigate(`/recommendations/${worker.id}/contact`)}
           />
 
         </div>

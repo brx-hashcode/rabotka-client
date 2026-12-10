@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import { LegacyOrNotFound } from "./legacy-or-not-found";
 import { ScrollRestoration } from "@/app/scroll-restoration";
 import { lazy, Suspense } from "react";
 import { AuthGuard } from "@/components/auth";
@@ -11,10 +12,6 @@ import { LogoSplash } from "@/components/common/startup-screen";
 
 // Preloadable: a switch of account loads them ahead (landing-routes).
 import { AppShell, Home, Index, LandingLayout, Profile } from "./landing-routes";
-
-// Lazy too: its illustration's animation library (framer-motion) was the
-// biggest single thing in the first download, for a page few ever see.
-const NotFound = lazy(() => import("@/pages/not-found"));
 
 // The marketing site is lazy like every other route. Imported eagerly it pulled
 // all 22 landing sections (and framer-motion, and the layout's Header/Footer)
@@ -39,6 +36,8 @@ const Cookies = lazy(() => import("@/pages/cookies"));
 const VerifyWhatsApp = lazy(() => import("@/pages/verify-whatsapp"));
 const Pay = lazy(() => import("@/pages/pay"));
 const AdRedirect = lazy(() => import("@/pages/ad-redirect"));
+const PracticalTest = lazy(() => import("@/pages/practical-test"));
+const References = lazy(() => import("@/pages/references"));
 const LoginLink = lazy(() => import("@/pages/login-link"));
 const Reunion = lazy(() => import("@/pages/reunion"));
 const OAuthConsent = lazy(() => import("@/pages/oauth-consent"));
@@ -59,6 +58,7 @@ const Applications = lazy(() => import("@/pages/applications"));
 const WorkerMissionDetail = lazy(() => import("@/pages/worker-mission-detail"));
 const InterviewPage = lazy(() => import("@/pages/interview"));
 const InterviewCall = lazy(() => import("@/pages/interview-call"));
+const InterviewPractice = lazy(() => import("@/pages/interview-practice"));
 const WorkerApplications = lazy(() => import("@/pages/worker-applications"));
 const WorkerMissionPayment = lazy(
   () => import("@/pages/worker-mission-payment"),
@@ -158,7 +158,7 @@ export function AppRoutes() {
       />
       {/* The interview's call, full screen inside the app: no shell, no tabs. */}
       <Route
-        path="/entretiens/:id/visio"
+        path="/interviews/:id/video"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -167,9 +167,24 @@ export function AppRoutes() {
           </Suspense>
         }
       />
+      {/* « S'entraîner à l'entretien »: the worker's practice with the AI.
+          A focused flow: no tab bar under the voice controls, and no pull
+          to refresh that would cut a session mid-answer. */}
+      <Route
+        path="/interviews/:id/practice"
+        element={
+          <Suspense fallback={<AppSkeleton />}>
+            <AuthGuard>
+              <AppShell withNav={false}>
+                <InterviewPractice />
+              </AppShell>
+            </AuthGuard>
+          </Suspense>
+        }
+      />
       {/* An interview a business proposed: « Entretien proposé » opens it. */}
       <Route
-        path="/entretiens/:id"
+        path="/interviews/:id"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -181,7 +196,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/mes-candidatures"
+        path="/my-applications"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -193,7 +208,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/offres/:id"
+        path="/offers/:id"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -231,7 +246,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/favoris"
+        path="/saved-jobs"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -243,7 +258,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/portefeuille"
+        path="/wallet"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -291,7 +306,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/candidatures"
+        path="/received-applications"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -303,7 +318,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/candidatures/:id"
+        path="/received-applications/:id"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -315,7 +330,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/candidatures/:id/paiement"
+        path="/received-applications/:id/payment"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -328,7 +343,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/applications/:id/paiement"
+        path="/applications/:id/payment"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -341,7 +356,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/penalites/paiement"
+        path="/penalties/payment"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -354,7 +369,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/recommandations/:workerId"
+        path="/recommendations/:workerId"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -366,7 +381,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/recommandations/:workerId/contact"
+        path="/recommendations/:workerId/contact"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -379,7 +394,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/recherche"
+        path="/search"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -390,9 +405,9 @@ export function AppRoutes() {
           </Suspense>
         }
       />
-      {/* Worker-side counterpart of /recherche: searches offers, not workers. */}
+      {/* Worker-side counterpart of /search: searches offers, not workers. */}
       <Route
-        path="/recherche-offres"
+        path="/job-search"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -429,7 +444,7 @@ export function AppRoutes() {
       />
       {/* The other account on the same number (worker ⇄ employer). */}
       <Route
-        path="/profile/ajouter-compte"
+        path="/profile/add-account"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -504,7 +519,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/discussions"
+        path="/messages"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -516,7 +531,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/discussions/:id"
+        path="/messages/:id"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -614,7 +629,7 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/profils-contactes"
+        path="/contacted-profiles"
         element={
           <Suspense fallback={<AppSkeleton />}>
             <AuthGuard>
@@ -773,7 +788,7 @@ export function AppRoutes() {
       />
       {/* A Rabotka event's visio, by the personal link (no account). */}
       <Route
-        path="/reunion/:room"
+        path="/meeting/:room"
         element={
           <Suspense fallback={<PageLoader />}>
             <Reunion />
@@ -793,6 +808,29 @@ export function AppRoutes() {
         element={
           <Suspense fallback={<PageLoader />}>
             <AdRedirect />
+          </Suspense>
+        }
+      />
+      {/* « Test pratique » from a business, taken here: no AuthGuard (the
+          signed link is the key), and no tabs to wander off to mid-test. */}
+      <Route
+        path="/practical-test/:token"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PublicShell>
+              <PracticalTest />
+            </PublicShell>
+          </Suspense>
+        }
+      />
+      {/* « Références » a business asked: the worker names them here. */}
+      <Route
+        path="/references/:token"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PublicShell>
+              <References />
+            </PublicShell>
           </Suspense>
         }
       />
@@ -821,7 +859,7 @@ export function AppRoutes() {
         path="*"
         element={
           <Suspense fallback={<PageLoader />}>
-            <NotFound />
+            <LegacyOrNotFound />
           </Suspense>
         }
       />

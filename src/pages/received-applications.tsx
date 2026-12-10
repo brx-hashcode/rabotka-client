@@ -53,7 +53,7 @@ export default function ReceivedApplications() {
           <div className="mt-5 flex w-full max-w-xs flex-col gap-2">
             <Button
               className="bg-whatsapp text-white hover:bg-whatsapp-dark"
-              onClick={() => navigate("/recherche")}
+              onClick={() => navigate("/search")}
             >
               <Search className="h-4 w-4" />
               Rechercher des travailleurs
@@ -71,7 +71,7 @@ export default function ReceivedApplications() {
             <ApplicationRow
               key={app.id}
               app={app}
-              onClick={() => navigate(`/candidatures/${app.id}`)}
+              onClick={() => navigate(`/received-applications/${app.id}`)}
             />
           ))}
 

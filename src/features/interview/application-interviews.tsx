@@ -40,7 +40,7 @@ export function ApplicationInterviews({
         return (
           <Link
             key={i.id}
-            to={`/entretiens/${i.id}`}
+            to={`/interviews/${i.id}`}
             className={
               "flex items-center gap-3 rounded-xl p-4 shadow-soft active:opacity-80 " +
               (pending ? "bg-lime text-lime-foreground" : "bg-card")

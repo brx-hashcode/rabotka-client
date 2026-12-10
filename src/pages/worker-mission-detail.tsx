@@ -12,6 +12,7 @@ import {
   Calendar,
   Coins,
   FileText,
+  FileX,
   Globe,
   MapPin,
   Star,
@@ -161,7 +162,30 @@ export default function WorkerMissionDetail() {
         </div>
       )}
 
-      {!isLoading && (isError || !mission) && (
+      {/* Deleted, or its offer was archived: retrying cannot bring it back. */}
+      {!isLoading && !isError && mission === null && (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
+          <div className="bg-muted flex size-14 items-center justify-center rounded-full">
+            <FileX className="text-muted-foreground size-7" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-foreground text-sm font-medium">
+              Cette candidature n'est plus disponible.
+            </p>
+            <p className="text-muted-foreground max-w-xs text-xs">
+              L'offre ou la candidature a été retirée de Rabotka.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={() => navigate("/my-applications", { replace: true })}
+          >
+            Voir mes candidatures
+          </Button>
+        </div>
+      )}
+
+      {!isLoading && (isError || mission === undefined) && (
         <QueryErrorState
           className="flex-1"
           message="Impossible de charger cette mission."
@@ -275,7 +299,9 @@ export default function WorkerMissionDetail() {
                   <div key={answer.label}>
                     <dt className="text-muted-foreground">{answer.label}</dt>
                     <dd className="mt-0.5 whitespace-pre-line break-words font-medium text-foreground">
-                      {answer.value}
+                      {answer.kind === "VOICE"
+                        ? "Réponse vocale envoyée"
+                        : answer.value}
                     </dd>
                   </div>
                 ))}
@@ -370,7 +396,7 @@ export default function WorkerMissionDetail() {
           {awaitingPayment && (
             <Button
               className="w-full bg-whatsapp text-white hover:bg-whatsapp active:bg-whatsapp-dark"
-              onClick={() => navigate(`/applications/${id}/paiement`)}
+              onClick={() => navigate(`/applications/${id}/payment`)}
             >
               Payer ma part et recevoir le contact
             </Button>

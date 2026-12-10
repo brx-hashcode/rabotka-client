@@ -188,7 +188,7 @@ function LinkedAccountRow({ profile }: Readonly<{ profile: ProfileMeResponse }>)
   if (!profile.canAddAccountType) return null;
   return (
     <Link
-      to={`/profile/ajouter-compte?type=${profile.canAddAccountType}`}
+      to={`/profile/add-account?type=${profile.canAddAccountType}`}
       className="block"
     >
       <InfoRow
