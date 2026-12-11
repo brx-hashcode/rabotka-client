@@ -184,7 +184,12 @@ export function useClearNotifications() {
 
 /**
  * Refetches the feed and badge when the server pushes a new notification. The
- * room is derived server-side from the auth cookie, so there is nothing to emit.
+ * room is derived server-side from the auth cookie.
+ *
+ * It also tells the server whether Rabotka is on screen: while it is, a new
+ * message is announced by the bell alone and the WhatsApp reminder waits until
+ * the tab is hidden or closed. A function, so every reconnect sends the state
+ * of that moment.
  */
 export function useNotificationsSocket(enabled: boolean) {
   const queryClient = useQueryClient();
@@ -192,10 +197,18 @@ export function useNotificationsSocket(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
 
+    const onScreen = () => document.visibilityState === "visible";
     const socket = io("/notifications", {
       transports: ["websocket"],
       withCredentials: true,
+      auth: (cb) => cb({ visible: onScreen() }),
     });
+
+    // Only while connected: a reconnect already carries the state in `auth`.
+    const reportVisibility = () => {
+      if (socket.connected) socket.emit("visibility", { visible: onScreen() });
+    };
+    document.addEventListener("visibilitychange", reportVisibility);
 
     primeNotificationSound();
     socket.on("notification:new", (notification?: AppNotification) => {
@@ -214,6 +227,7 @@ export function useNotificationsSocket(enabled: boolean) {
     });
 
     return () => {
+      document.removeEventListener("visibilitychange", reportVisibility);
       socket.disconnect();
     };
   }, [enabled, queryClient]);
