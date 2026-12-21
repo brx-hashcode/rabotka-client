@@ -22,6 +22,7 @@ describe("englishAppUrl", () => {
     expect(englishAppUrl("/profils-contactes", "")).toBe("/contacted-profiles");
     expect(englishAppUrl("/reunion/Rabotka-abc", "?t=x")).toBe("/meeting/Rabotka-abc?t=x");
     expect(englishAppUrl("/discussions/c1", "")).toBe("/messages/c1");
+    expect(englishAppUrl("/emplois", "")).toBe("/job-board");
   });
 
   it("renames the practice parameters", () => {

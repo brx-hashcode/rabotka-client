@@ -23,8 +23,12 @@ export function Seo({
   noIndex = false,
   jsonLd,
 }: SeoProps) {
+  // A path on this site, or a whole address when the page's original lives
+  // elsewhere (a job board offer: its business's careers page).
   const canonicalUrl = canonical
-    ? `${SITE_URL}${canonical}`
+    ? /^https?:\/\//.test(canonical)
+      ? canonical
+      : `${SITE_URL}${canonical}`
     : typeof window !== "undefined"
       ? window.location.href
       : SITE_URL;

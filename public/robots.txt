@@ -3,6 +3,8 @@ User-agent: *
 Allow: /$
 Allow: /onboarding$
 Allow: /terms$
+# Offer pages point their canonical to the business careers page
+Allow: /job-board
 Allow: /og-image.jpg
 Allow: /rabotka-logo.png
 Allow: /sitemap.xml
@@ -19,3 +21,6 @@ Disallow: /r/
 Disallow: /login
 
 Sitemap: https://rabotka.work/sitemap.xml
+# The job offers: each offer page here points its canonical to the business
+# careers page, so the offers themselves are listed in the business sitemap.
+Sitemap: https://business.rabotka.work/sitemap.xml

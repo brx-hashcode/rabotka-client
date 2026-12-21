@@ -31,6 +31,7 @@ const ROOTS: Record<string, string> = {
   "profils-contactes": "contacted-profiles",
   reunion: "meeting",
   discussions: "messages",
+  emplois: "job-board",
 };
 
 /** Parameter names. */

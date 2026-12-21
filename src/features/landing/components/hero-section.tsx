@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-image-1.avif?format=webp";
 import heroImageAvif from "@/assets/hero-image-1.avif";
@@ -6,6 +8,7 @@ import rabotkaLogo from "@/assets/rabotka-logo.png?format=webp";
 import { heroContent } from "@/content/landing/hero";
 import { config } from "@/config";
 import { trackWhatsAppClick } from "@/lib/analytics/events";
+import { useBoardPreview } from "@/features/job-board/use-board-preview";
 
 const flowGuides = [
   { label: "Guide travailleurs", href: "#flow-travailleurs" },
@@ -15,6 +18,7 @@ const flowGuides = [
 export function HeroSection() {
   const { title, description, cta, stats, floatingCard, imageAlt } =
     heroContent;
+  const { total } = useBoardPreview();
 
   const handleGuideClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -83,6 +87,21 @@ export function HeroSection() {
                 </a>
               </Button>
             </div>
+
+            {/* A third way in, after the two WhatsApp ones: a job in a company,
+                applied to on the site with a CV. Only once there are offers. */}
+            {total > 0 && (
+              <p className="text-muted-foreground">
+                Vous cherchez un emploi en entreprise ?{" "}
+                <Link
+                  to="/job-board"
+                  className="inline-flex items-center gap-1 font-semibold text-whatsapp-dark underline-offset-4 hover:underline"
+                >
+                  Voir les {total} offres
+                  <ArrowRight className="size-4" />
+                </Link>
+              </p>
+            )}
 
             <div className="sr-only">
               {flowGuides.map((guide) => (
