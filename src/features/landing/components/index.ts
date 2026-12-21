@@ -1,5 +1,6 @@
 export { Header } from "./header";
 export { HeroSection } from "./hero-section";
+export { RecentOffersSection } from "./recent-offers-section";
 export { RealitySection } from "./reality-section";
 export { WhyWhatsAppSection } from "./why-whatsapp-section";
 export { WhatIsRabotkaSection } from "./what-is-rabotka-section";

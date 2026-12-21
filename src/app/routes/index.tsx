@@ -28,6 +28,9 @@ const MyCv = lazy(() => import("@/pages/my-cv"));
 const MyLinkedin = lazy(() => import("@/pages/my-linkedin"));
 const Login = lazy(() => import("@/pages/login"));
 const Terms = lazy(() => import("@/pages/terms"));
+const JobBoard = lazy(() => import("@/pages/job-board"));
+const JobBoardOffer = lazy(() => import("@/pages/job-board-offer"));
+const JobBoardApply = lazy(() => import("@/pages/job-board-apply"));
 const DevelopersApiDocumentation = lazy(
   () => import("@/pages/developers-api-documentation"),
 );
@@ -578,6 +581,41 @@ export function AppRoutes() {
                 <Claim />
               </AppShell>
             </AuthGuard>
+          </Suspense>
+        }
+      />
+      {/*
+        « Offres d'emploi »: the open offers of the businesses on Rabotka
+        Business, public. Applying needs no account: it goes to the same
+        endpoint as the business's careers page.
+      */}
+      <Route
+        path="/job-board"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <LandingLayout>
+              <JobBoard />
+            </LandingLayout>
+          </Suspense>
+        }
+      />
+      <Route
+        path="/job-board/:slug/:reference"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <LandingLayout>
+              <JobBoardOffer />
+            </LandingLayout>
+          </Suspense>
+        }
+      />
+      <Route
+        path="/job-board/:slug/:reference/apply"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <LandingLayout>
+              <JobBoardApply />
+            </LandingLayout>
           </Suspense>
         }
       />

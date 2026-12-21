@@ -1,5 +1,6 @@
 import {
   HeroSection,
+  RecentOffersSection,
   RealitySection,
   WhyWhatsAppSection,
   WhatIsRabotkaSection,
@@ -85,6 +86,7 @@ export default function Index() {
         ]}
       />
       <HeroSection />
+      <RecentOffersSection />
       <RealitySection />
       <WhyWhatsAppSection />
       <WhatIsRabotkaSection />
