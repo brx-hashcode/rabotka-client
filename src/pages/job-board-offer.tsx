@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, Briefcase, CalendarClock, Coins, MapPin, Share2 } from "lucide-react";
-import { toast } from "sonner";
 
 import { Seo } from "@/hooks/use-seo";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,6 +8,7 @@ import { CompanyLogo, DescriptionText } from "@/features/job-board/components/of
 import { boardOfferPath, careersOfferUrl } from "@/features/job-board/links";
 import { contractLabel, offerPay, offerPlace, parseDescription, titleWithGender } from "@/features/job-board/offer-text";
 import { useBoardOffer } from "@/features/job-board/use-board-offer";
+import { ShareOfferButton } from "@/features/job-board/components/share-offer";
 
 const longDate = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
@@ -26,21 +26,6 @@ function facts(o: CareersOffer) {
     { icon: Coins, label: "Rémunération", text: offerPay(o) ?? "À discuter" },
     ...(o.closesAt ? [{ icon: CalendarClock, label: "Candidatures", text: `Jusqu'au ${longDate(o.closesAt)}` }] : []),
   ].filter((r) => r.text);
-}
-
-/** The phone's own share sheet, or the link copied where there is none. */
-async function share(title: string) {
-  const url = window.location.href.split("?")[0] ?? window.location.href;
-  try {
-    if (navigator.share) {
-      await navigator.share({ title, url });
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    toast.success("Lien de l'offre copié.");
-  } catch {
-    // Share sheet closed: nothing to say.
-  }
 }
 
 /** One offer of the job board, and « Postuler » (no account needed). */
@@ -171,14 +156,14 @@ export default function JobBoardOffer() {
               Postuler à cette offre
               <ArrowRight className="size-5" />
             </Link>
-            <button
-              type="button"
-              onClick={() => void share(title)}
+            <ShareOfferButton
+              title={title}
+              company={company.name}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-muted font-medium transition-colors hover:bg-muted/70"
             >
               <Share2 className="size-4" />
               Partager l'offre
-            </button>
+            </ShareOfferButton>
           </div>
           <div className="space-y-2 rounded-3xl bg-lime p-5 text-lime-foreground">
             <p className="font-semibold">Sans créer de compte</p>
@@ -193,15 +178,11 @@ export default function JobBoardOffer() {
           offer is read, stopping at its end: never over the footer. */}
       <div className="sticky bottom-0 z-30 mt-4 bg-background/95 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden">
         <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label="Partager l'offre"
-            title="Partager l'offre"
-            onClick={() => void share(title)}
+          <ShareOfferButton
+            title={title}
+            company={company.name}
             className="flex size-14 shrink-0 items-center justify-center rounded-full bg-card transition-colors hover:bg-card/80"
-          >
-            <Share2 className="size-5" />
-          </button>
+          />
           <Link
             to={applyPath}
             className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp text-[17px] font-semibold text-primary-foreground transition hover:brightness-95"

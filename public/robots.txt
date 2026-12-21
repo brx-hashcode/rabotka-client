@@ -21,3 +21,6 @@ Disallow: /r/
 Disallow: /login
 
 Sitemap: https://rabotka.work/sitemap.xml
+# The job offers: each offer page here points its canonical to the business
+# careers page, so the offers themselves are listed in the business sitemap.
+Sitemap: https://business.rabotka.work/sitemap.xml
