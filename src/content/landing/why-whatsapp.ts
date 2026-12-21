@@ -3,24 +3,24 @@ import type { Benefit } from "@/types";
 
 export const whyWhatsAppContent = {
   badge: "Pourquoi WhatsApp",
-  title: "La plateforme que les gens utilisent déjà",
+  title: "Vous l'avez déjà dans votre téléphone",
   description:
-    "WhatsApp fait déjà partie du quotidien. Rabotka rencontre les gens là où ils sont.",
+    "Pas de nouvelle appli, pas de mot de passe à retenir : Rabotka vous répond dans WhatsApp.",
   benefits: [
     {
       icon: Download,
-      title: "Pas de nouvelle appli à télécharger",
-      description: "Utilisez l'application que vous avez déjà",
+      title: "Rien à installer",
+      description: "Vous écrivez à Rabotka comme à un proche.",
     },
     {
       icon: Smartphone,
-      title: "Fonctionne sur les téléphones basiques",
-      description: "Optimisé pour tous les appareils",
+      title: "Un téléphone avec WhatsApp suffit",
+      description: "Android ou iPhone, récent ou non.",
     },
     {
       icon: Users,
-      title: "Familier pour toutes les générations",
-      description: "Facile à utiliser pour tout le monde",
+      title: "Pour tous les âges",
+      description: "Si vous savez envoyer un message, vous savez utiliser Rabotka.",
     },
   ] as Benefit[],
 } as const;

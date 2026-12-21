@@ -589,7 +589,7 @@ function JoinRabotka() {
   ];
   return (
     <section className="space-y-4 rounded-2xl bg-muted/60 p-5">
-      <h2 className="text-lg">Ne manquez plus les prochaines offres</h2>
+      <h2 className="text-lg">Recevez les prochaines offres sur WhatsApp</h2>
       <p className="text-[15px] leading-relaxed text-foreground/80">
         Créez votre compte Rabotka et faites valider votre profil : les offres qui vous correspondent arrivent sur
         votre téléphone, et les recruteurs peuvent vous trouver.

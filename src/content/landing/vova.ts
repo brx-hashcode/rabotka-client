@@ -28,9 +28,9 @@ import { BookOpen, LifeBuoy, Lock, Search } from "lucide-react";
  */
 export const vovaContent = {
   badge: "VoVa AI",
-  title: "Posez la question. Il répond.",
+  title: "Une question ? Demandez à VoVa.",
   description:
-    "VoVa AI est l'assistant de Rabotka, dans la conversation WhatsApp que vous avez déjà. Pas de formulaire, pas d'attente.",
+    "VoVa, l'assistant de Rabotka, vous répond dans votre conversation WhatsApp. Pas de formulaire, pas d'attente.",
   groups: [
     {
       label: "Ce qu'il fait",
@@ -38,7 +38,7 @@ export const vovaContent = {
         {
           icon: BookOpen,
           title: "Il explique",
-          description: "Vérification, déblocage, pénalités, évaluations.",
+          description: "La vérification, l'accès au contact, les pénalités, les évaluations.",
         },
         {
           icon: Search,
@@ -53,12 +53,12 @@ export const vovaContent = {
         {
           icon: Lock,
           title: "Il ne touche à rien",
-          description: "Tout ce qui engage se confirme dans l'application.",
+          description: "Tout ce qui vous engage, vous le confirmez vous-même dans l'application.",
         },
         {
           icon: LifeBuoy,
           title: "Il ne devine pas",
-          description: "Sans la réponse, il vous oriente vers l'équipe.",
+          description: "S'il ne sait pas, il le dit et vous passe à l'équipe.",
         },
       ],
     },

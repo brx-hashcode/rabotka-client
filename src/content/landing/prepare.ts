@@ -7,33 +7,33 @@ import type { Feature } from "@/types";
  * which the app says where it is bought, never here.
  */
 export const prepareContent = {
-  title: "Préparez vos candidatures",
+  title: "Mettez toutes les chances de votre côté",
   description:
-    "Rabotka vous aide à vous montrer sous votre meilleur jour, de la candidature à l'entretien.",
+    "De la candidature à l'entretien, Rabotka vous aide à faire bonne impression.",
   features: [
     {
       icon: GraduationCap,
-      title: "S'entraîner à l'entretien",
+      title: "Entraînez-vous à l'entretien",
       description:
-        "Invité à un entretien ? Répondez à voix haute à 5 questions préparées pour le poste, puis recevez un bilan : ce qui marche, ce que vous pouvez améliorer. Vous seul le voyez.",
+        "Répondez à voix haute à 5 questions sur le poste, puis lisez votre bilan : ce qui marche, ce qui peut mieux aller. Le recruteur ne le voit pas.",
     },
     {
       icon: Mic,
-      title: "Répondre de vive voix",
+      title: "Répondez à voix haute",
       description:
-        "Quand une offre le demande, enregistrez votre réponse en 2 minutes au plus, au lieu de l'écrire.",
+        "Pas à l'aise à l'écrit ? Quand l'offre le permet, enregistrez votre réponse (2 minutes au plus).",
     },
     {
       icon: ClipboardCheck,
-      title: "Le test pratique",
+      title: "Passez le test pratique",
       description:
-        "Un recruteur peut vous envoyer un test : vous le passez dans l'application, sans quitter l'écran jusqu'à la fin.",
+        "Si le recruteur en envoie un, vous le faites dans l'application, d'une traite.",
     },
     {
       icon: Users,
-      title: "Vos références",
+      title: "Faites parler vos références",
       description:
-        "Un recruteur demande des références ? Indiquez les personnes qui connaissent votre travail : chacune reçoit un court questionnaire.",
+        "Indiquez qui connaît votre travail : chacun reçoit un court questionnaire.",
     },
   ] as Feature[],
 } as const;

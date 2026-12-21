@@ -2,10 +2,10 @@ export const headerContent = {
   logo: {
     alt: "Logo Rabotka",
     brandName: "Rabotka",
-    slogan:"Job Matching"
+    slogan: "Missions et emplois"
   },
   cta: {
-    button: "Commencer",
+    button: "S'inscrire",
     profile: "Mon Profil",
   },
   menu: {

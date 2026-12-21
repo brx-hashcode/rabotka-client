@@ -3,73 +3,71 @@ import type { Step } from "@/types";
 
 export const howItWorksContent = {
   worker: {
-    subtitle: "Pour les Travailleurs",
-    title: "Comment ça marche pour les travailleurs",
+    subtitle: "Travailleurs",
+    title: "Pour trouver une mission",
     steps: [
       {
         icon: UserPlus,
         title: "Créez votre profil",
-        description:
-          "Renseignez vos informations, sélectionnez le rôle Travailleur et ajoutez votre pièce d'identité. Un crédit de bienvenue vous est offert.",
+        description: "Vos métiers, votre ville et une pièce d'identité. Quelques minutes suffisent.",
       },
       {
         icon: ShieldCheck,
-        title: "Vérification d'identité (KYC)",
-        description: "Votre identité est vérifiée pour garantir la confiance sur la plateforme.",
+        title: "Faites vérifier votre identité",
+        description:
+          "Notre équipe contrôle votre pièce et votre selfie. Les recruteurs savent à qui ils parlent.",
       },
       {
         icon: Link,
-        title: "Activez votre accès WhatsApp",
-        description:
-          "Après validation, vous recevez un message WhatsApp. Envoyez « / » pour démarrer.",
+        title: "Ouvrez la conversation",
+        description: "Vous recevez un message de Rabotka sur WhatsApp. Répondez « / » pour commencer.",
       },
       {
         icon: MessageCircle,
-        title: "Postulez aux missions",
+        title: "Postulez",
         description:
-          "Parcourez les missions disponibles, recevez des offres recommandées selon votre profil, ou retrouvez une offre précise grâce à sa référence.",
+          "Parcourez les missions, recevez celles qui vous correspondent, ou retrouvez une offre avec sa référence.",
       },
       {
         icon: Unlock,
-        title: "Débloquez le contact du recruteur",
+        title: "Obtenez le contact du recruteur",
         description:
-          "Candidature acceptée ? Chacun débloque le contact de l'autre. Sans confirmation, vous êtes remboursé.",
+          "Candidature acceptée ? Chacun obtient le contact de l'autre. Si le recruteur ne confirme pas, vous êtes remboursé.",
       },
     ] as Step[],
   },
 
   employer: {
-    subtitle: "Pour les Recruteurs",
-    title: "Comment ça marche pour les recruteurs",
+    subtitle: "Recruteurs",
+    title: "Pour trouver quelqu'un",
     steps: [
       {
         icon: UserPlus,
         title: "Créez votre profil",
-        description:
-          "Renseignez vos informations, sélectionnez le rôle Recruteur et ajoutez votre pièce d'identité. Un crédit de bienvenue vous est offert.",
+        description: "Ce que vous cherchez, votre ville et une pièce d'identité.",
       },
       {
         icon: ShieldCheck,
-        title: "Vérification d'identité (KYC)",
-        description: "Votre identité est vérifiée pour garantir la sécurité sur la plateforme.",
+        title: "Faites vérifier votre identité",
+        description:
+          "Les travailleurs acceptent plus volontiers une mission d'un recruteur vérifié.",
       },
       {
         icon: Link,
-        title: "Activez votre accès WhatsApp",
-        description:
-          "Après validation, vous recevez un message WhatsApp. Envoyez « / » pour démarrer.",
+        title: "Ouvrez la conversation",
+        description: "Vous recevez un message de Rabotka sur WhatsApp. Répondez « / » pour commencer.",
       },
       {
         icon: MessageCircle,
-        title: "Consultez les candidatures",
+        title: "Publiez et choisissez",
         description:
-          "Publiez votre offre et recevez les candidatures de travailleurs vérifiés, avec leur score de fiabilité, puis acceptez le meilleur profil.",
+          "Décrivez la mission, recevez les candidatures avec le score de chacun, acceptez la meilleure.",
       },
       {
         icon: Unlock,
-        title: "Débloquez le contact du travailleur",
+        title: "Obtenez le contact",
         description:
-          "Candidature acceptée ? Chacun débloque le contact de l'autre. Une offre à plusieurs postes ne se paie qu'une fois.",
+          "Chacun obtient le contact de l'autre. Pour plusieurs postes sur une même offre, vous ne payez qu'une fois.",
       },
     ] as Step[],
   },

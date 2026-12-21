@@ -31,7 +31,7 @@ export const confirmationContent = {
     // « Plus tard » on the documents step.
     laterTitle: "Documents à envoyer après l'inscription",
     later:
-      "Vous les enverrez depuis votre profil, rubrique Vérification d'identité. D'ici là, vous ne pourrez pas postuler ni publier de mission.",
+      "Vous les enverrez depuis votre profil, rubrique Vérification d'identité.",
     laterAction: "Les envoyer maintenant",
   },
   profileTypes: {

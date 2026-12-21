@@ -1,17 +1,17 @@
 export const directContactContent = {
-  badge: "Connexion Directe",
-  title: "Pas d'intermédiaires. Un accès direct.",
+  badge: "Contact direct",
+  title: "Personne entre vous.",
   description:
-    "Une fois la candidature acceptée, chaque partie débloque le contact de l'autre et vous échangez directement. Pas de commission sur vos missions, pas d'abonnement : seul le déblocage du contact est payant.",
+    "Candidature acceptée : chacun obtient le contact de l'autre et vous vous arrangez directement. Rabotka ne prend rien sur votre mission et il n'y a pas d'abonnement. Seul l'accès au contact est payant.",
   methods: [
     {
-      title: "Appelez directement",
-      subtitle: "Un seul clic pour se connecter",
+      title: "Appelez",
+      subtitle: "En un clic",
     },
     {
-      title: "Chattez sur WhatsApp",
-      subtitle: "Messagerie instantanée",
+      title: "Écrivez sur WhatsApp",
+      subtitle: "Comme d'habitude",
     },
   ],
-  cta: "Commencez à vous connecter aujourd'hui",
+  cta: "Commencer sur WhatsApp",
 } as const;
