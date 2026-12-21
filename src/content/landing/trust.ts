@@ -2,23 +2,23 @@ import { UserCheck, Lock, Users } from "lucide-react";
 import type { Feature } from '@/types';
 
 export const trustContent = {
-  title: 'Construit sur la confiance',
-  description: 'Conçu pour protéger les travailleurs et les recruteurs. La sécurité est au cœur de tout ce que nous faisons.',
+  title: 'Vous savez à qui vous avez affaire',
+  description: 'Chaque profil est vérifié, puis noté après chaque mission. La confiance se gagne, et elle se voit.',
   features: [
     {
       icon: UserCheck,
-      title: "Vérification des profils",
-      description: "Chaque profil est examiné et vérifié",
+      title: "Identité vérifiée",
+      description: "Pièce d'identité et selfie contrôlés par notre équipe.",
     },
     {
       icon: Lock,
-      title: "Contrôles d'identité",
-      description: "Processus de vérification d'identité sécurisé",
+      title: "Badge visible",
+      description: "Le badge de vérification s'affiche sur le profil, avant tout contact.",
     },
     {
       icon: Users,
       title: "Score de fiabilité",
-      description: "Missions terminées, évaluations mutuelles de 1 à 5 étoiles, annulations tardives pénalisées : chaque profil reflète un historique réel",
+      description: "Missions terminées, notes de 1 à 5 étoiles, annulations tardives pénalisées : le score montre un vrai historique.",
     },
   ] as Feature[],
 } as const;

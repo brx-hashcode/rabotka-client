@@ -7,23 +7,23 @@ export const heroContent: HeroContent = {
     text: "Plateforme de missions via WhatsApp",
   },
   title: {
-    main: "Trouvez une mission. Trouvez de l'aide.",
-    highlight: "Directement sur WhatsApp.",
+    main: "Une mission, ou la bonne personne.",
+    highlight: "Sur WhatsApp.",
     rest: "",
   },
   description:
-    "Rabotka connecte les travailleurs informels et les recruteurs grâce à un assistant WhatsApp simple sans application, sans complexité.",
+    "Écrivez à Rabotka sur WhatsApp : vous voyez les missions qui vous correspondent, ou des profils vérifiés pour votre besoin. Rien à installer.",
   cta: {
     primary: "Trouver une mission",
-    secondary: "Trouver un travailleur",
+    secondary: "Trouver quelqu'un",
   },
   stats: [
     {
-      label: "1er contact couvert",
+      label: "Inscription gratuite",
       value: "",
     },
     {
-      label: "Pas d'appli à télécharger",
+      label: "Rien à installer",
       value: "",
     },
     {
@@ -43,5 +43,5 @@ export const heroContent: HeroContent = {
       "Bonjour ! Je suis VoVa AI, l'assistant de Rabotka. Vous cherchez une mission, ou quelqu'un pour en réaliser une ?",
     icon: MessageCircle,
   },
-  imageAlt: "Femme africaine utilisant WhatsApp dans un marché vibrant",
+  imageAlt: "Une femme sourit en lisant un message sur son téléphone",
 } as const;

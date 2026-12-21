@@ -2,20 +2,20 @@ import { Wifi, Globe, MousePointerClick } from "lucide-react";
 import type { Feature } from "@/types";
 
 export const accessibilityContent = {
-  badge: "Conçu pour l'Afrique",
-  title: "Simple. Abordable. Accessible.",
+  badge: "Pensé pour ici",
+  title: "Même avec peu de réseau",
   description:
-    "Conçu pour la vraie vie, pas pour la théorie. Rabotka fonctionne comme vous travaillez.",
+    "Rabotka fonctionne par messages, depuis votre téléphone. Pas besoin d'ordinateur ni de bonne connexion.",
   features: [
     {
       icon: Wifi,
-      title: "Fonctionne avec peu d'internet",
-      description: "Optimisé pour les connexions lentes",
+      title: "Peu de données",
+      description: "Des messages légers, même avec une connexion lente.",
     },
     {
       icon: MousePointerClick,
-      title: "Aucune compétence technique requise",
-      description: "Simple et intuitif pour tous",
+      title: "Aucun formulaire compliqué",
+      description: "L'assistant vous guide, une question à la fois.",
     },
     {
       // Was « Adapté aux langues locales / Communiquez dans votre langue ».

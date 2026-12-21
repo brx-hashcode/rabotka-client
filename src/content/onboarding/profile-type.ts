@@ -1,6 +1,6 @@
 export const profileTypeContent = {
-  title: "Type de profil",
-  subtitle: "Choisissez votre rôle sur la plateforme",
+  title: "Que venez-vous chercher ?",
+  subtitle: "Un travail, ou quelqu'un pour le faire.",
   profileType: {
     label: "Type de profil",
     placeholder: "Sélectionnez un type",

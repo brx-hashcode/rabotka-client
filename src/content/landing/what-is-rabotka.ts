@@ -2,36 +2,36 @@ import { Bot, UserCheck, MessageSquare, Phone } from "lucide-react";
 import type { Feature } from "@/types";
 
 export const whatIsRabotkaContent = {
-  badge: "Qu'est-ce que Rabotka",
+  badge: "Rabotka, c'est quoi ?",
   // "Assistant" belongs to VoVa now, not to the platform.
   //
   // This section called Rabotka "un assistant intelligent" while the section
   // below introduces VoVa AI as the assistant — two of them, a few hundred
   // pixels apart, for a reader meeting the product for the first time.
-  title: "La marketplace des missions du quotidien",
+  title: "Le lien entre ceux qui cherchent du travail et ceux qui en proposent",
   description:
-    "Rabotka connecte les travailleurs aux opportunités et les recruteurs à une aide de confiance, le tout via WhatsApp.",
+    "Dites ce que vous savez faire, ou ce dont vous avez besoin. Rabotka vous met en relation, sur WhatsApp.",
   features: [
     {
       icon: UserCheck,
-      title: "Crée des profils de travailleurs",
-      description: "Construisez votre identité professionnelle",
+      title: "Votre profil de travailleur",
+      description: "Vos métiers, votre ville et vos avis, réunis sur un profil.",
     },
     {
       icon: Bot,
-      title: "Associe missions et compétences",
-      description: "Matching intelligent par IA",
+      title: "Des missions faites pour vous",
+      description: "Rabotka vous propose les offres liées à vos métiers.",
     },
     {
       icon: MessageSquare,
-      title: "Suggère des profils de confiance",
-      description: "Recommandations vérifiées, présentées en cartes WhatsApp",
+      title: "Des profils vérifiés pour vous",
+      description: "Recruteurs : recevez des profils vérifiés, avec leur note, dans WhatsApp.",
     },
     {
       icon: Phone,
-      title: "Permet le contact direct",
+      title: "Le contact direct",
       description:
-        "Déblocage mutuel après acceptation, premier contact couvert par votre crédit de bienvenue",
+        "Candidature acceptée : chacun obtient le contact de l'autre, et vous vous organisez entre vous.",
     },
   ] as Feature[],
 } as const;

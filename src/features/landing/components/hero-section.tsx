@@ -34,13 +34,15 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-linear-to-br from-background via-background to-whatsapp-light pt-16 lg:pt-20">
+    <section className="relative overflow-hidden bg-linear-to-br from-background via-background to-whatsapp-light pt-28 pb-12 lg:pt-36 lg:pb-16">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-whatsapp/10 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-accent/10 blur-3xl" />
+        {/* Fades into the page, so the hero has no hard bottom edge. */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-b from-transparent to-background" />
       </div>
 
-      <div className="section-container relative z-10 py-12 lg:py-0">
+      <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -92,7 +94,7 @@ export function HeroSection() {
                 applied to on the site with a CV. Only once there are offers. */}
             {total > 0 && (
               <p className="text-muted-foreground">
-                Vous cherchez un emploi en entreprise ?{" "}
+                Un emploi en entreprise ?{" "}
                 <Link
                   to="/job-board"
                   className="inline-flex items-center gap-1 font-semibold text-whatsapp-dark underline-offset-4 hover:underline"
@@ -120,7 +122,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="flex items-center justify-center flex-wrap lg:justify-start gap-8 pt-4 text-sm text-muted-foreground"
+              className="flex items-center justify-center flex-wrap lg:justify-start gap-x-6 gap-y-2 text-sm text-muted-foreground"
             >
               {stats.map((stat) => (
                 <div key={stat.label} className="flex items-center gap-2">

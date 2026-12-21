@@ -56,7 +56,7 @@ export function RealitySection() {
           >
             <img
               src={streetWorkersImage}
-              alt="Scène de rue africaine animée avec des travailleurs informels"
+              alt="Une rue animée où des gens travaillent"
               className="w-full h-auto object-cover aspect-5/4"
               loading="lazy"
               width={1000}
