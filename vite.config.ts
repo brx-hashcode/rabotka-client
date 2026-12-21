@@ -84,7 +84,7 @@ export default defineConfig(({ mode }) => {
       offlineManifest({ disabled: env.VITE_OFFLINE_DISABLED === "true" }),
       sitemap({
         hostname: env.VITE_SITE_URL || "https://rabotka.work",
-        dynamicRoutes: ["/onboarding", "/terms"],
+        dynamicRoutes: ["/onboarding", "/terms", "/job-board"],
         exclude: [
           "/login",
           "/profile",

@@ -5,4 +5,5 @@ export const navLinks: NavLink[] = [
   { label: "À propos", href: "#about" },
   { label: "Confiance & Sécurité", href: "#trust" },
   { label: "FAQ", href: "#faq" },
+  { label: "Offres d'emploi", href: "/job-board" },
 ] as NavLink[];

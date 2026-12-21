@@ -8,6 +8,7 @@ export const footerLinks: FooterLinkGroup = {
       label: "Trouver un travailleur",
       href: "/onboarding?profileType=EMPLOYER",
     },
+    { label: "Offres d'emploi", href: "/job-board" },
     { label: "Profils vérifiés", href: "#trust" },
     // Companies and organizations recruit on the business portal; also in
     // the bar above the header, which a visitor may have hidden.
