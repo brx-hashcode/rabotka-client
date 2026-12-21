@@ -84,6 +84,9 @@ export default defineConfig(({ mode }) => {
       offlineManifest({ disabled: env.VITE_OFFLINE_DISABLED === "true" }),
       sitemap({
         hostname: env.VITE_SITE_URL || "https://rabotka.work",
+        // public/robots.txt is the real one (its Disallow rules, the business
+        // sitemap); left on, the plugin overwrote it with « Allow: / ».
+        generateRobotsTxt: false,
         dynamicRoutes: ["/onboarding", "/terms", "/job-board"],
         exclude: [
           "/login",
