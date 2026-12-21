@@ -113,10 +113,9 @@ export default function JobBoard() {
       {/* The search first: what most visitors came to do. */}
       <header className="relative overflow-hidden rounded-[2rem] bg-lime px-5 py-8 text-lime-foreground sm:px-10 sm:py-12">
         <div className="max-w-3xl space-y-3">
-          <h1 className="text-3xl leading-tight sm:text-5xl">Offres d'emploi</h1>
+          <h1 className="text-3xl leading-tight sm:text-5xl">Trouvez votre prochain emploi</h1>
           <p className="max-w-xl text-base text-lime-foreground/80 sm:text-lg">
-            Les offres des entreprises qui recrutent avec Rabotka. Postulez directement avec votre CV, sans créer de
-            compte.
+            Des entreprises qui recrutent maintenant. Postulez avec votre CV, sans créer de compte.
           </p>
         </div>
         <form onSubmit={submit} role="search" className="mt-6 flex max-w-3xl gap-2 sm:mt-8">
@@ -268,9 +267,9 @@ export default function JobBoard() {
                   </>
                 ) : (
                   <>
-                    <p className="font-medium">Aucune offre pour le moment.</p>
+                    <p className="font-medium">Aucune offre ouverte en ce moment.</p>
                     <p className="text-sm text-muted-foreground">
-                      Revenez bientôt : de nouvelles offres sont publiées chaque semaine.
+                      Revenez bientôt, ou recevez les missions sur WhatsApp.
                     </p>
                   </>
                 )}

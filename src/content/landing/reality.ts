@@ -1,16 +1,16 @@
 export const realityContent = {
-  badge: "Le Défi",
+  badge: "Le constat",
   title:
-    "Les missions informelles sont partout, mais les opportunités sont difficiles à trouver",
+    "Du travail, il y en a. Le trouver, c'est autre chose.",
   description:
-    "Dans les villes africaines, des millions de personnes travaillent de manière informelle :",
+    "Chaque jour, des missions passent de bouche à oreille :",
   workers: [
-    "Travailleurs domestiques",
-    "Coiffeurs/Coiffeuses",
-    "Répétiteurs",
-    "Mécaniciens",
-    "Freelances",
+    "Ménage",
+    "Coiffure",
+    "Cours à domicile",
+    "Mécanique",
+    "Petits chantiers",
   ],
   conclusion:
-    "Pourtant, trouver une mission dépend encore du bouche-à-oreille, de l'incertitude et des problèmes de confiance.",
+    "Si vous n'êtes pas dans la bonne conversation, vous ratez la mission. Et confier sa maison à un inconnu, ça ne se fait pas à la légère.",
 } as const;

@@ -16,15 +16,15 @@ export function RecentOffersSection() {
   if (offers.length === 0) return null;
 
   return (
-    <section id="offres" aria-labelledby="recent-offers-title" className="py-16 lg:py-24">
+    <section id="offres" aria-labelledby="recent-offers-title" className="pt-6 pb-16 lg:pt-8 lg:pb-24">
       <div className="section-container space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             <h2 id="recent-offers-title" className="font-display text-3xl font-bold sm:text-4xl">
-              Offres d'emploi récentes
+              Ces entreprises recrutent en ce moment
             </h2>
             <p className="text-lg text-muted-foreground">
-              Des entreprises recrutent avec Rabotka. Postulez en ligne avec votre CV, sans créer de compte.
+              Postulez avec votre CV. Aucun compte à créer.
             </p>
           </div>
           <Link

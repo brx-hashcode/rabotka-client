@@ -1,48 +1,32 @@
 export const faqContent = {
   title: "Questions fréquentes",
-  description:
-    "Cette section regroupe les réponses aux principales questions relatives à Rabotka.",
+  description: "Les questions qu'on nous pose le plus.",
 
   items: [
     {
-      question: "Comment fonctionne Rabotka?",
+      question: "Comment fonctionne Rabotka ?",
       answer:
-        "Tout se passe sur WhatsApp, sans application supplémentaire. Les recruteurs publient une mission et reçoivent des candidatures. Les travailleurs parcourent les offres, en reçoivent qui correspondent à leur profil, et postulent. Quand le recruteur accepte une candidature, les deux parties débloquent leurs coordonnées et s'organisent directement.",
+        "Tout se passe sur WhatsApp. Les recruteurs publient une mission et reçoivent des candidatures. Les travailleurs parcourent les offres, reçoivent celles qui leur correspondent et postulent. Quand une candidature est acceptée, chacun obtient le contact de l'autre et vous vous organisez directement.",
     },
     {
-      question: "Rabotka est-il gratuit?",
+      question: "Rabotka est-il gratuit ?",
       answer:
-        "L'inscription, la publication d'une offre, la consultation des missions et les candidatures sont gratuites. Rabotka ne prend aucune commission sur le montant de la mission. Seul le déblocage des coordonnées est payant, et chaque nouveau membre reçoit un crédit de bienvenue qui couvre son premier contact.",
+        "S'inscrire, publier une offre, voir les missions et postuler : c'est gratuit. Rabotka ne prend aucune commission sur la mission. Seul l'accès au contact est payant, et selon votre pays, un crédit de bienvenue peut couvrir le premier.",
     },
     {
-      question: "Comment puis-je contacter un travailleur ou un recruteur?",
+      question: "Comment contacter un travailleur ou un recruteur ?",
       answer:
-        "Lorsqu'un recruteur accepte la candidature d'un travailleur, les deux parties reçoivent une notification WhatsApp. Chacune débloque alors le contact de l'autre, via son portefeuille ou par Mobile Money (MTN ou Airtel). Si l'une des parties ne confirme pas, le paiement de l'autre est automatiquement recrédité sur son portefeuille. Votre crédit de bienvenue couvre entièrement ce premier déblocage.",
+        "Quand une candidature est acceptée, vous recevez tous les deux un message WhatsApp. Chacun paie l'accès au contact de l'autre, avec son portefeuille ou par Mobile Money (MTN ou Airtel). Si l'autre ne confirme pas, vous êtes remboursé sur votre portefeuille.",
     },
     {
-      question: "Comment Rabotka garantit-il la confiance?",
+      question: "Comment Rabotka garantit-il la confiance ?",
       answer:
-        "Chaque profil est vérifié à partir d'une pièce d'identité valide et d'une photo de vous-même (selfie), examinées par notre équipe, et affiche ensuite un badge de vérification. Chaque profil porte aussi un score de fiabilité, visible avant tout engagement : il évolue avec les missions terminées et les évaluations mutuelles de 1 à 5 étoiles échangées après chaque mission.",
+        "Notre équipe vérifie la pièce d'identité et le selfie de chaque profil, qui affiche ensuite un badge. Chaque profil a aussi un score de fiabilité, visible avant tout engagement : il suit les missions terminées et les notes de 1 à 5 étoiles données après chaque mission.",
     },
     {
-      question: "Comment me préparer à un entretien?",
+      question: "Quelles missions puis-je trouver sur Rabotka ?",
       answer:
-        "Quand un recruteur vous invite à un entretien, vous pouvez vous entraîner dans l'application : vous répondez à voix haute à 5 questions préparées pour le poste, puis vous recevez un bilan avec ce qui marche et ce que vous pouvez améliorer. Ce bilan est pour vous seul, le recruteur ne le voit pas.",
-    },
-    {
-      question: "Qu'est-ce que VoVa AI?",
-      answer:
-        "VoVa AI est l'assistant de Rabotka. Il répond à vos questions directement sur WhatsApp, dans la même conversation que le reste : comment fonctionne la vérification, ce qu'est le déblocage de contact, où en sont vos candidatures, quel est votre solde. Ses réponses viennent de la documentation Rabotka et de votre propre compte — quand il n'a pas la réponse, il vous le dit et vous oriente vers l'équipe plutôt que d'inventer. Il répond en français et en anglais.",
-    },
-    {
-      question: "Est-ce que VoVa peut agir sur mon compte?",
-      answer:
-        "Non, et c'est voulu. VoVa consulte vos informations mais ne modifie jamais rien : il ne publie pas de mission, ne postule pas, ne paie pas, n'annule pas et ne débloque aucun contact à votre place. Tout ce qui engage quelque chose se fait dans l'application, où vous voyez ce que vous confirmez avant de le faire. VoVa ne communique jamais non plus un numéro de téléphone ni une adresse e-mail : les coordonnées ne s'échangent qu'après l'acceptation d'une candidature et le déblocage mutuel.",
-    },
-    {
-      question: "Quels types de services puis-je trouver sur Rabotka?",
-      answer:
-        "Rabotka couvre une large gamme de services informels, notamment l'aide ménagère, les répétiteurs, les coiffeurs, les réparateurs, les jardiniers, et bien plus encore. Si vous avez besoin d'un service ou si vous offrez un service, Rabotka peut vous aider à vous connecter.",
+        "Ménage, cours à domicile, coiffure, réparations, jardinage, et bien d'autres. Et pour un emploi en entreprise, les offres sont sur www.rabotka.work/job-board, où vous postulez avec votre CV, sans compte.",
     },
   ],
 } as const;
