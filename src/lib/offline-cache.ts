@@ -146,12 +146,6 @@ export function snapshot(client: QueryClient): StoredCache {
   };
 }
 
-/** When the stored data was saved, for the « Hors ligne — données du … » line. */
-let restoredAt: number | null = null;
-export function offlineDataSavedAt(): number | null {
-  return restoredAt;
-}
-
 /**
  * Put the stored data back into the cache. Awaited before the first render
  * (with a short ceiling, so a slow IndexedDB never delays the app): screens
@@ -167,7 +161,6 @@ export async function restoreQueryCache(client: QueryClient): Promise<void> {
       return;
     }
     hydrate(client, record.state);
-    restoredAt = record.savedAt;
   } catch {
     // IndexedDB unavailable (private mode, some in-app browsers): no offline
     // data, and nothing else changes.
@@ -176,7 +169,6 @@ export async function restoreQueryCache(client: QueryClient): Promise<void> {
 
 /** Forget the stored data — on logout, or when another account signs in. */
 export async function clearQueryCache(): Promise<void> {
-  restoredAt = null;
   warmAccounts.clear();
   try {
     await del(STORAGE_KEY);
@@ -185,11 +177,6 @@ export async function clearQueryCache(): Promise<void> {
     // throw before returning a promise: nothing was stored either.
   }
   await forgetStoredAccounts();
-}
-
-/** Live data on screen again: no « données du … » line. */
-export function forgetRestoredAt(): void {
-  restoredAt = null;
 }
 
 // ── Linked accounts ────────────────────────────────────────────────────────

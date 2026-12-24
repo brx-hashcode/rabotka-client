@@ -8,7 +8,6 @@ import {
 
 import { getMeRaw } from "@/lib/api/profile-controller";
 import {
-  forgetRestoredAt,
   loadAccountCache,
   saveAccountCache,
   saveQueryCacheNow,
@@ -199,7 +198,6 @@ export async function enterAccount(
   saveQueryCacheNow(client);
 
   resetPushSync();
-  forgetRestoredAt();
   return me;
 }
 
