@@ -12,7 +12,7 @@ import { Seo } from "@/hooks/use-seo";
 import { cn } from "@/lib/utils";
 import { usePublicContact } from "@/hooks/use-public-contact";
 import { CodeSampleTabs } from "@/features/oauth/components/code-sample-tabs";
-import { CopyButton } from "@/features/oauth/components/copy-button";
+import { HighlightedCode } from "@/features/oauth/components/highlighted-code";
 import { CODE_SAMPLES } from "@/content/oauth/code-samples";
 import { IDENTITY_CHECK_CODE_SAMPLES } from "@/content/identity-check/code-samples";
 import {
@@ -1999,19 +1999,8 @@ function Section({
   );
 }
 
-/**
- * `overflow-x-auto` rather than wrapping: these are URLs and JSON, where a line
- * break inserted for layout reasons changes what the reader copies.
- */
 function Code({ children }: Readonly<{ children: string }>) {
-  return (
-    <div className="relative">
-      <CopyButton value={children} />
-      <pre className="bg-card shadow-soft overflow-x-auto rounded-lg p-4 pr-14 text-xs">
-        <code className="font-mono">{children}</code>
-      </pre>
-    </div>
-  );
+  return <HighlightedCode code={children} />;
 }
 
 function groupOf(id: SectionId): string {

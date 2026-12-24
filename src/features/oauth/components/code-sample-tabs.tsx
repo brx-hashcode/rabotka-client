@@ -1,11 +1,20 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { CopyButton } from "./copy-button";
+import { HighlightedCode } from "./highlighted-code";
+import type { CodeLang } from "./highlighted-code";
 
 export type CodeSample = {
   /** Tab label, e.g. "Node.js". */
   readonly label: string;
   readonly code: string;
+};
+
+/** The grammar for each tab label the docs use. */
+const LANG_BY_LABEL: Record<string, CodeLang> = {
+  "Node.js": "javascript",
+  PHP: "php",
+  Python: "python",
+  Java: "java",
 };
 
 type CodeSampleTabsProps = {
@@ -50,14 +59,10 @@ export function CodeSampleTabs({ samples }: Readonly<CodeSampleTabsProps>) {
         ))}
       </div>
 
-      {/* `relative` anchors the copy button; `pr-14` keeps the longest line
-          from running underneath it. */}
-      <div className="relative">
-        <CopyButton value={current.code} />
-        <pre className="bg-card shadow-soft overflow-x-auto rounded-lg p-4 pr-14 text-xs">
-          <code className="font-mono">{current.code}</code>
-        </pre>
-      </div>
+      <HighlightedCode
+        code={current.code}
+        lang={LANG_BY_LABEL[current.label] ?? "text"}
+      />
     </div>
   );
 }
