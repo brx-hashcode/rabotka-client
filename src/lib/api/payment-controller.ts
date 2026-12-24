@@ -51,6 +51,16 @@ export type PaymentByTokenResponse = {
    * network's is what is charged (dollars in the DRC).
    */
   prices?: { currency: string; amount: number }[];
+  /**
+   * A partner app topping its Rabotka wallet up: the payer has no Rabotka
+   * account, so the page offers no receipt, no profile and no home — only the
+   * way back to the partner's site, when it gave one. Null otherwise.
+   */
+  partnerTopUp?: {
+    appName: string | null;
+    appLogoUrl?: string | null;
+    returnUrl: string | null;
+  } | null;
 };
 
 /**

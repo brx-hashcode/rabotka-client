@@ -22,7 +22,8 @@ export type AppNotificationType =
   | "JOB_OFFER_EXPIRED"
   | "KYC_REJECTED"
   | "ACCOUNT_SUSPENDED"
-  | "UNLOCK_CONVERTED_TO_CREDIT";
+  | "UNLOCK_CONVERTED_TO_CREDIT"
+  | "PARTNER_CONTACT_SHARED";
 
 /**
  * One row of the bell's feed. The actor only ever appears as a photo — a
