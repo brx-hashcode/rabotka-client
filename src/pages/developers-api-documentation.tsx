@@ -15,6 +15,10 @@ import { CodeSampleTabs } from "@/features/oauth/components/code-sample-tabs";
 import { CopyButton } from "@/features/oauth/components/copy-button";
 import { CODE_SAMPLES } from "@/content/oauth/code-samples";
 import { IDENTITY_CHECK_CODE_SAMPLES } from "@/content/identity-check/code-samples";
+import {
+  OTP_CODE_SAMPLES,
+  WORKERS_CODE_SAMPLES,
+} from "@/content/partner-api/code-samples";
 import type { PublicContactInfo } from "@/lib/api/system-config-controller";
 
 /**
@@ -36,34 +40,58 @@ const ISSUER = "https://api.rabotka.work";
  * 200px rail cannot.
  */
 const SECTIONS = [
-  { id: "en-bref", label: "En bref", group: "login" },
-  { id: "identifiants", label: "Obtenir vos accès", group: "login" },
-  { id: "sandbox", label: "Tester sans vrai compte", group: "login" },
-  { id: "redirect-uris", label: "Adresses de retour", group: "login" },
-  { id: "deroule", label: "Comment ça se passe", group: "login" },
-  { id: "jetons", label: "Ce que vous recevez", group: "login" },
-  { id: "sans-bibliotheque", label: "Sans outil tout fait", group: "login" },
+  { id: "apercu", label: "Vue d'ensemble", group: "start" },
+  { id: "authentification", label: "Authentification", group: "start" },
+  { id: "erreurs-communes", label: "Erreurs et quotas", group: "start" },
+  { id: "reference", label: "Référence des endpoints", group: "start" },
+  { id: "en-bref", label: "Présentation", group: "login" },
+  { id: "identifiants", label: "Identifiants client", group: "login" },
+  { id: "sandbox", label: "Environnement de test", group: "login" },
+  { id: "redirect-uris", label: "Redirect URIs", group: "login" },
+  { id: "deroule", label: "Flux d'autorisation", group: "login" },
+  { id: "jetons", label: "ID token", group: "login" },
+  { id: "sans-bibliotheque", label: "Sans bibliothèque OIDC", group: "login" },
   { id: "exemple", label: "Exemple complet", group: "login" },
-  { id: "verification", label: "Téléphone ou identité vérifiée", group: "login" },
-  { id: "sub", label: "Reconnaître un utilisateur", group: "login" },
-  { id: "absences", label: "Ce que nous ne fournissons pas", group: "login" },
-  { id: "popup", label: "Fenêtre ou page entière", group: "login" },
-  { id: "verification-identite", label: "En bref", group: "identity" },
-  { id: "ic-acces", label: "Activer le service", group: "identity" },
-  { id: "ic-creer", label: "Demander une vérification", group: "identity" },
-  { id: "ic-statuts", label: "Où en est la demande", group: "identity" },
-  { id: "ic-resultat", label: "Lire le résultat", group: "identity" },
-  { id: "ic-webhooks", label: "Recevoir le résultat", group: "identity" },
+  { id: "verification", label: "Numéro vérifié et KYC", group: "login" },
+  { id: "sub", label: "Identifiant sub", group: "login" },
+  { id: "absences", label: "Limitations", group: "login" },
+  { id: "popup", label: "Popup ou redirection", group: "login" },
+  { id: "verification-identite", label: "Présentation", group: "identity" },
+  { id: "ic-acces", label: "Activation", group: "identity" },
+  { id: "ic-creer", label: "Créer une vérification", group: "identity" },
+  { id: "ic-statuts", label: "Statuts", group: "identity" },
+  { id: "ic-resultat", label: "Objet résultat", group: "identity" },
+  { id: "ic-webhooks", label: "Webhooks", group: "identity" },
   { id: "ic-exemple", label: "Exemple complet", group: "identity" },
-  { id: "ic-sandbox", label: "Tester sans vrai compte", group: "identity" },
-  { id: "ic-erreurs", label: "Erreurs et limites", group: "identity" },
+  { id: "ic-sandbox", label: "Sandbox", group: "identity" },
+  { id: "ic-erreurs", label: "Erreurs et quotas", group: "identity" },
+  { id: "otp", label: "Présentation", group: "otp" },
+  { id: "otp-envoyer", label: "Envoyer un code", group: "otp" },
+  { id: "otp-verifier", label: "Vérifier un code", group: "otp" },
+  { id: "otp-exemple", label: "Exemple complet", group: "otp" },
+  { id: "otp-erreurs", label: "Sandbox, erreurs et quotas", group: "otp" },
+  { id: "travailleurs", label: "Présentation", group: "workers" },
+  { id: "tr-metiers", label: "Catégories", group: "workers" },
+  { id: "tr-lister", label: "Lister les travailleurs", group: "workers" },
+  { id: "tr-profil", label: "Profil d'un travailleur", group: "workers" },
+  { id: "tr-contact", label: "Révéler un contact", group: "workers" },
+  { id: "tr-exemple", label: "Exemple complet", group: "workers" },
+  { id: "tr-erreurs", label: "Sandbox, erreurs et quotas", group: "workers" },
+  { id: "facturation", label: "Tarification", group: "billing" },
+  { id: "solde", label: "Solde", group: "billing" },
+  { id: "recharger", label: "Recharge", group: "billing" },
+  { id: "solde-insuffisant", label: "Solde insuffisant", group: "billing" },
   { id: "contact", label: "Nous écrire", group: "other" },
 ] as const;
 
 /** The rail's group headings, in page order. `null` renders no heading. */
 const GROUPS = [
+  { id: "start", label: "Démarrer" },
   { id: "login", label: "Connexion avec Rabotka" },
   { id: "identity", label: "Vérification d'identité" },
+  { id: "otp", label: "Codes OTP" },
+  { id: "workers", label: "Annuaire des travailleurs" },
+  { id: "billing", label: "Solde et facturation" },
   { id: "other", label: null },
 ] as const;
 
@@ -76,13 +104,13 @@ type SectionId = (typeof SECTIONS)[number]["id"];
  * bookmarked and reached with the back button. Only that section renders.
  */
 const sectionParser = parseAsStringLiteral(SECTION_IDS)
-  .withDefault("en-bref")
+  .withDefault("apercu")
   .withOptions({ history: "push" });
 
 type SectionNav = { active: SectionId; go: (id: SectionId) => void };
 
 const SectionContext = createContext<SectionNav>({
-  active: "en-bref",
+  active: "apercu",
   go: () => undefined,
 });
 
@@ -106,6 +134,7 @@ function TableOfContents() {
   }, [activeGroup]);
 
   return (
+
     <aside className="hidden w-56 shrink-0 lg:block">
       <nav
         aria-label="Sommaire"
@@ -135,6 +164,7 @@ function TableOfContents() {
           const panelId = `sommaire-${group.id}`;
 
           return (
+
             <div key={group.id} className="mb-2">
               {collapsible && (
                 <button
@@ -245,7 +275,7 @@ export default function DevelopersApiDocumentation() {
     <div className="section-container flex gap-12 pb-20 pt-24 lg:pt-28">
       <Seo
         title="Documentation développeur Rabotka"
-        description="Intégrez « Connexion avec Rabotka » (OpenID Connect) et l'API de vérification d'identité : confirmez qu'une personne est bien celle qu'elle prétend être, avec son accord."
+        description="Intégrez « Connexion avec Rabotka » (OpenID Connect), la vérification d'identité, les codes OTP par WhatsApp et l'annuaire des travailleurs Rabotka. Services payés sur un solde prépayé, rechargé par mobile money."
         canonical="/developers/api-documentation"
       />
 
@@ -262,78 +292,359 @@ export default function DevelopersApiDocumentation() {
 
         <MobileSectionPicker />
 
+        {section === "apercu" && (
+          <p className="text-muted-foreground mt-4 leading-relaxed">
+            L'API Rabotka expose quatre services :{" "}
+            <strong className="text-foreground">
+              connexion OpenID Connect, vérification d'identité, codes OTP et
+              annuaire des travailleurs
+            </strong>
+            . Tous s'authentifient avec les mêmes identifiants client et sont
+            débités d'un solde prépayé unique par application.
+          </p>
+        )}
+
         {section === "en-bref" && (
           <p className="text-muted-foreground mt-4 leading-relaxed">
-            Authentifiez vos utilisateurs avec leur compte Rabotka. Vous
-            recevez leur identité{" "}
+            Fournisseur d'identité OpenID Connect. En plus des claims
+            standards, l'ID token porte{" "}
             <strong className="text-foreground">
-              et le verdict de vérification KYC de Rabotka
+              le statut KYC de l'utilisateur
             </strong>{" "}
-            : un administrateur a lu leur pièce d'identité et l'a confrontée à
-            un selfie. C'est la raison d'intégrer — n'importe quel fournisseur
-            d'identité peut confirmer un numéro de téléphone.
+            (<Mono>rabotka_verified</Mono>) : pièce d'identité officielle et
+            selfie contrôlés manuellement par un administrateur Rabotka.
           </p>
         )}
 
       <Section
-        id="en-bref"
-        title="En bref"
-        plain="Vos utilisateurs se connectent chez vous avec leur compte Rabotka. Vous recevez leur nom, leur numéro et, surtout, la réponse à la question « notre équipe a-t-elle vérifié leur identité ? »."
+        id="apercu"
+        title="Vue d'ensemble"
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          <ServiceCard
+            to="en-bref"
+            title="Connexion avec Rabotka"
+            where="Navigateur + serveur"
+            cost="Facturé par échange de code"
+          >
+            OpenID Connect (Authorization Code + PKCE). ID token avec claims
+            de profil et statut KYC.
+          </ServiceCard>
+          <ServiceCard
+            to="verification-identite"
+            title="Vérification d'identité"
+            where="Serveur à serveur"
+            cost="Facturé par vérification créée"
+          >
+            Rapprochement d'un numéro et d'un nom avec un profil KYC, après
+            consentement WhatsApp. Résultat par webhook signé.
+          </ServiceCard>
+          <ServiceCard
+            to="otp"
+            title="Codes OTP"
+            where="Serveur à serveur"
+            cost="Facturé par code envoyé"
+          >
+            Envoi d'un code à usage unique par WhatsApp et vérification côté
+            serveur. Le code n'est jamais exposé.
+          </ServiceCard>
+          <ServiceCard
+            to="travailleurs"
+            title="Annuaire des travailleurs"
+            where="Serveur à serveur"
+            cost="Facturé une fois par contact"
+          >
+            Recherche de travailleurs par catégorie et localisation, profil
+            public, puis révélation du contact.
+          </ServiceCard>
+        </div>
+
+        <p className="text-foreground font-medium">Mise en route</p>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            Obtenez des{" "}
+            <SectionLink to="identifiants">identifiants client</SectionLink>{" "}
+            de production et de sandbox, avec la liste des services à activer.
+          </li>
+          <li>
+            Développez contre la{" "}
+            <SectionLink to="sandbox">sandbox</SectionLink> : mêmes endpoints,
+            aucune facturation, aucun message envoyé.
+          </li>
+          <li>
+            Basculez sur les identifiants de production et{" "}
+            <SectionLink to="recharger">créditez le solde</SectionLink> par
+            mobile money.
+          </li>
+          <li>
+            Supervisez le <SectionLink to="solde">solde</SectionLink> : un
+            solde insuffisant bloque les appels facturés.
+          </li>
+        </ol>
+
+        <FieldTable
+          head={["Paramètre", "Valeur"]}
+          plainKeys
+          rows={[
+            ["URL de base", ISSUER],
+            ["Format", "JSON (application/json), UTF-8, en requête et en réponse."],
+            ["Horodatages", "ISO 8601, UTC, par exemple 2026-12-23T10:00:00.000Z."],
+            ["Montants", "Entiers, en francs CFA (XAF)."],
+            ["Authentification", "HTTP Basic avec client_id et client_secret, communs à tous les services."],
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="authentification"
+        title="Authentification"
       >
         <p>
-          Techniquement, Rabotka suit la norme de connexion OpenID Connect (OAuth 2.1,
-          Authorization Code + PKCE), la même que « Se connecter avec Google ».
-          Il n'y a rien de spécifique à écrire : donnez à votre bibliothèque de
-          connexion (OIDC) cette adresse
+          Chaque application dispose d'un <Mono>client_id</Mono> (public) et
+          d'un <Mono>client_secret</Mono> (confidentiel, côté serveur
+          uniquement).
+        </p>
+
+        <p className="text-foreground font-medium">
+          Appels serveur à serveur
+        </p>
+        <p>
+          Les endpoints de vérification d'identité, d'OTP, d'annuaire et de
+          solde exigent une authentification HTTP Basic : en-tête{" "}
+          <Mono>Authorization: Basic</Mono> suivi de{" "}
+          <Mono>base64(client_id:client_secret)</Mono>. Les identifiants ne
+          sont pas acceptés dans le corps de la requête.
+        </p>
+        <Code>{`curl -s ${ISSUER}/api/v1/partner/balance \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"
+
+# Ce que curl envoie :
+Authorization: Basic base64("VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET")`}</Code>
+        <Code>{`// Node.js
+const auth = "Basic " + Buffer
+  .from(\`\${process.env.RABOTKA_CLIENT_ID}:\${process.env.RABOTKA_CLIENT_SECRET}\`)
+  .toString("base64");
+
+await fetch("${ISSUER}/api/v1/partner/balance", {
+  headers: { authorization: auth },
+});`}</Code>
+
+        <p className="text-foreground font-medium">Connexion OpenID Connect</p>
+        <p>
+          L'autorisation passe par le navigateur de l'utilisateur. Seul
+          l'échange du code à <Mono>/oauth/token</Mono> est authentifié, par{" "}
+          <Mono>client_secret_basic</Mono> (recommandé) ou{" "}
+          <Mono>client_secret_post</Mono>. Voir{" "}
+          <SectionLink to="deroule">Flux Authorization Code + PKCE</SectionLink>.
+        </p>
+
+        <Callout>
+          Le <Mono>client_secret</Mono> ne doit figurer ni dans un client web
+          ou mobile, ni dans un dépôt de code : il autorise des appels
+          facturés sur votre solde. En cas de fuite,{" "}
+          <SectionLink to="contact">demandez une rotation</SectionLink> ;
+          l'ancien secret est alors révoqué.
+        </Callout>
+      </Section>
+
+      <Section
+        id="erreurs-communes"
+        title="Erreurs, idempotence et quotas"
+      >
+        <p>
+          Toute erreur renvoie un code HTTP 4xx ou 5xx et un corps JSON au
+          format OAuth 2.0 :
+        </p>
+        <Code>{`{
+  "error": "insufficient_balance",
+  "error_description": "Insufficient balance: sending a code costs 25 FCFA. …"
+}`}</Code>
+        <p>
+          <Mono>error</Mono> est un code machine stable, à utiliser dans votre
+          logique de traitement. <Mono>error_description</Mono> est un message
+          en anglais destiné aux développeurs ; son texte peut évoluer et ne
+          doit pas être affiché aux utilisateurs finaux.
+        </p>
+        <FieldTable
+          head={["HTTP", "error", "Signification"]}
+          rows={[
+            ["400", "invalid_request", "Paramètre absent ou invalide ; error_description précise lequel. Ne pas réessayer sans corriger."],
+            ["401", "invalid_client", "Identifiants absents ou invalides, ou application suspendue."],
+            ["402", "insufficient_balance", "Solde insuffisant pour l'appel. Aucun effet de bord ; réessayer après recharge."],
+            ["403", "service_not_enabled", "Service non activé pour l'application. Pour la vérification d'identité : identity_check_not_enabled."],
+            ["404", "not_found", "Ressource inexistante ou appartenant à une autre application."],
+            ["409", "idempotency_conflict", "Idempotency-Key déjà associée à une requête différente."],
+            ["429", "rate_limited", "Quota dépassé. Réessayer avec backoff."],
+            ["5xx", "server_error", "Erreur côté Rabotka. Réessayer avec backoff."],
+          ]}
+        />
+        <p>
+          Les codes propres à chaque service sont listés dans sa section
+          « Erreurs et quotas ».
+        </p>
+
+        <p className="text-foreground font-medium">Idempotence</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <Mono>POST /identity-checks</Mono> et{" "}
+            <Mono>POST /partner/otp</Mono> acceptent l'en-tête{" "}
+            <Mono>Idempotency-Key</Mono>. Une requête rejouée avec la même clé
+            renvoie la réponse d'origine, sans nouvel envoi ni nouvelle
+            facturation. Utilisez une clé unique par opération métier.
+          </li>
+          <li>
+            <Mono>POST /partner/workers/{"{id}"}/contact</Mono> est idempotent
+            par nature : un contact n'est facturé qu'une fois par application.
+            Un lien de recharge non payé n'a aucun coût.
+          </li>
+          <li>
+            Réessayez les réponses <Mono>429</Mono> et <Mono>5xx</Mono> avec un
+            backoff exponentiel (1 s, 2 s, 4 s…). Les autres <Mono>4xx</Mono>{" "}
+            sont déterministes : ne les rejouez pas sans modifier la requête.
+          </li>
+        </ul>
+
+        <p className="text-foreground font-medium">Quotas par application</p>
+        <p>
+          Les quotas sont comptés par <Mono>client_id</Mono>, en plus d'une
+          limite globale par adresse IP. Une requête dont l'authentification
+          échoue n'est pas décomptée du quota de l'application.
+        </p>
+        <FieldTable
+          head={["Endpoint", "Quota"]}
+          rows={[
+            ["POST /identity-checks", "30 requêtes/min."],
+            ["GET /identity-checks/{id}", "120 requêtes/min."],
+            ["POST /partner/otp", "60 codes/min ; limites par numéro, voir OTP."],
+            ["POST /partner/otp/verify", "120 requêtes/min."],
+            ["GET /partner/categories, GET /partner/workers", "60 requêtes/min."],
+            ["GET /partner/workers/{id}", "120 requêtes/min."],
+            ["POST /partner/workers/{id}/contact", "60 requêtes/min."],
+            ["GET /partner/balance, GET /partner/top-ups/{id}", "60 requêtes/min."],
+            ["POST /partner/top-ups", "10 requêtes/min."],
+          ]}
+        />
+        <p>
+          Toutes les réponses portent <Mono>Cache-Control: no-store</Mono> :
+          ne les mettez pas en cache côté proxy ou navigateur.
+        </p>
+      </Section>
+
+      <Section
+        id="reference"
+        title="Référence des endpoints"
+      >
+        <p>
+          Chemins relatifs à <Mono>{ISSUER}</Mono>. Le libellé renvoie à la
+          documentation de l'endpoint.
+        </p>
+        <EndpointTable
+          rows={[
+            { group: "Connexion avec Rabotka" },
+            { method: "GET", path: "/.well-known/openid-configuration", label: "Configuration OIDC", to: "en-bref", cost: "free" },
+            { method: "GET", path: "/api/v1/oauth/authorize", label: "Autorisation", to: "deroule", cost: "free" },
+            { method: "POST", path: "/api/v1/oauth/token", label: "Échange du code", to: "sans-bibliotheque", cost: "login" },
+            { method: "GET", path: "/api/v1/oauth/userinfo", label: "UserInfo", to: "jetons", cost: "free" },
+            { group: "Vérification d'identité" },
+            { method: "POST", path: "/api/v1/identity-checks", label: "Créer une vérification", to: "ic-creer", cost: "kyc" },
+            { method: "GET", path: "/api/v1/identity-checks/{id}", label: "Lire une vérification", to: "ic-resultat", cost: "free" },
+            { group: "Codes OTP" },
+            { method: "POST", path: "/api/v1/partner/otp", label: "Envoyer un code", to: "otp-envoyer", cost: "otp" },
+            { method: "POST", path: "/api/v1/partner/otp/verify", label: "Vérifier un code", to: "otp-verifier", cost: "free" },
+            { group: "Annuaire des travailleurs" },
+            { method: "GET", path: "/api/v1/partner/categories", label: "Lister les catégories", to: "tr-metiers", cost: "free" },
+            { method: "GET", path: "/api/v1/partner/workers", label: "Lister les travailleurs", to: "tr-lister", cost: "free" },
+            { method: "GET", path: "/api/v1/partner/workers/{id}", label: "Profil d'un travailleur", to: "tr-profil", cost: "free" },
+            { method: "POST", path: "/api/v1/partner/workers/{id}/contact", label: "Révéler un contact", to: "tr-contact", cost: "worker_contact" },
+            { group: "Solde et facturation" },
+            { method: "GET", path: "/api/v1/partner/balance", label: "Solde et tarifs", to: "solde", cost: "free" },
+            { method: "POST", path: "/api/v1/partner/top-ups", label: "Créer une recharge", to: "recharger", cost: "free" },
+            { method: "GET", path: "/api/v1/partner/top-ups/{id}", label: "Statut d'une recharge", to: "recharger", cost: "free" },
+          ]}
+        />
+        <p>
+          « Payant » indique le service débité ; le tarif applicable à votre
+          application est renvoyé par{" "}
+          <SectionLink to="solde">GET /partner/balance</SectionLink>.
+        </p>
+      </Section>
+
+      <Section
+        id="en-bref"
+        title="Présentation"
+      >
+        <p>
+          Rabotka implémente OpenID Connect Core (OAuth 2.1, Authorization Code
+          + PKCE). Aucune intégration spécifique n'est nécessaire : configurez
+          votre bibliothèque OIDC avec le document de découverte
         </p>
         <Code>{`${ISSUER}/.well-known/openid-configuration`}</Code>
         <p>
-          et elle se règle toute seule. Testé avec <Mono>openid-client</Mono>{" "}
-          (Node), NextAuth/Auth.js, Passport, <Mono>expo-auth-session</Mono> et
-          Spring Security.
+          Compatibilité vérifiée avec <Mono>openid-client</Mono> (Node),
+          NextAuth/Auth.js, Passport, <Mono>expo-auth-session</Mono> et Spring
+          Security.
         </p>
       </Section>
 
       <Section
         id="identifiants"
-        title="Obtenir vos accès"
-        plain="Écrivez-nous : nous créons votre application et vous envoyons deux codes, un identifiant public (client_id) et un mot de passe secret (client_secret) que seul votre serveur connaît."
+        title="Identifiants client"
       >
         <p>
-          Les applications sont enregistrées par un administrateur Rabotka — il
-          n'y a pas d'inscription en libre-service. Rabotka se porte garant de
-          l'identité de ses utilisateurs auprès de qui détient un{" "}
-          <Mono>client_id</Mono>, donc cela passe par une conversation.
+          L'enregistrement d'une application est effectué par un
+          administrateur Rabotka ; il n'existe pas d'enregistrement dynamique
+          de client. Transmettez :
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>le nom et la description de l'application (affichés sur l'écran de consentement) ;</li>
+          <li>le logo ;</li>
+          <li>les redirect URIs, si vous utilisez la connexion ;</li>
+          <li>l'URL de webhook, si vous utilisez la vérification d'identité ;</li>
+          <li>les services à activer (tableau ci-dessous).</li>
+        </ul>
+        <p>
+          Vous recevez un <Mono>client_id</Mono> et un{" "}
+          <Mono>client_secret</Mono>. Demandez en même temps une application{" "}
+          <SectionLink to="sandbox">sandbox</SectionLink>, qui dispose de ses
+          propres identifiants.
+        </p>
+        <FieldTable
+          head={["Service", "Scope", "Description"]}
+          plainKeys
+          rows={[
+            ["Connexion avec Rabotka", "openid", "Authentification OIDC ; ID token avec claims de profil et statut KYC."],
+            ["Vérification d'identité", "rabotka:identity_check", "Rapprochement numéro + nom avec un profil KYC, après consentement WhatsApp."],
+            ["Codes OTP", "rabotka:otp", "Envoi et vérification de codes à usage unique par WhatsApp."],
+            ["Annuaire des travailleurs", "rabotka:workers", "Recherche de travailleurs par catégorie et révélation de contact."],
+          ]}
+        />
+        <p>
+          Une application limitée aux trois derniers services (serveur à
+          serveur) ne nécessite aucune redirect URI. L'appel d'un service non
+          activé renvoie <Mono>403 service_not_enabled</Mono>.
         </p>
         <p>
-          Écrivez-nous avec le nom de votre application, une description (elle
-          s'affiche sur l'écran où la personne donne son accord), votre logo et
-          vos adresses de retour. Vous recevrez un <Mono>client_id</Mono> et un{" "}
-          <Mono>client_secret</Mono>. Demandez la même chose pour{" "}
-          <SectionLink to="sandbox">l'application de test</SectionLink>{" "}
-          dans le même message : c'est avec celui-là que vous développerez, et
-          les deux s'enregistrent en une fois.
+          Les appels facturés sont débités du{" "}
+          <SectionLink to="facturation">solde prépayé</SectionLink> de
+          l'application, alimenté par{" "}
+          <SectionLink to="recharger">recharge mobile money</SectionLink>.
         </p>
         <Callout>
-          Le mot de passe secret n'est affiché qu'une seule fois. Rabotka n'en
-          garde qu'une empreinte et ne peut pas vous le redonner — en cas de
-          perte, nous en créons un nouveau.
+          Le <Mono>client_secret</Mono> n'est communiqué qu'une fois. Rabotka
+          n'en conserve qu'un hash et ne peut pas le restituer ; en cas de
+          perte, un nouveau secret est émis.
         </Callout>
       </Section>
 
       <Section
         id="sandbox"
-        title="Tester sans vrai compte"
-        plain="Une application de test (« sandbox ») vous permet de tout essayer avec deux faux comptes et un code fixe, sans vrai téléphone et sans toucher à de vraies personnes."
+        title="Environnement de test (sandbox)"
       >
         <p>
-          Construire votre intégration ne devrait pas demander un vrai compte
-          Rabotka ni un vrai téléphone. Demandez-nous une{" "}
-          <strong className="text-foreground">application de test</strong>{" "}
-          (« sandbox ») :
-          elle reçoit son propre <Mono>client_id</Mono> et son propre{" "}
-          <Mono>client_secret</Mono>, et n'authentifie que deux utilisateurs
-          fixes, avec un code fixe et sans aucun message WhatsApp.
+          Une application <strong className="text-foreground">sandbox</strong>{" "}
+          possède ses propres <Mono>client_id</Mono> et{" "}
+          <Mono>client_secret</Mono>. Elle n'authentifie que deux utilisateurs
+          de test, avec un code fixe, sans envoi WhatsApp ni facturation.
         </p>
 
         <Code>{`+242 06 111 1111   →  rabotka_verified: true
@@ -342,120 +653,130 @@ export default function DevelopersApiDocumentation() {
 Code de vérification : 111111`}</Code>
 
         <p>
-          Il y en a deux parce qu'il y a deux réponses à tester. La seule
-          différence entre eux est <Mono>rabotka_verified</Mono>, et c'est
-          exactement la distinction que{" "}
-          <SectionLink to="verification">la section dédiée</SectionLink>{" "}
-          vous demande de ne pas manquer : une intégration qui n'a jamais vu
-          autre chose que <Mono>true</Mono> part en production sans avoir écrit
-          la branche qui compte.
+          Les deux comptes ne diffèrent que par{" "}
+          <Mono>rabotka_verified</Mono>. Testez les deux branches : voir{" "}
+          <SectionLink to="verification">
+            phone_number_verified et rabotka_verified
+          </SectionLink>
+          .
         </p>
 
-        <p className="text-foreground font-medium">
-          Il n'y a pas d'URL distincte
-        </p>
+        <p className="text-foreground font-medium">Même URL de base</p>
         <p>
-          Même serveur, même adresse de configuration, mêmes adresses d'appel — <Mono>{ISSUER}</Mono> dans les deux cas. C'est le{" "}
-          <Mono>client_id</Mono> que vous présentez qui décide, rien d'autre. La
-          protection PKCE et la signature des jetons sont les mêmes qu'en production,
-          et la signature et se vérifie contre le
-          même <Mono>/.well-known/jwks.json</Mono> : du code qui fonctionne
-          contre le sandbox fonctionne en production sans une ligne de
-          changement, et c'est tout l'intérêt.
+          La sandbox partage l'issuer, le document de découverte et les
+          endpoints de production (<Mono>{ISSUER}</Mono>) ; seul le{" "}
+          <Mono>client_id</Mono> détermine le mode. PKCE, la signature des
+          jetons et le JWKS (<Mono>/.well-known/jwks.json</Mono>) sont
+          identiques : le passage en production ne requiert que le
+          changement d'identifiants.
         </p>
 
-        <p className="text-foreground font-medium">Ce qui diffère quand même</p>
+        <p>
+          La même application sandbox couvre les autres services, sans
+          facturation ni envoi :{" "}
+          <SectionLink to="ic-sandbox">vérification d'identité</SectionLink>,{" "}
+          <SectionLink to="otp-erreurs">codes OTP</SectionLink> (code{" "}
+          <Mono>111111</Mono>) et{" "}
+          <SectionLink to="tr-erreurs">annuaire des travailleurs</SectionLink>{" "}
+          (deux travailleurs fictifs).
+        </p>
+
+        <p className="text-foreground font-medium">Différences avec la production</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            Une application de test n'authentifie{" "}
-            <strong className="text-foreground">que</strong> ces deux numéros.
-            Tout autre numéro reçoit « aucun compte », y compris le vôtre. La
-            réciproque tient aussi : ces deux numéros ne fonctionnent sur aucune
-            application de production.
+            Seuls les deux numéros de test sont authentifiés ; tout autre
+            numéro est traité comme sans compte. Inversement, ces numéros sont
+            refusés par les applications de production.
           </li>
           <li>
-            Le <Mono>sub</Mono> est propre à chaque application. Le même
-            utilisateur sandbox présente donc un <Mono>sub</Mono> différent de
-            celui qu'il aurait chez votre application de production —
-            n'emportez pas ces comptes de test dans votre base réelle.
+            Le <Mono>sub</Mono> étant propre à chaque application, un
+            utilisateur de test a un <Mono>sub</Mono> différent en sandbox et
+            en production. N'importez pas ces comptes dans votre base de
+            production.
           </li>
           <li>
-            L'écran de consentement réapparaît à chaque connexion : rien n'est
-            enregistré, il n'y a donc pas de consentement acquis. Pratique pour
-            travailler cet écran, mais ne vous en servez pas pour conclure que
-            vos utilisateurs le reverront à chaque fois.
+            Aucun consentement n'est persisté : l'écran de consentement
+            s'affiche à chaque autorisation. En production, il n'est présenté
+            qu'à la première.
           </li>
+          <li>Aucun appel n'est facturé, quel que soit le solde.</li>
           <li>
-            Une application est sandbox ou ne l'est pas, décidé à
-            l'enregistrement et jamais modifié ensuite. Si vous voulez les deux,
-            demandez-nous deux applications — ce sont deux jeux d'identifiants.
+            Le mode sandbox est fixé à l'enregistrement et n'est pas
+            modifiable : production et sandbox sont deux applications
+            distinctes.
           </li>
         </ul>
 
         <Callout>
-          Le code <Mono>111111</Mono> n'a rien de secret et n'a de sens que pour
-          ces deux numéros, sur une application de test. Il n'ouvre aucun compte
-          réel, nulle part.
+          Le code <Mono>111111</Mono> est public et n'est valide que pour ces
+          deux numéros, sur une application sandbox.
         </Callout>
       </Section>
 
       <Section
         id="redirect-uris"
-        title="Les adresses de retour doivent correspondre exactement"
-        plain="Après la connexion, Rabotka renvoie la personne vers une page de votre site (l'« adresse de retour » ou redirect URI). Donnez-nous chaque adresse exacte : la moindre différence la fait refuser, pour protéger vos utilisateurs."
+        title="Redirect URIs"
       >
         <p>
-          <Mono>https://vous.com/callback</Mono> et{" "}
-          <Mono>https://vous.com/callback/</Mono> sont deux URI différentes.{" "}
-          <Mono>http://</Mono> et <Mono>https://</Mono> aussi. Pas de joker (*) : si nous acceptions des adresses approximatives, un
-          pirate pourrait faire renvoyer vos utilisateurs — et leur code de
-          connexion — vers son propre site.
+          Le paramètre <Mono>redirect_uri</Mono> est comparé caractère par
+          caractère aux URI enregistrées : <Mono>https://vous.com/callback</Mono>{" "}
+          et <Mono>https://vous.com/callback/</Mono> sont distinctes, de même
+          que <Mono>http</Mono> et <Mono>https</Mono>. Les jokers ne sont pas
+          pris en charge : une correspondance approximative permettrait de
+          détourner le code d'autorisation vers un domaine tiers.
         </p>
         <p>
-          Déclarez chacune en toutes lettres. <Mono>http://</Mono> n'est accepté
-          que sur <Mono>localhost</Mono>.
+          Enregistrez chaque URI complète. Le schéma <Mono>http</Mono> n'est
+          accepté que pour <Mono>localhost</Mono>.
         </p>
       </Section>
 
       <Section
         id="deroule"
-        title="Comment ça se passe"
-        plain="Votre site envoie la personne chez Rabotka, elle se connecte avec un code WhatsApp et accepte de partager ses informations, puis Rabotka la renvoie chez vous avec un code à usage unique que votre serveur échange contre ses informations."
+        title="Flux Authorization Code + PKCE"
       >
         <ol className="list-decimal space-y-3 pl-5">
           <li>
             Redirigez l'utilisateur vers <Mono>/oauth/authorize</Mono> avec{" "}
-            <Mono>state</Mono>, <Mono>nonce</Mono> et un{" "}
-            <Mono>code_challenge</Mono> (PKCE : une protection qui rend inutilisable un code volé —
-            obligatoire pour tous).
+            <Mono>state</Mono>, <Mono>nonce</Mono> et{" "}
+            <Mono>code_challenge</Mono> (PKCE, méthode <Mono>S256</Mono>,
+            obligatoire pour tous les clients).
           </li>
           <li>
-            Il saisit son numéro, reçoit un code sur WhatsApp, puis accepte ou
-            refuse le partage. S'il est déjà connecté à Rabotka, il ne voit que
-            l'écran d'accord.
+            L'utilisateur s'authentifie par numéro de téléphone et code
+            WhatsApp, puis accorde ou refuse les scopes demandés. Avec une
+            session Rabotka active, seul l'écran de consentement s'affiche.
           </li>
           <li>
-            Rabotka le renvoie vers votre <Mono>redirect_uri</Mono> avec un{" "}
-            <Mono>code</Mono> et votre <Mono>state</Mono>. Vérifiez le{" "}
-            <Mono>state</Mono> avant toute chose.
+            Rabotka redirige vers la <Mono>redirect_uri</Mono> avec{" "}
+            <Mono>code</Mono> et <Mono>state</Mono>. Validez{" "}
+            <Mono>state</Mono> avant tout traitement.
           </li>
           <li>
-            <strong className="text-foreground">Depuis votre serveur</strong>,
-            échangez le code contre les informations de la personne. Le code
-            ne vit que 60 secondes et ne sert qu'une fois.
+            <strong className="text-foreground">Côté serveur</strong>,
+            échangez le code à <Mono>/oauth/token</Mono> avec le{" "}
+            <Mono>code_verifier</Mono>. Le code d'autorisation expire après 60
+            secondes et est à usage unique.
           </li>
         </ol>
+        <p>
+          Chaque échange de code réussi est facturé (service{" "}
+          <Mono>login</Mono>). Si le solde est insuffisant,{" "}
+          <Mono>/oauth/authorize</Mono> redirige immédiatement vers la{" "}
+          <Mono>redirect_uri</Mono> avec{" "}
+          <Mono>error=temporarily_unavailable</Mono> : voir{" "}
+          <SectionLink to="solde-insuffisant">Solde insuffisant</SectionLink>.
+        </p>
       </Section>
 
       <Section
         id="jetons"
-        title="Ce que vous recevez"
-        plain="Vous recevez un « jeton d'identité » (id_token) : un petit fichier signé par Rabotka qui contient les informations de la personne."
+        title="ID token"
       >
         <p>
-          Un <Mono>id_token</Mono> : un jeton signé (format JWT) valable une
-          heure. Sa signature se vérifie avec nos clés publiques, publiées à{" "}
-          <Mono>/.well-known/jwks.json</Mono>.
+          L'<Mono>id_token</Mono> est un JWT signé (RS256), valide une heure.
+          Les clés publiques de vérification sont publiées au format JWKS à{" "}
+          <Mono>/.well-known/jwks.json</Mono>. Claims retournés :
         </p>
         <Code>{`{
   "sub": "Xk9mP2vQ...",
@@ -470,13 +791,11 @@ Code de vérification : 111111`}</Code>
 
       <Section
         id="sans-bibliotheque"
-        title="Sans outil tout fait"
-        plain="Vous pouvez aussi tout faire à la main, en trois appels à notre serveur, sans installer de bibliothèque de connexion (OIDC)."
+        title="Intégration sans bibliothèque OIDC"
       >
         <p>
-          Rien n'oblige à utiliser une bibliothèque : il ne s'agit que de
-          requêtes web ordinaires. Trois appels suffisent, dans n'importe quel langage
-          disposant d'un client HTTP et de SHA-256.
+          Le flux s'implémente avec un client HTTP et SHA-256, en trois
+          étapes.
         </p>
 
         <p className="text-foreground font-medium">1. Préparer PKCE</p>
@@ -485,12 +804,12 @@ code_challenge=$(printf %s "$code_verifier" \\
   | openssl dgst -binary -sha256 \\
   | openssl base64 | tr '+/' '-_' | tr -d '=')`}</Code>
         <p>
-          Gardez le <Mono>code_verifier</Mono> côté serveur, associé à la session
-          du visiteur. Il ne doit jamais passer par le navigateur.
+          Stockez le <Mono>code_verifier</Mono> côté serveur, dans la session
+          de l'utilisateur ; il ne doit pas transiter par le navigateur.
         </p>
 
         <p className="text-foreground font-medium">
-          2. Envoyer l'utilisateur (redirection du navigateur)
+          2. Requête d'autorisation (redirection navigateur)
         </p>
         <Code>{`${ISSUER}/api/v1/oauth/authorize
   ?client_id=VOTRE_CLIENT_ID
@@ -503,7 +822,7 @@ code_challenge=$(printf %s "$code_verifier" \\
   &code_challenge_method=S256`}</Code>
 
         <p className="text-foreground font-medium">
-          3. Échanger le code, depuis votre serveur
+          3. Échange du code (serveur)
         </p>
         <Code>{`curl -s -X POST ${ISSUER}/api/v1/oauth/token \\
   -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \\
@@ -512,21 +831,21 @@ code_challenge=$(printf %s "$code_verifier" \\
   -d redirect_uri="https://vous.com/callback" \\
   -d code_verifier="$code_verifier"`}</Code>
         <p>
-          La réponse contient <Mono>id_token</Mono> et <Mono>access_token</Mono>.
-          Pour lire les informations de l'utilisateur, lisez le contenu du jeton
-          (la partie du milieu, encodée en base64url) ou appelez{" "}
+          La réponse contient <Mono>id_token</Mono> et{" "}
+          <Mono>access_token</Mono>. Les claims se lisent dans le payload de
+          l'<Mono>id_token</Mono> (segment central, base64url) ou via{" "}
           <Mono>/userinfo</Mono> :
         </p>
         <Code>{`curl -s ${ISSUER}/api/v1/oauth/userinfo \\
   -H "Authorization: Bearer $access_token"`}</Code>
 
         <Callout>
-          <strong>Pouvez-vous sauter la vérification de signature ?</strong> Oui,
-          mais uniquement ici. La norme (OpenID Connect Core §3.1.3.7) l'autorise quand le jeton arrive{" "}
-          <em>directement</em> de l'adresse <Mono>/token</Mono> : la connexion
-          sécurisée (https) prouve déjà qu'il vient de Rabotka. Dès que le jeton circule autrement — transmis à un autre
-          service, mis en cache, relayé par un client — vous devez vérifier sa
-          signature contre <Mono>/.well-known/jwks.json</Mono>. Vérifiez toujours{" "}
+          <strong>Validation de la signature.</strong> OpenID Connect Core
+          §3.1.3.7 permet de s'en dispenser lorsque l'<Mono>id_token</Mono>{" "}
+          est reçu <em>directement</em> de l'endpoint <Mono>/token</Mono> via
+          TLS. Dans tout autre cas (transmission à un autre service, cache,
+          relais par un client), validez la signature avec{" "}
+          <Mono>/.well-known/jwks.json</Mono>. Validez systématiquement{" "}
           <Mono>exp</Mono>, <Mono>aud</Mono> et <Mono>nonce</Mono>.
         </Callout>
       </Section>
@@ -534,196 +853,173 @@ code_challenge=$(printf %s "$code_verifier" \\
       <Section
         id="exemple"
         title="Exemple complet"
-        plain="Un exemple prêt à copier dans quatre langages : le bouton de connexion, le retour sur votre site et la création de votre propre compte utilisateur."
       >
         <p>
-          Vous avez déjà votre <Mono>client_id</Mono> et votre{" "}
-          <Mono>client_secret</Mono>. Voici l'intégration entière — le bouton, le
-          retour, et la ligne où vous créez votre propre utilisateur. Tout le
-          reste est du protocole.
+          Intégration complète : initiation de l'autorisation, traitement du
+          callback et création de l'utilisateur local.
         </p>
 
         <CodeSampleTabs samples={CODE_SAMPLES} />
 
         <p>
-          Les quatre font la même chose : ils gardent le{" "}
-          <Mono>code_verifier</Mono> en session côté serveur, vérifient le{" "}
-          <Mono>state</Mono> au retour, échangent le code depuis le serveur,
-          puis contrôlent <Mono>aud</Mono> et <Mono>nonce</Mono> avant de faire
-          confiance aux informations reçues.
+          Chaque exemple stocke le <Mono>code_verifier</Mono> en session
+          serveur, valide <Mono>state</Mono> au callback, échange le code côté
+          serveur et valide <Mono>aud</Mono> et <Mono>nonce</Mono> avant
+          d'utiliser les claims.
         </p>
       </Section>
 
       <Section
         id="verification"
-        title="Numéro confirmé n'est pas identité vérifiée"
-        plain="Deux informations se ressemblent mais ne disent pas la même chose : l'une confirme que la personne a bien ce numéro, l'autre que notre équipe a vérifié sa pièce d'identité. Seule la seconde prouve qui elle est."
+        title="phone_number_verified et rabotka_verified"
       >
-        <p>
-          C'est la distinction à ne pas manquer.
-        </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <Mono>phone_number_verified</Mono> vaut toujours{" "}
-            <Mono>true</Mono>. Cela signifie qu'un code a été livré sur WhatsApp
-            à ce numéro et ressaisi pendant cette connexion. Cela prouve le
-            contrôle du numéro, rien de plus.
+            <Mono>true</Mono> : un code WhatsApp a été délivré à ce numéro et
+            saisi pendant l'authentification. Il atteste la possession du
+            numéro, pas l'identité.
           </li>
           <li>
-            <Mono>rabotka_verified</Mono> est la décision de notre équipe après
-            examen d'une pièce d'identité officielle et d'un selfie. C'est la donnée qui a de la valeur.
+            <Mono>rabotka_verified</Mono> reflète la validation KYC manuelle
+            d'une pièce d'identité officielle et d'un selfie par un
+            administrateur Rabotka. <Mono>rabotka_verified_at</Mono> donne la
+            date de cette validation.
           </li>
         </ul>
         <p>
-          Un compte peut avoir un téléphone vérifié et{" "}
-          <Mono>rabotka_verified: false</Mono> — c'est l'état normal d'une
-          inscription récente.
+          <Mono>phone_number_verified: true</Mono> avec{" "}
+          <Mono>rabotka_verified: false</Mono> est l'état normal d'un compte
+          récent. Votre intégration doit traiter les deux cas.
         </p>
       </Section>
 
       <Section
         id="sub"
-        title="Reconnaître un utilisateur"
-        plain="Pour reconnaître une personne à sa prochaine connexion, utilisez son identifiant Rabotka propre à votre application (sub), pas son numéro de téléphone."
+        title="Identifiant utilisateur (sub)"
       >
         <p>
-          Le <Mono>sub</Mono> (l'identifiant de la personne) est propre à votre application : la
-          même personne présente un <Mono>sub</Mono> entièrement différent chez
-          un autre partenaire, et les deux ne peuvent pas être rapprochés.
+          Le <Mono>sub</Mono> est un identifiant pairwise (OpenID Connect Core
+          §8.1) : stable pour votre application, différent pour chaque autre
+          client, et non corrélable entre clients.
         </p>
         <p>
-          Il ne change jamais pour vous. N'utilisez pas{" "}
-          <Mono>phone_number</Mono> pour reconnaître quelqu'un — les numéros changent de main, et un numéro
-          recyclé fusionnerait silencieusement deux comptes.
+          Utilisez <Mono>sub</Mono> comme clé d'association avec vos comptes.
+          N'utilisez pas <Mono>phone_number</Mono> : un numéro réattribué par
+          l'opérateur fusionnerait deux comptes distincts.
         </p>
       </Section>
 
       <Section
         id="absences"
-        title="Ce que nous ne fournissons pas"
-        plain="Deux choses que d'autres services proposent et que nous ne donnons volontairement pas, et comment vous en passer."
+        title="Limitations"
       >
         <p>
           <strong className="text-foreground">
-            Le jeton d'accès n'est pas lisible.
+            Access token opaque.
           </strong>{" "}
-          C'est un simple code, valable une heure, qui ne sert qu'à appeler{" "}
-          <Mono>/userinfo</Mono>. Les informations se lisent dans le jeton
-          d'identité, jamais dans celui-ci — et nous pouvons l'annuler à tout
-          instant.
+          L'<Mono>access_token</Mono> n'est pas un JWT. Valide une heure, il
+          sert uniquement à appeler <Mono>/userinfo</Mono> et peut être
+          révoqué à tout moment. Les claims se lisent dans l'
+          <Mono>id_token</Mono>.
         </p>
         <p>
           <strong className="text-foreground">
-            Il n'y a pas de jeton de renouvellement (refresh token).
+            Pas de refresh token.
           </strong>{" "}
-          Vous créez votre propre compte et votre propre session à partir de
-          l'ID token : détenir en plus un identifiant durable sur Rabotka
-          n'apporterait rien et exposerait beaucoup. Pour rafraîchir les
-          données, renvoyez l'utilisateur vers <Mono>/authorize</Mono> — pour
-          quelqu'un déjà connecté et ayant déjà consenti, c'est un aller-retour
-          sans aucune interaction.
+          L'<Mono>id_token</Mono> sert à créer votre propre session ; aucun
+          accès durable à Rabotka n'est délivré. Pour actualiser les claims,
+          relancez <Mono>/authorize</Mono> : avec une session Rabotka active
+          et un consentement existant, la redirection aboutit sans
+          interaction.
         </p>
       </Section>
 
       <Section
         id="popup"
-        title="Fenêtre ou page entière"
-        plain="La connexion peut s'ouvrir dans une petite fenêtre ou sur toute la page. La page entière fonctionne partout, surtout sur téléphone."
+        title="Popup ou redirection pleine page"
       >
         <p>
-          Le protocole est une redirection. Une popup n'est qu'une fenêtre dans
-          laquelle vous choisissez de l'ouvrir : c'est votre page de callback
-          qui détecte qu'elle s'y trouve, transmet le code à sa fenêtre parente
-          et se ferme. Rabotka n'envoie aucun message à votre fenêtre (pas de <Mono>postMessage</Mono>).
+          Le flux repose sur des redirections. En mode popup, votre page de
+          callback détecte son contexte (<Mono>window.opener</Mono>), transmet
+          le code à la fenêtre parente et se ferme. Rabotka n'émet aucun{" "}
+          <Mono>postMessage</Mono>.
         </p>
         <p>
-          La redirection pleine page reste le choix le plus fiable, surtout sur
-          mobile où les popups sont souvent bloquées. Si vous implémentez une
-          popup, gardez le chemin par redirection fonctionnel : il vous le faut
-          de toute façon pour ce cas-là.
+          La redirection pleine page est recommandée, notamment sur mobile où
+          les popups sont fréquemment bloquées. Une implémentation popup doit
+          conserver la redirection pleine page comme repli.
         </p>
       </Section>
 
       <Section
         id="verification-identite"
-        title="En bref"
-        plain="Vous nous donnez un numéro WhatsApp et un nom. Nous demandons son accord à la personne ; si elle accepte, nous vous disons si ces informations correspondent à son compte vérifié — sans jamais vous montrer ce compte."
+        title="Présentation"
       >
         <p>
-          Votre serveur demande à Rabotka :{" "}
-          <em>la personne derrière ce numéro WhatsApp est-elle bien celle
-          qu'elle prétend être ?</em> Vous envoyez le numéro et le nom qu'on vous
-          a donnés. Rabotka demande son accord à la personne sur WhatsApp ; si
-          elle accepte, Rabotka compare vos informations à son profil vérifié et
-          vous renvoie le résultat.
+          L'API rapproche un numéro WhatsApp et une identité déclarée (nom,
+          pays, ville, type de pièce) du profil Rabotka associé, après
+          consentement explicite de la personne sur WhatsApp.
         </p>
         <p>
           <strong className="text-foreground">
-            Vous ne recevez jamais le profil lui-même.
+            Les données du profil ne sont jamais renvoyées.
           </strong>{" "}
-          Vous apprenez si vos informations correspondent, pas ce que Rabotka
-          détient.
+          La réponse indique uniquement le degré de correspondance de chaque
+          champ envoyé et le statut KYC.
         </p>
         <ol className="list-decimal space-y-2 pl-5">
           <li>
-            <Mono>POST /api/v1/identity-checks</Mono> avec le numéro et le nom.
-            Réponse : <Mono>202 pending_consent</Mono>.
+            <Mono>POST /api/v1/identity-checks</Mono> → <Mono>202</Mono>,
+            statut <Mono>pending_consent</Mono>.
           </li>
           <li>
-            La personne accepte ou refuse dans l'application Rabotka, sous 24
-            heures.
+            La personne accepte ou refuse dans l'application Rabotka ; la
+            demande expire après 24 heures.
           </li>
           <li>
-            Rabotka envoie le résultat signé à votre adresse de résultats (webhook). Vous pouvez aussi
-            interroger <Mono>GET /api/v1/identity-checks/{"{id}"}</Mono>.
+            Rabotka envoie le résultat signé (JWS) à votre URL de webhook. Il
+            reste consultable via{" "}
+            <Mono>GET /api/v1/identity-checks/{"{id}"}</Mono>.
           </li>
         </ol>
       </Section>
 
       <Section
         id="ic-acces"
-        title="Activer le service"
-        plain="Nous activons le service pour votre application. Vous nous donnez l'adresse de votre serveur où envoyer les résultats (webhook)."
+        title="Activation du service"
       >
         <p>
-          Le service utilise votre application « Connexion avec Rabotka » :
-          mêmes codes <Mono>client_id</Mono> et <Mono>client_secret</Mono>.
-          Notre équipe l'active pour votre application. Donnez-nous
-          l'
-          <strong className="text-foreground">
-            adresse de résultats (URL de webhook)
-          </strong>
-          , c'est-à-dire l'adresse de votre serveur où nous enverrons chaque
-          résultat. Elle doit être :
+          Le service utilise les identifiants client de l'application
+          (scope <Mono>rabotka:identity_check</Mono>), activé par Rabotka.
+          L'activation requiert une{" "}
+          <strong className="text-foreground">URL de webhook</strong>, qui
+          reçoit chaque résultat. Contraintes :
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            en <Mono>https</Mono> ; <Mono>http://localhost</Mono> n'est accepté
-            que pour une application de test ;
+            schéma <Mono>https</Mono> ; <Mono>http://localhost</Mono>{" "}
+            uniquement pour une application sandbox ;
           </li>
           <li>
-            sans nom d'utilisateur, mot de passe ni signe <Mono>#</Mono> dans
-            l'adresse.
+            ni identifiants (<Mono>user:password@</Mono>) ni fragment (<Mono>#</Mono>).
           </li>
         </ul>
         <p>
-          Si vous n'utilisez que la vérification d'identité, vous n'avez besoin
-          d'aucune adresse de retour. Tant que le service n'est pas activé, chaque
-          appel renvoie <Mono>403 identity_check_not_enabled</Mono>.
+          Aucune redirect URI n'est requise. Sans activation, les appels
+          renvoient <Mono>403 identity_check_not_enabled</Mono>.
         </p>
         <p>
-          Chaque appel envoie vos deux codes (client_id et client_secret) dans
-          l'en-tête <Mono>Authorization</Mono>, au format « HTTP Basic », comme
-          pour <Mono>/oauth/token</Mono>. Ils ne sont pas acceptés dans le
-          corps de la requête.
+          Authentification HTTP Basic (<SectionLink to="authentification">Authentification</SectionLink>) ;
+          les identifiants ne sont pas acceptés dans le corps de la requête.
         </p>
       </Section>
 
       <Section
         id="ic-creer"
-        title="Demander une vérification"
-        plain="Votre serveur envoie le numéro et le nom de la personne. La réponse immédiate dit seulement que la demande est en attente."
+        title="Créer une vérification"
       >
+        <Endpoint method="POST" path="/api/v1/identity-checks" cost="kyc" />
         <Code>{`curl -s -X POST ${ISSUER}/api/v1/identity-checks \\
   -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \\
   -H "Content-Type: application/json" \\
@@ -742,15 +1038,15 @@ code_challenge=$(printf %s "$code_verifier" \\
             [
               "phone",
               "oui",
-              "Numéro WhatsApp avec son indicatif. 00242… et les espaces sont acceptés ; un numéro sans indicatif est refusé (400 invalid_phone).",
+              "Numéro WhatsApp au format international (E.164). Les formes 00242… et les espaces sont normalisées ; sans indicatif : 400 invalid_phone.",
             ],
             [
               "first_name, last_name",
               "oui",
-              "Tels que vous les connaissez. L'ordre n'importe pas, et un nom plus court (sans les prénoms intermédiaires) correspond quand même.",
+              "Identité déclarée. Comparaison insensible à l'ordre ; l'omission de prénoms intermédiaires reste une correspondance.",
             ],
             ["country_code", "non", "ISO 3166-1 alpha-2, par exemple CG."],
-            ["city", "non", "La ville déclarée."],
+            ["city", "non", "Ville déclarée."],
             [
               "document_type",
               "non",
@@ -759,16 +1055,16 @@ code_challenge=$(printf %s "$code_verifier" \\
             [
               "reference",
               "non",
-              "Votre propre identifiant (128 caractères max.), renvoyé dans chaque réponse.",
+              "Identifiant interne libre (128 caractères max.), renvoyé dans chaque réponse et webhook.",
             ],
           ]}
         />
         <p>
-          L'en-tête <Mono>Idempotency-Key</Mono> (une « clé anti-doublon »)
-          est facultatif : si votre serveur renvoie la même demande avec la
-          même clé, par exemple après une coupure réseau, vous récupérez la
-          vérification d'origine au lieu d'en créer une seconde. Réutiliser une clé pour un autre numéro renvoie{" "}
-          <Mono>409 idempotency_conflict</Mono>.
+          En-tête <Mono>Idempotency-Key</Mono> (facultatif) : une requête
+          rejouée avec la même clé renvoie la vérification d'origine, sans
+          nouvelle création ni facturation. Une clé réutilisée pour un autre
+          numéro renvoie <Mono>409 idempotency_conflict</Mono>. Réponse{" "}
+          <Mono>202 Accepted</Mono> :
         </p>
         <Code>{`{
   "id": "5b0c…",
@@ -782,41 +1078,40 @@ code_challenge=$(printf %s "$code_verifier" \\
 
       <Section
         id="ic-statuts"
-        title="Où en est la demande"
-        plain="Une demande est en attente, terminée avec un résultat, ou terminée sans résultat. Vous ne savez jamais pourquoi elle n'a pas abouti : c'est voulu, pour protéger les personnes."
+        title="Statuts"
       >
         <FieldTable
           head={["status", "Signification"]}
           rows={[
-            ["pending_consent", "En attente de la réponse de la personne."],
+            ["pending_consent", "En attente du consentement. État initial."],
             [
               "completed",
-              "La personne a accepté. Les champs du résultat sont présents.",
+              "Consentement accordé. Les champs kyc, match, score et recommendation sont présents.",
             ],
             [
               "not_completed",
-              "Refusée, expirée, ou aucun compte. Pas de résultat, et completed_at vaut null.",
+              "État final sans résultat : refus, expiration ou numéro sans compte. completed_at vaut null.",
             ],
           ]}
         />
         <Callout>
-          <strong>Vous ne pouvez pas savoir si le numéro a un compte.</strong>{" "}
-          La réponse <Mono>202</Mono> est identique dans tous les cas, et un
-          numéro sans compte, un refus et une absence de réponse finissent tous
-          en <Mono>not_completed</Mono>. C'est voulu : sinon, l'API permettrait
-          de savoir qui utilise Rabotka sans l'accord des personnes.
+          <strong>Non-énumération.</strong> La réponse <Mono>202</Mono> est
+          identique qu'un compte existe ou non, et un refus, une expiration ou
+          l'absence de compte aboutissent tous à <Mono>not_completed</Mono>.
+          L'API ne permet donc pas de déterminer si un numéro est inscrit sur
+          Rabotka.
         </Callout>
         <p>
-          Vous ne pouvez lire que les vérifications créées par votre propre
-          application ; tout autre identifiant renvoie <Mono>404</Mono>.
+          Seules les vérifications créées par l'application sont lisibles ;
+          tout autre identifiant renvoie <Mono>404 not_found</Mono>.
         </p>
       </Section>
 
       <Section
         id="ic-resultat"
-        title="Lire le résultat"
-        plain="Le résultat dit si chaque information correspond, si l'identité a été vérifiée par notre équipe, une note sur 100 et une suggestion : accepter, examiner ou refuser."
+        title="Objet résultat"
       >
+        <Endpoint method="GET" path="/api/v1/identity-checks/{id}" cost="free" />
         <Code>{`{
   "id": "5b0c…",
   "status": "completed",
@@ -839,11 +1134,10 @@ code_challenge=$(printf %s "$code_verifier" \\
 }`}</Code>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <Mono>kyc.status</Mono> : <Mono>verified</Mono> si un administrateur
-            Rabotka a examiné la pièce d'identité et un selfie et les a
-            approuvés, <Mono>pending</Mono> si cet examen n'a pas encore eu
-            lieu, <Mono>rejected</Mono> s'il a été refusé. L'examen est fait par
-            une personne, pas par une reconnaissance automatique.
+            <Mono>kyc.status</Mono> : <Mono>verified</Mono> (pièce d'identité
+            et selfie validés), <Mono>pending</Mono> (non encore examinés) ou{" "}
+            <Mono>rejected</Mono>. La validation est manuelle, effectuée par un
+            administrateur Rabotka.
           </li>
           <li>
             <Mono>kyc.account_status</Mono> : <Mono>active</Mono>,{" "}
@@ -851,61 +1145,59 @@ code_challenge=$(printf %s "$code_verifier" \\
             <Mono>banned</Mono>.
           </li>
           <li>
-            <Mono>match.phone</Mono> vaut toujours <Mono>match</Mono> : la
-            personne a répondu depuis le compte Rabotka lié à ce numéro.
+            <Mono>match.phone</Mono> vaut toujours <Mono>match</Mono> : le
+            consentement provient du compte associé au numéro.
           </li>
           <li>
             <Mono>match.name.level</Mono> : <Mono>strong</Mono> (score ≥ 90),{" "}
-            <Mono>partial</Mono> (≥ 75) ou <Mono>none</Mono>. Les accents, la
-            casse, les tirets et l'ordre prénom/nom sont ignorés ; les petites
-            fautes d'orthographe sont tolérées.
+            <Mono>partial</Mono> (≥ 75) ou <Mono>none</Mono>. Comparaison
+            insensible aux accents, à la casse, aux tirets et à l'ordre des
+            noms, avec tolérance aux fautes de frappe.
           </li>
           <li>
             <Mono>country</Mono>, <Mono>city</Mono>,{" "}
             <Mono>document_type</Mono> : <Mono>match</Mono>,{" "}
             <Mono>mismatch</Mono> ou <Mono>unknown</Mono>.{" "}
-            <Mono>unknown</Mono> signifie que vous n'avez pas envoyé le champ,
-            ou que le profil ne l'a pas ; il est alors exclu du score. Le pays
-            et la ville sont déclarés par la personne à l'inscription, et ne
-            sont pas vérifiés sur la pièce d'identité.
+            <Mono>unknown</Mono> : champ absent de la requête ou du profil,
+            exclu du score. Pays et ville sont déclaratifs et ne sont pas
+            contrôlés sur la pièce d'identité.
           </li>
         </ul>
         <p>
-          <Mono>score</Mono> va de 0 à 100 : une moyenne pondérée des champs
-          comparables (nom 70, pays 15, ville 10, type de pièce 5).
+          <Mono>score</Mono> (0–100) : moyenne pondérée des champs comparables
+          (nom 70, pays 15, ville 10, type de pièce 5).
         </p>
         <FieldTable
           head={["recommendation", "Quand"]}
           rows={[
             [
               "accept",
-              "KYC verified, score d'au moins 85, et le nom correspond.",
+              "kyc.status = verified, score ≥ 85 et correspondance du nom.",
             ],
             [
               "review",
-              "Les cas intermédiaires : par exemple une bonne correspondance avec un KYC encore pending, ou une personne vérifiée dont le pays diffère.",
+              "Cas intermédiaires, par exemple bonne correspondance avec kyc.status = pending, ou KYC vérifié avec un pays divergent.",
             ],
             [
               "reject",
-              "Le nom ne correspond pas, le KYC a été refusé, le compte est suspendu ou banni, ou le score est inférieur à 60.",
+              "Nom non concordant, KYC rejeté, compte suspendu ou banni, ou score < 60.",
             ],
           ]}
         />
         <p>
-          <Mono>recommendation</Mono> est une suggestion : la décision vous
-          appartient.
+          <Mono>recommendation</Mono> est indicative ; la décision finale
+          relève de votre politique de risque.
         </p>
       </Section>
 
       <Section
         id="ic-webhooks"
-        title="Recevoir le résultat"
-        plain="Rabotka prévient votre serveur dès que la personne a répondu, en envoyant le résultat signé à votre adresse (webhook). Votre serveur vérifie la signature avant de s'y fier."
+        title="Webhooks"
       >
         <p>
-          Quand une vérification se termine (<Mono>completed</Mono> ou{" "}
-          <Mono>not_completed</Mono>), Rabotka envoie une requête POST à votre
-          URL de webhook :
+          À chaque passage à un état final (<Mono>completed</Mono> ou{" "}
+          <Mono>not_completed</Mono>), Rabotka envoie un <Mono>POST</Mono> à
+          l'URL de webhook :
         </p>
         <Code>{`POST https://vous.com/webhooks/rabotka
 Content-Type: application/json
@@ -913,50 +1205,46 @@ User-Agent: Rabotka-Webhooks/1.0
 
 { "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6…" }`}</Code>
         <p>
-          Le résultat se trouve <strong className="text-foreground">à
-          l'intérieur</strong> de <Mono>jws</Mono> : un jeton signé (format
-          JWS), avec{" "}
+          Le corps contient un unique champ <Mono>jws</Mono> : un JWS compact
+          signé avec{" "}
           <strong className="text-foreground">
-            la même clé que les jetons de connexion
+            les clés de signature des ID tokens
           </strong>
-          . Votre serveur vérifie la signature avec nos clés publiques (
-          <Mono>{`${ISSUER}/.well-known/jwks.json`}</Mono>), puis lit le
-          contenu. Une bibliothèque JWT le fait en trois lignes — voir
-          l'exemple complet. Il n'y a pas de mot de passe de webhook à gérer.
+          . Validez la signature avec le JWKS (<Mono>{`${ISSUER}/.well-known/jwks.json`}</Mono>) avant de lire le
+          payload. Aucun secret de webhook partagé n'est nécessaire.
         </p>
         <FieldTable
-          head={["Champ du jeton", "Valeur"]}
+          head={["Claim", "Valeur"]}
           rows={[
             ["typ (en-tête)", "rabotka-identity-check+jwt"],
             ["iss", ISSUER],
-            ["aud", "votre client_id. Refusez toute autre valeur."],
-            ["sub", "l'identifiant de la vérification"],
-            ["jti", "unique pour chaque tentative d'envoi"],
-            ["exp", "15 minutes après la signature"],
+            ["aud", "Votre client_id. Rejetez toute autre valeur."],
+            ["sub", "Identifiant de la vérification."],
+            ["jti", "Unique par tentative de livraison."],
+            ["exp", "Signature + 15 minutes."],
             ["event", "identity_check.updated"],
-            ["check", "le même objet que GET /identity-checks/{id}"],
+            ["check", "Objet identique à la réponse de GET /identity-checks/{id}."],
           ]}
         />
         <Callout>
-          <strong>Pourquoi signer ?</strong> Une URL de webhook est une adresse
-          publique : n'importe qui peut y envoyer une requête. Sans signature,
-          un attaquant pourrait vous envoyer un faux{" "}
-          <Mono>"recommendation": "accept"</Mono>. La signature prouve que le
-          résultat vient de Rabotka, qu'il n'a pas été modifié, et qu'il vous
-          était destiné.
+          <strong>Ne traitez jamais un payload non vérifié.</strong> L'URL de
+          webhook est publique ; sans validation de signature, un tiers
+          pourrait injecter un <Mono>"recommendation": "accept"</Mono>. La
+          signature garantit l'origine, l'intégrité et le destinataire (<Mono>aud</Mono>).
         </Callout>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Répondez par un code 2xx en moins de 10 secondes.</li>
+          <li>Acquittez par un code 2xx en moins de 10 secondes.</li>
           <li>
-            Toute autre réponse, une redirection ou un délai dépassé entraîne
-            une nouvelle tentative : jusqu'à 8, avec un intervalle croissant à
-            partir de 30 secondes, sur environ deux heures.
+            Tout autre code, une redirection ou un timeout déclenche une
+            nouvelle tentative : 8 au maximum, backoff exponentiel à partir de
+            30 secondes, sur environ deux heures.
           </li>
-          <li>Rabotka ne suit jamais une redirection vers une autre URL.</li>
+          <li>Les redirections ne sont jamais suivies.</li>
           <li>
-            Si vous avez manqué un envoi,{" "}
-            <Mono>GET /api/v1/identity-checks/{"{id}"}</Mono> donne toujours
-            l'état à jour.
+            Les livraisons peuvent être dupliquées : dédupliquez sur{" "}
+            <Mono>sub</Mono> et l'état. En cas de livraison manquée,{" "}
+            <Mono>GET /api/v1/identity-checks/{"{id}"}</Mono> renvoie l'état
+            courant.
           </li>
         </ul>
       </Section>
@@ -964,25 +1252,22 @@ User-Agent: Rabotka-Webhooks/1.0
       <Section
         id="ic-exemple"
         title="Exemple complet"
-        plain="Un exemple prêt à copier dans quatre langages : demander une vérification, puis recevoir et vérifier le résultat."
       >
         <p>
-          Créer une vérification, puis recevoir et vérifier le webhook. Les
-          quatre exemples contrôlent la signature, <Mono>iss</Mono> et{" "}
-          <Mono>aud</Mono> avant de faire confiance au résultat.
+          Création d'une vérification et réception du webhook. Chaque exemple
+          valide la signature, <Mono>iss</Mono> et <Mono>aud</Mono> avant
+          d'exploiter le résultat.
         </p>
         <CodeSampleTabs samples={IDENTITY_CHECK_CODE_SAMPLES} />
       </Section>
 
       <Section
         id="ic-sandbox"
-        title="Tester sans vrai compte"
-        plain="Avec une application de test, les vérifications se terminent aussitôt, sans contacter personne."
+        title="Sandbox"
       >
         <p>
-          Une application de test (sandbox) ne contacte jamais une vraie
-          personne, et ses
-          vérifications se terminent aussitôt :
+          En sandbox, aucune personne n'est contactée, rien n'est facturé et
+          les vérifications passent immédiatement à un état final :
         </p>
         <FieldTable
           head={["phone", "Résultat"]}
@@ -996,68 +1281,666 @@ User-Agent: Rabotka-Webhooks/1.0
           ]}
         />
         <p>
-          Envoyez un autre nom pour voir les niveaux <Mono>partial</Mono> et{" "}
-          <Mono>none</Mono>. L'adresse de résultats d'une application de test peut utiliser{" "}
-          <Mono>http://localhost</Mono>.
+          Envoyez un autre nom pour obtenir les niveaux <Mono>partial</Mono>{" "}
+          et <Mono>none</Mono>. L'URL de webhook d'une application sandbox
+          peut utiliser <Mono>http://localhost</Mono>.
         </p>
       </Section>
 
       <Section
         id="ic-erreurs"
-        title="Erreurs et limites"
-        plain="Ce que signifient les messages d'erreur, et combien de demandes vous pouvez envoyer."
+        title="Erreurs et quotas"
       >
         <p>
-          Les erreurs ont la même forme que celles des points de terminaison
-          OIDC :
+          Format d'erreur commun (<SectionLink to="erreurs-communes">Erreurs et quotas</SectionLink>) :
         </p>
         <Code>{`{ "error": "identity_check_not_enabled", "error_description": "…" }`}</Code>
         <FieldTable
           head={["Statut", "error", "Quand"]}
           rows={[
-            ["400", "invalid_phone", "Numéro sans indicatif ou mal formé."],
-            ["400", "(message de validation)", "Champ manquant ou mal formé."],
+            ["400", "invalid_phone", "Numéro sans indicatif ou invalide."],
+            ["400", "invalid_request", "Champ absent ou invalide."],
             [
               "401",
               "invalid_client",
-              "Identifiants absents ou faux, ou application suspendue.",
+              "Identifiants absents ou invalides, ou application suspendue.",
             ],
             [
               "403",
               "identity_check_not_enabled",
-              "L'API n'est pas activée pour cette application.",
+              "Service non activé pour l'application.",
             ],
-            ["404", "not_found", "Aucune vérification de ce nom pour vous."],
+            [
+              "402",
+              "insufficient_balance",
+              "Solde insuffisant. Aucune vérification créée, aucun message envoyé.",
+            ],
+            ["404", "not_found", "Vérification inexistante ou appartenant à une autre application."],
             [
               "409",
               "idempotency_conflict",
-              "Idempotency-Key déjà utilisée pour un autre numéro.",
+              "Idempotency-Key déjà associée à un autre numéro.",
             ],
-            ["429", "rate_limited", "Plus de 30 vérifications en une minute."],
+            ["429", "rate_limited", "Plus de 30 créations par minute."],
           ]}
         />
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="text-foreground">Par application</strong> : 30
-            vérifications par minute.
+            créations/min.
           </li>
           <li>
             <strong className="text-foreground">Par adresse IP</strong> : 60
-            requêtes par minute en POST, 120 en GET.
+            requêtes/min en POST, 120 en GET.
           </li>
           <li>
-            <strong className="text-foreground">Par numéro</strong> : au plus 3
-            messages WhatsApp de la même application en 24 heures. Au-delà, la
-            vérification est acceptée comme les autres, mais la personne n'est
-            pas relancée : elle se termine en <Mono>not_completed</Mono>.
+            <strong className="text-foreground">Par numéro</strong> : 3
+            messages WhatsApp par application sur 24 heures. Au-delà, la
+            requête est acceptée (<Mono>202</Mono>) mais aucun message n'est
+            envoyé et la vérification aboutit à <Mono>not_completed</Mono>.
           </li>
           <li>
-            <strong className="text-foreground">Conservation</strong> : les
-            informations que vous envoyez sont montrées à la personne pour
-            qu'elle reconnaisse la demande, puis effacées 90 jours après la fin
-            de la vérification.
+            <strong className="text-foreground">Rétention</strong> : les
+            données envoyées sont présentées à la personne lors du
+            consentement, puis supprimées 90 jours après l'état final.
           </li>
         </ul>
+      </Section>
+
+      <Section
+        id="otp"
+        title="Présentation"
+      >
+        <p>
+          Vérification de possession d'un numéro par code à usage unique
+          (6 chiffres, TTL 5 minutes), envoyé par WhatsApp depuis le numéro
+          officiel Rabotka. Deux endpoints serveur à serveur :{" "}
+          <SectionLink to="otp-envoyer">POST /partner/otp</SectionLink> puis{" "}
+          <SectionLink to="otp-verifier">POST /partner/otp/verify</SectionLink>
+          .
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Le message utilise le modèle WhatsApp d'authentification de
+            Rabotka ; son contenu n'est pas personnalisable. Le code est généré
+            et stocké par Rabotka et n'est jamais renvoyé à votre serveur.
+          </li>
+          <li>
+            Scope <Mono>rabotka:otp</Mono>, activé sur demande. Sans
+            activation : <Mono>403 service_not_enabled</Mono>.
+          </li>
+          <li>
+            Facturation par code envoyé (<SectionLink to="facturation">service otp</SectionLink>) ; la
+            vérification n'est pas facturée.
+          </li>
+          <li>
+            Le destinataire n'a pas besoin de compte Rabotka.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="otp-envoyer"
+        title="Envoyer un code"
+      >
+        <Endpoint method="POST" path="/api/v1/partner/otp" cost="otp" />
+        <Code>{`curl -s -X POST ${ISSUER}/api/v1/partner/otp \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: inscription-4821" \\
+  -d '{ "phone": "+242061234567" }'`}</Code>
+        <Code>{`HTTP/1.1 202 Accepted
+
+{
+  "otp_id": "5d1e9a3c-…",
+  "phone": "••67",
+  "expires_in": 300
+}`}</Code>
+        <FieldTable
+          rows={[
+            [
+              "phone",
+              "oui",
+              "Numéro WhatsApp au format international (E.164), par exemple +242061234567. Les espaces sont normalisés.",
+            ],
+          ]}
+        />
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Conservez <Mono>otp_id</Mono> en session serveur : il est requis
+            pour la vérification et n'est valable que pour votre application.{" "}
+            <Mono>phone</Mono> est masqué.
+          </li>
+          <li>
+            En-tête <Mono>Idempotency-Key</Mono> (recommandé) : une requête
+            rejouée avec la même clé renvoie le même <Mono>otp_id</Mono>, sans
+            nouvel envoi ni facturation.
+          </li>
+          <li>
+            Chaque nouvel envoi génère un code distinct ; les codes précédents
+            restent valides jusqu'à expiration.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="otp-verifier"
+        title="Vérifier un code"
+      >
+        <Endpoint method="POST" path="/api/v1/partner/otp/verify" cost="free" />
+        <Code>{`curl -s -X POST ${ISSUER}/api/v1/partner/otp/verify \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "otp_id": "5d1e9a3c-…", "code": "482913" }'`}</Code>
+        <Code>{`{ "valid": true }
+
+{ "valid": false, "reason": "invalid_code", "attempts_left": 4 }
+
+{ "valid": false, "reason": "expired", "attempts_left": 0 }`}</Code>
+        <FieldTable
+          head={["reason", "Signification"]}
+          rows={[
+            [
+              "invalid_code",
+              "Code erroné. Nouvelle saisie possible tant que attempts_left > 0.",
+            ],
+            [
+              "expired",
+              "Code expiré (TTL 5 min), déjà consommé ou bloqué après 5 échecs. Un nouvel envoi est nécessaire.",
+            ],
+          ]}
+        />
+        <Callout>
+          Un code erroné n'est pas une erreur HTTP : la réponse est{" "}
+          <Mono>200</Mono> dans tous les cas. Seul{" "}
+          <Mono>{`"valid": true`}</Mono> atteste la possession du numéro. Un
+          code validé est consommé.
+        </Callout>
+      </Section>
+
+      <Section
+        id="otp-exemple"
+        title="Exemple complet"
+      >
+        <p>
+          Deux routes serveur : envoi et vérification. Le client ne
+          communique qu'avec votre backend, qui seul détient les identifiants
+          Rabotka.
+        </p>
+        <CodeSampleTabs samples={OTP_CODE_SAMPLES} />
+      </Section>
+
+      <Section
+        id="otp-erreurs"
+        title="Sandbox, erreurs et quotas"
+      >
+        <p>
+          En <SectionLink to="sandbox">sandbox</SectionLink>, seuls les
+          numéros <Mono>+242061111111</Mono> et <Mono>+242061111112</Mono>{" "}
+          sont acceptés ; aucun message n'est envoyé, rien n'est facturé et le
+          code est toujours <Mono>111111</Mono>. Ces numéros sont refusés en
+          production.
+        </p>
+        <FieldTable
+          head={["Réponse", "Cause"]}
+          rows={[
+            ["400 invalid_phone", "Numéro sans indicatif, ou numéro de test hors sandbox (et inversement)."],
+            ["402 insufficient_balance", "Solde insuffisant. Aucun envoi."],
+            ["403 service_not_enabled", "Scope rabotka:otp non activé."],
+            ["409 idempotency_conflict", "Idempotency-Key déjà associée à un autre numéro."],
+            ["429 rate_limited", "Plus de 60 codes/min pour l'application ; plus de 5 codes sur 15 min pour un numéro ; plus de 10 codes par jour pour un numéro, toutes applications confondues ; ou 20 codes erronés dans la journée pour ce numéro (envoi et vérification bloqués jusqu'au lendemain)."],
+            ["503 otp_send_failed", "Envoi refusé par WhatsApp. Débit remboursé ; réessayer plus tard."],
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="travailleurs"
+        title="Présentation"
+      >
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            <SectionLink to="tr-metiers">GET /partner/categories</SectionLink>{" "}
+            : référentiel des catégories (slugs).
+          </li>
+          <li>
+            <SectionLink to="tr-lister">GET /partner/workers</SectionLink> :
+            recherche paginée par catégorie, pays et ville. Données
+            pseudonymisées (prénom, initiale, ville, statut KYC, note), sans
+            coordonnées.
+          </li>
+          <li>
+            <SectionLink to="tr-profil">GET /partner/workers/{"{id}"}</SectionLink>{" "}
+            : profil public (photo, présentation, métiers, missions,
+            portfolio), sans coordonnées.
+          </li>
+          <li>
+            <SectionLink to="tr-contact">
+              POST /partner/workers/{"{id}"}/contact
+            </SectionLink>{" "}
+            : révélation du téléphone et de l'e-mail, facturée une fois.
+          </li>
+        </ol>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Périmètre : travailleurs actifs et éligibles à la mise en relation
+            sur Rabotka. Tri : KYC vérifié d'abord, puis note moyenne et nombre
+            d'avis décroissants.
+          </li>
+          <li>
+            L'identifiant <Mono>wk_…</Mono> est pairwise : stable pour votre
+            application, différent et non corrélable pour toute autre.
+          </li>
+          <li>
+            Les contacts sont destinés exclusivement à des propositions de
+            travail. Le travailleur est notifié de chaque révélation, avec le
+            nom de votre application.
+          </li>
+          <li>
+            Scope <Mono>rabotka:workers</Mono>, activé sur demande. Sans
+            activation : <Mono>403 service_not_enabled</Mono>.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="tr-metiers"
+        title="Catégories"
+      >
+        <Endpoint method="GET" path="/api/v1/partner/categories" cost="free" />
+        <Code>{`curl -s ${ISSUER}/api/v1/partner/categories \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <Code>{`{
+  "categories": [
+    { "slug": "plomberie", "name": "Plomberie", "name_en": "Plumbing" },
+    { "slug": "electricite", "name": "Électricité", "name_en": "Electrical work" }
+  ]
+}`}</Code>
+        <p>
+          Référentiel peu volatil : un cache de 24 heures est approprié.
+        </p>
+      </Section>
+
+      <Section
+        id="tr-lister"
+        title="Lister les travailleurs"
+      >
+        <Endpoint method="GET" path="/api/v1/partner/workers" cost="free" />
+        <Code>{`curl -s "${ISSUER}/api/v1/partner/workers?category=plomberie&country=CG&city=Brazzaville&page=1&page_size=20" \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <Code>{`{
+  "workers": [
+    {
+      "id": "wk_Qm9x…",
+      "first_name": "Awa",
+      "last_initial": "K.",
+      "city": "Brazzaville",
+      "country": "CG",
+      "verified": true,
+      "rating": { "average": 4.7, "count": 3 },
+      "already_revealed": false
+    }
+  ],
+  "page": 1,
+  "page_size": 20,
+  "total": 37
+}`}</Code>
+        <FieldTable
+          rows={[
+            ["category", "oui", "Slug de catégorie (GET /partner/categories)."],
+            ["country", "oui", "Code pays ISO 3166-1 alpha-2, par exemple CG."],
+            ["city", "non", "Nom de ville, insensible à la casse."],
+            ["page", "non", "Entier ≥ 1. Défaut : 1."],
+            ["page_size", "non", "Entier de 1 à 50. Défaut : 20."],
+          ]}
+        />
+        <FieldTable
+          head={["Champ", "Valeur"]}
+          rows={[
+            ["id", "Identifiant pairwise du travailleur (wk_…)."],
+            ["verified", "KYC validé par Rabotka."],
+            ["rating", "Note moyenne et nombre d'avis employeurs ; null sans avis."],
+            ["already_revealed", "Contact déjà révélé par l'application ; une nouvelle lecture n'est pas facturée."],
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="tr-profil"
+        title="Profil d'un travailleur"
+      >
+        <Endpoint method="GET" path="/api/v1/partner/workers/{id}" cost="free" />
+        <Code>{`curl -s ${ISSUER}/api/v1/partner/workers/wk_Qm9x… \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <Code>{`{
+  "id": "wk_Qm9x…",
+  "first_name": "Awa",
+  "last_initial": "K.",
+  "photo_url": "https://…/awa.jpg",
+  "description": "Aide ménagère depuis 6 ans…",
+  "city": "Brazzaville",
+  "country": "CG",
+  "verified": true,
+  "trades": [{ "slug": "plomberie", "name": "Plomberie" }],
+  "rating": { "average": 4.7, "count": 3 },
+  "completed_missions": 5,
+  "reliability_score": 92,
+  "portfolio": [
+    {
+      "description": "Rénovation d'une salle de bain",
+      "created_at": "2026-11-01T00:00:00.000Z",
+      "images": [{ "url": "https://…/p1.jpg" }]
+    }
+  ],
+  "already_revealed": false
+}`}</Code>
+        <FieldTable
+          head={["Champ", "Valeur"]}
+          rows={[
+            ["photo_url", "URL de la photo de profil, ou null."],
+            ["description", "Présentation libre, ou null."],
+            ["trades", "Catégories du travailleur, la principale en premier."],
+            ["completed_missions", "Nombre de missions terminées sur Rabotka."],
+            ["reliability_score", "Score de fiabilité (0–100), ou null."],
+            ["portfolio", "Réalisations, de la plus récente à la plus ancienne ; texte et/ou images."],
+          ]}
+        />
+        <p>
+          Les données correspondent à la page de portfolio publique du
+          travailleur. Les URL d'images sont publiques et peuvent être
+          affichées directement.
+        </p>
+      </Section>
+
+      <Section
+        id="tr-contact"
+        title="Révéler un contact"
+      >
+        <Endpoint method="POST" path="/api/v1/partner/workers/{id}/contact" cost="worker_contact" />
+        <Code>{`curl -s -X POST ${ISSUER}/api/v1/partner/workers/wk_Qm9x…/contact \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <Code>{`{
+  "id": "wk_Qm9x…",
+  "first_name": "Awa",
+  "last_name": "Kouka",
+  "phone": "+242061234567",
+  "email": "awa@exemple.cg",
+  "city": "Brazzaville",
+  "country": "CG",
+  "verified": true,
+  "already_revealed": false,
+  "revealed_at": "2026-12-23T12:00:00.000Z"
+}`}</Code>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <Mono>already_revealed</Mono> vaut <Mono>false</Mono> sur l'appel
+            facturé, <Mono>true</Mono> sur les suivants. L'opération est
+            idempotente : des appels concurrents ne sont facturés qu'une fois.
+          </li>
+          <li>
+            <Mono>phone</Mono> : numéro WhatsApp, format E.164.{" "}
+            <Mono>email</Mono> est nullable.
+          </li>
+          <li>
+            À la première révélation, le travailleur reçoit une notification
+            in-app indiquant le nom de votre application.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="tr-exemple"
+        title="Exemple complet"
+      >
+        <p>
+          Enchaînement des quatre appels. Seule la révélation de contact est
+          facturée, une fois par travailleur.
+        </p>
+        <CodeSampleTabs samples={WORKERS_CODE_SAMPLES} />
+      </Section>
+
+      <Section
+        id="tr-erreurs"
+        title="Sandbox, erreurs et quotas"
+      >
+        <p>
+          En <SectionLink to="sandbox">sandbox</SectionLink>, toute recherche
+          renvoie deux travailleurs fictifs (Awa et Jean), quelle que soit la
+          catégorie. Leurs contacts, non facturés, sont{" "}
+          <Mono>+242061111111</Mono> et <Mono>+242061111112</Mono>.
+        </p>
+        <FieldTable
+          head={["Réponse", "Cause"]}
+          rows={[
+            ["400 invalid_category", "Slug de catégorie inconnu."],
+            ["400 invalid_request", "Paramètre absent ou invalide (par exemple un code pays de trois lettres)."],
+            ["402 insufficient_balance", "Solde insuffisant. Contact non révélé."],
+            ["403 service_not_enabled", "Scope rabotka:workers non activé."],
+            ["404 not_found", "Identifiant invalide pour l'application, ou travailleur non joignable."],
+            ["429 rate_limited", "Plus de 60 requêtes/min (120 pour les profils)."],
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="facturation"
+        title="Tarification"
+      >
+        <p>
+          Facturation à l'usage sur un{" "}
+          <strong className="text-foreground">solde prépayé</strong> en XAF,
+          propre à chaque application et alimenté par{" "}
+          <SectionLink to="recharger">recharge</SectionLink> mobile money.
+          Chaque appel facturé est débité au moment où le service est rendu ;
+          il n'y a ni abonnement ni facturation périodique.
+        </p>
+        <FieldTable
+          head={["Service", "Fait générateur"]}
+          rows={[
+            [
+              "login",
+              "Échange réussi d'un code à /oauth/token. Refus et abandons ne sont pas facturés.",
+            ],
+            [
+              "otp",
+              "Envoi d'un code (202). Remboursé si WhatsApp refuse le message. La vérification n'est pas facturée.",
+            ],
+            [
+              "worker_contact",
+              "Première révélation du contact d'un travailleur. Les lectures suivantes, la recherche et les profils ne sont pas facturés.",
+            ],
+            [
+              "kyc",
+              "Création d'une vérification (202). Remboursée en cas d'expiration sans réponse ; non remboursée en cas de refus.",
+            ],
+          ]}
+        />
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Les tarifs sont définis par application et renvoyés par{" "}
+            <SectionLink to="solde">GET /partner/balance</SectionLink>. Un
+            tarif de <Mono>0</Mono> désigne un service non facturé.
+          </li>
+          <li>
+            Une requête rejouée avec la même <Mono>Idempotency-Key</Mono>{" "}
+            n'est pas facturée de nouveau.
+          </li>
+          <li>
+            Les applications{" "}
+            <SectionLink to="sandbox">sandbox</SectionLink> ne sont jamais
+            facturées.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="solde"
+        title="Solde"
+      >
+        <Endpoint method="GET" path="/api/v1/partner/balance" cost="free" />
+        <p>
+          Renvoie le solde et les tarifs en vigueur pour l'application.
+        </p>
+        <Code>{`curl -s ${ISSUER}/api/v1/partner/balance \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <Code>{`{
+  "balance": 48500,
+  "currency": "XAF",
+  "prices": { "login": 50, "otp": 25, "kyc": 500, "worker_contact": 1000 }
+}`}</Code>
+        <FieldTable
+          head={["Champ", "Valeur"]}
+          rows={[
+            ["balance", "Solde disponible, en XAF (entier)."],
+            ["currency", "Toujours XAF."],
+            [
+              "prices",
+              "Tarif unitaire par service, en XAF. Valeurs de l'exemple données à titre indicatif.",
+            ],
+          ]}
+        />
+        <p>
+          Non facturé et disponible pour toute application active, quels que
+          soient les scopes. Supervisez-le pour{" "}
+          <SectionLink to="recharger">recharger</SectionLink> avant
+          épuisement.
+        </p>
+      </Section>
+
+      <Section
+        id="recharger"
+        title="Recharge"
+      >
+        <p>
+          Crée un lien de paiement mobile money pour le montant indiqué.
+        </p>
+        <Endpoint method="POST" path="/api/v1/partner/top-ups" cost="free" />
+        <Code>{`curl -s -X POST ${ISSUER}/api/v1/partner/top-ups \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "amount": 25000, "return_url": "https://vous.com/solde" }'`}</Code>
+        <Code>{`{
+  "id": "8f2c…",
+  "status": "pending",
+  "amount": 25000,
+  "currency": "XAF",
+  "payment_url": "https://www.rabotka.work/checkout/0b6e…",
+  "created_at": "2026-12-23T10:00:00.000Z",
+  "paid_at": null
+}`}</Code>
+        <p>
+          <Mono>payment_url</Mono> ouvre la page de paiement hébergée par
+          Rabotka : le payeur choisit pays et opérateur, saisit son numéro et
+          valide sur son téléphone. Aucun compte Rabotka n'est requis et votre
+          intégration ne manipule aucune donnée de paiement.
+        </p>
+        <FieldTable
+          rows={[
+            [
+              "amount",
+              "oui",
+              "Entier en XAF, de 10 à 1 000 000.",
+            ],
+            [
+              "return_url",
+              "non",
+              "URL de retour après paiement ou annulation. https obligatoire, http accepté pour localhost. En l'absence de valeur, aucune redirection n'est proposée.",
+            ],
+          ]}
+        />
+        <p>
+          La redirection vers <Mono>return_url</Mono> ajoute{" "}
+          <Mono>?top_up_id=8f2c…&amp;status=paid</Mono> (ou{" "}
+          <Mono>status=cancelled</Mono>). Ces paramètres ne sont pas signés
+          et peuvent être forgés : confirmez toujours le statut par l'appel
+          ci-dessous.
+        </p>
+        <p className="text-foreground font-medium">
+          Statut d'une recharge
+        </p>
+        <Endpoint method="GET" path="/api/v1/partner/top-ups/{id}" cost="free" />
+        <Code>{`curl -s ${ISSUER}/api/v1/partner/top-ups/8f2c… \\
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET"`}</Code>
+        <FieldTable
+          head={["status", "Signification"]}
+          rows={[
+            ["pending", "Non payée."],
+            [
+              "paid",
+              "Payée et créditée sur le solde ; paid_at renseigné.",
+            ],
+            [
+              "failed",
+              "Dernière tentative refusée, sans débit. Le lien reste payable.",
+            ],
+          ]}
+        />
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            Le lien n'autorise que le paiement de ce montant au profit de
+            l'application ; il peut être transmis sans risque. Un lien non payé
+            n'a aucun coût et n'a pas à être annulé.
+          </li>
+          <li>
+            Le crédit est appliqué à la confirmation de l'opérateur et visible
+            immédiatement via{" "}
+            <SectionLink to="solde">GET /partner/balance</SectionLink>.
+          </li>
+          <li>
+            Une application{" "}
+            <SectionLink to="sandbox">sandbox</SectionLink> ne peut pas être
+            rechargée.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="solde-insuffisant"
+        title="Solde insuffisant"
+      >
+        <p>
+          Un appel non couvert par le solde est rejeté avant tout effet de
+          bord. Comportement par service :
+        </p>
+        <FieldTable
+          head={["Service", "Réponse"]}
+          rows={[
+            [
+              "login",
+              "/oauth/authorize renvoie la personne vers votre redirect_uri avec error=temporarily_unavailable et un error_description qui commence par « Insufficient balance », avant qu'elle ne saisisse son numéro. Dans le cas rare où le solde s'épuise pendant la connexion, /oauth/token répond la même chose.",
+            ],
+            [
+              "otp",
+              "POST /partner/otp répond 402 insufficient_balance. Aucun code n'est envoyé.",
+            ],
+            [
+              "worker_contact",
+              "POST /partner/workers/{id}/contact répond 402 insufficient_balance. Le contact n'est pas donné et le travailleur n'est pas prévenu.",
+            ],
+            [
+              "kyc",
+              "POST /identity-checks répond 402 insufficient_balance. Aucune vérification n'est créée.",
+            ],
+          ]}
+        />
+        <Code>{`https://vous.com/callback?error=temporarily_unavailable
+  &error_description=Insufficient+balance%3A+this+application%27s+Rabotka+balance+cannot+pay+for+a+sign-in+(…+FCFA)…
+  &state=…`}</Code>
+        <Code>{`HTTP/1.1 402 Payment Required
+
+{
+  "error": "insufficient_balance",
+  "error_description": "Your Rabotka balance is too low for an identity check (… FCFA). Top it up (POST /api/v1/partner/top-ups), then try again."
+}`}</Code>
+        <Callout>
+          Côté utilisateur final, affichez un message neutre (« La connexion
+          avec Rabotka est momentanément indisponible ») sans mentionner le
+          solde. Le service reprend dès que le solde est{" "}
+          <SectionLink to="recharger">rechargé</SectionLink>. Le code OAuth
+          standard <Mono>temporarily_unavailable</Mono> est conservé pour la
+          compatibilité des bibliothèques ; la cause figure dans{" "}
+          <Mono>error_description</Mono>.
+        </Callout>
       </Section>
 
       <Section id="contact" title="Enregistrer une application ou signaler un secret">
@@ -1097,28 +1980,18 @@ function Section({
   id,
   title,
   children,
-  plain,
 }: Readonly<{
   id: SectionId;
   title: string;
-  /** One sentence for readers who are not developers, shown first. */
-  plain?: string;
   children: ReactNode;
 }>) {
   const { active } = useContext(SectionContext);
   if (active !== id) return null;
 
   return (
+
     <section id={id} className="mt-8">
       <h2 className="text-xl font-semibold">{title}</h2>
-      {plain && (
-        <div className="bg-secondary text-secondary-foreground mt-3 rounded-lg p-4 text-sm leading-relaxed">
-          <p className="mb-1 text-xs font-semibold">
-            En clair
-          </p>
-          <p>{plain}</p>
-        </div>
-      )}
       <div className="text-muted-foreground mt-4 space-y-3 leading-relaxed">
         {children}
       </div>
@@ -1218,6 +2091,7 @@ function PrevNext() {
   const next = siblings[index + 1];
 
   return (
+
     <nav aria-label="Sections voisines" className="mt-12 grid grid-cols-2 gap-3">
       {prev ? (
         <PagerButton
@@ -1225,8 +2099,7 @@ function PrevNext() {
           direction="prev"
           onClick={() => go(prev.id)}
         />
-      ) : (
-        <span />
+      ) : (<span />
       )}
       {next && (
         <PagerButton
@@ -1263,8 +2136,7 @@ function PagerButton({
     >
       {isNext ? (
         <ChevronRight aria-hidden className="text-muted-foreground size-4 shrink-0" />
-      ) : (
-        <ChevronLeft aria-hidden className="text-muted-foreground size-4 shrink-0" />
+      ) : (<ChevronLeft aria-hidden className="text-muted-foreground size-4 shrink-0" />
       )}
       <span className="min-w-0">
         <span className="text-muted-foreground block text-xs">
@@ -1282,7 +2154,13 @@ function PagerButton({
 function FieldTable({
   head = ["Champ", "Requis", "Notes"],
   rows,
-}: Readonly<{ head?: readonly string[]; rows: readonly (readonly string[])[] }>) {
+  plainKeys = false,
+}: Readonly<{
+  head?: readonly string[];
+  rows: readonly (readonly string[])[];
+  /** The first column is words, not field names: no code font. */
+  plainKeys?: boolean;
+}>) {
   return (
     <div className="bg-card shadow-soft overflow-x-auto rounded-lg">
       <table className="w-full text-left text-sm">
@@ -1300,7 +2178,13 @@ function FieldTable({
             <tr key={row.join("|")} className="even:bg-muted/30 align-top">
               {row.map((cell, index) => (
                 <td key={`${index}-${cell}`} className="px-3 py-2">
-                  {index === 0 ? <Mono>{cell}</Mono> : cell}
+                  {index === 0 && !plainKeys ? (
+                    <Mono>{cell}</Mono>
+                  ) : index === 0 ? (
+                    <span className="text-foreground font-medium">{cell}</span>
+                  ) : (
+                    cell
+                  )}
                 </td>
               ))}
             </tr>
@@ -1308,6 +2192,152 @@ function FieldTable({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** What a call costs, as the endpoint table and headers show it. */
+type Cost = "free" | "login" | "kyc" | "otp" | "worker_contact";
+
+const COST_LABELS: Record<Exclude<Cost, "free">, string> = {
+  login: "Payant · login",
+  kyc: "Payant · kyc",
+  otp: "Payant · otp",
+  worker_contact: "Payant · worker_contact",
+};
+
+function MethodChip({ method }: Readonly<{ method: "GET" | "POST" }>) {
+  return (
+    <span
+      className={cn(
+        "inline-block w-12 shrink-0 rounded px-1.5 py-0.5 text-center font-mono text-[0.7rem] font-semibold",
+        method === "GET"
+          ? "bg-primary/10 text-primary"
+          : "bg-secondary text-secondary-foreground",
+      )}
+    >
+      {method}
+    </span>
+  );
+}
+
+function CostChip({ cost }: Readonly<{ cost: Cost }>) {
+  return (
+    <span
+      className={cn(
+        "inline-block shrink-0 rounded-full px-2 py-0.5 text-xs whitespace-nowrap",
+        cost === "free"
+          ? "bg-muted text-muted-foreground"
+          : "bg-secondary text-secondary-foreground font-medium",
+      )}
+    >
+      {cost === "free" ? "Gratuit" : COST_LABELS[cost]}
+    </span>
+  );
+}
+
+/**
+ * The call a section documents, above its example: what to send where, and
+ * whether it is billed — the three things a reader scans for first.
+ */
+function Endpoint({
+  method,
+  path,
+  cost,
+}: Readonly<{ method: "GET" | "POST"; path: string; cost: Cost }>) {
+  return (
+    <div className="bg-muted/60 flex flex-wrap items-center gap-2 rounded-lg px-3 py-2">
+      <MethodChip method={method} />
+      <code className="text-foreground min-w-0 flex-1 font-mono text-sm break-all">
+        {path}
+      </code>
+      <CostChip cost={cost} />
+    </div>
+  );
+}
+
+type EndpointRow =
+  | { group: string }
+  | {
+      method: "GET" | "POST";
+      path: string;
+      label: string;
+      to: SectionId;
+      cost: Cost;
+    };
+
+function EndpointTable({ rows }: Readonly<{ rows: readonly EndpointRow[] }>) {
+  return (
+    <div className="bg-card shadow-soft overflow-x-auto rounded-lg">
+      <table className="w-full text-left text-sm">
+        <tbody>
+          {rows.map((row) =>
+            "group" in row ? (
+              <tr key={row.group} className="bg-muted/60">
+                <th
+                  colSpan={3}
+                  className="text-foreground px-3 py-2 font-medium"
+                >
+                  {row.group}
+                </th>
+              </tr>
+            ) : (<tr key={`${row.method} ${row.path}`} className="align-top">
+                <td className="py-2 pr-2 pl-3">
+                  <div className="flex items-start gap-2">
+                    <MethodChip method={row.method} />
+                    <code className="text-foreground font-mono text-xs break-all">
+                      {row.path}
+                    </code>
+                  </div>
+                </td>
+                <td className="px-3 py-2">
+                  <SectionLink to={row.to}>{row.label}</SectionLink>
+                </td>
+                <td className="px-3 py-2 text-right">
+                  <CostChip cost={row.cost} />
+                </td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** One service on the overview, opening its own group of sections. */
+function ServiceCard({
+  to,
+  title,
+  where,
+  cost,
+  children,
+}: Readonly<{
+  to: SectionId;
+  title: string;
+  where: string;
+  cost: string;
+  children: ReactNode;
+}>) {
+  const { go } = useContext(SectionContext);
+  return (
+    <a
+      href={`?section=${to}`}
+      onClick={(event) => {
+        event.preventDefault();
+        go(to);
+      }}
+      className="bg-card hover:bg-muted/40 group flex flex-col rounded-lg p-4 transition-colors"
+    >
+      <span className="text-foreground flex items-center justify-between gap-2 font-semibold">
+        {title}
+        <ChevronRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+      </span>
+      <span className="mt-1 flex-1 text-sm">{children}</span>
+      <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+        <span>{where}</span>
+        <span className="text-foreground font-medium">{cost}</span>
+      </span>
+    </a>
   );
 }
 

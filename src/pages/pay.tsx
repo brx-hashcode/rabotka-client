@@ -1,14 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import {
+  Navigate,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import type { Value as PhoneValue } from "react-phone-number-input";
 import { isValidPhoneNumber } from "react-phone-number-input";
 import mtnLogo from "@/assets/MTN-logo.jpg?format=webp";
-import airtelLogo from "@/assets/airtel-new-logo.jpg?format=webp";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePaymentByToken } from "@/hooks/use-payment-by-token";
-import { PaymentReceipt } from "@/features/payments";
+import {
+  OperatorCard,
+  PaymentReceipt,
+  activeGateway,
+  methodLabel,
+  operatorLogo,
+} from "@/features/payments";
 import type {
   PaymentGateway,
   PaymentGatewayInfo,
@@ -212,6 +222,12 @@ export default function Pay() {
       },
     );
   };
+
+  // A partner app's wallet top-up is paid on the desktop checkout, without a
+  // Rabotka account: none of this page's in-app ways onward apply to it.
+  if (payment?.partnerTopUp && token) {
+    return <Navigate to={`/checkout/${token}`} replace />;
+  }
 
   // Before the loading and error branches, deliberately. The socket is the
   // authority on this: once it says APPROVED, the money has moved and the token
@@ -703,68 +719,6 @@ function PageWrapper({
   );
 }
 
-function OperatorCard({
-  label,
-  selected,
-  logo,
-  onClick,
-}: Readonly<{
-  label: string;
-  selected: boolean;
-  /** Absent for a network we have no logo for: its initials stand in. */
-  logo?: string;
-  onClick: () => void;
-}>) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
-      onClick={onClick}
-      className={cn(
-        // Matches the method tiles in PaymentMethodChooser: elevated card, a
-        // single-pixel accent border when active, and a check badge. Was
-        // `border-2` plus a `ring-2` halo with no shadow, which made the two
-        // operator cards the only outlined boxes in the payment flow — and the
-        // unselected `border-border` read as a washed-out disabled state.
-        "flex flex-col gap-2 rounded-xl border p-3.5 text-left transition-colors",
-        selected
-          ? "border-whatsapp bg-whatsapp-light shadow-soft"
-          : "border-transparent bg-card shadow-soft",
-      )}
-    >
-      <div className="flex items-center justify-between gap-2">
-        {logo ? (
-          <img
-            src={logo}
-            alt=""
-            className="h-9 w-9 shrink-0 rounded-full object-cover"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground"
-          >
-            {initials(label)}
-          </span>
-        )}
-        <span
-          className={cn(
-            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors",
-            selected ? "bg-whatsapp text-primary-foreground" : "bg-muted",
-          )}
-        >
-          {selected && <Check className="h-3 w-3" strokeWidth={3} />}
-        </span>
-      </div>
-      <p className="text-sm font-semibold leading-tight text-foreground">
-        {label}
-      </p>
-    </button>
-  );
-}
-
-
 /**
  * What to tell the payer when the receipt could not be sent. The send limit
  * comes back as the throttler's English message, which is not for them.
@@ -775,41 +729,4 @@ function receiptErrorMessage(error: unknown): string {
     return "Vous avez demandé ce reçu plusieurs fois. Réessayez dans quelques minutes.";
   }
   return message || "L'envoi du reçu a échoué. Réessayez.";
-}
-
-/** The gateway in use: the live one, as the backend names it. */
-function activeGateway(
-  gateways: PaymentGatewayInfo[] | undefined,
-  key: PaymentGateway | null | undefined,
-): PaymentGatewayInfo | null {
-  if (!gateways || !key) return null;
-  return gateways.find((g) => g.key === key) ?? null;
-}
-
-/** The logo we have for a network, matched on its code's network part. */
-function operatorLogo(code: string): string | undefined {
-  if (code.startsWith("MTN")) return mtnLogo;
-  if (code.startsWith("AIRTEL")) return airtelLogo;
-  return undefined;
-}
-
-function initials(label: string): string {
-  return label
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
-/**
- * What the payer actually used, in their words: the network they picked, or
- * for a single-network gateway (MTN MoMo) the gateway itself.
- */
-function methodLabel(
-  gateway: PaymentGateway | null,
-  operator: PaymentOperator | null,
-): string {
-  if (operator) return operator.label;
-  if (gateway === "MTN_MOMO") return "MTN Mobile Money";
-  return "Mobile Money";
 }
