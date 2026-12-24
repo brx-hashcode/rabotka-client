@@ -38,6 +38,7 @@ const Privacy = lazy(() => import("@/pages/privacy"));
 const Cookies = lazy(() => import("@/pages/cookies"));
 const VerifyWhatsApp = lazy(() => import("@/pages/verify-whatsapp"));
 const Pay = lazy(() => import("@/pages/pay"));
+const PartnerCheckout = lazy(() => import("@/pages/partner-checkout"));
 const AdRedirect = lazy(() => import("@/pages/ad-redirect"));
 const PracticalTest = lazy(() => import("@/pages/practical-test"));
 const References = lazy(() => import("@/pages/references"));
@@ -811,6 +812,16 @@ export function AppRoutes() {
         element={
           <Suspense fallback={<PageLoader />}>
             <VerifyWhatsApp />
+          </Suspense>
+        }
+      />
+      {/* A partner app's wallet top-up: a full-width web checkout, outside
+          the app's phone-width shell, for a payer with no Rabotka account. */}
+      <Route
+        path="/checkout/:token"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PartnerCheckout />
           </Suspense>
         }
       />

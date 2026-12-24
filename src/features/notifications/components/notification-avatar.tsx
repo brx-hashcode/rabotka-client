@@ -41,6 +41,7 @@ const ICONS: Record<string, LucideIcon> = {
   KYC_REJECTED: AlertTriangle,
   ACCOUNT_SUSPENDED: AlertTriangle,
   UNLOCK_CONVERTED_TO_CREDIT: Wallet,
+  PARTNER_CONTACT_SHARED: Unlock,
 };
 
 /**
@@ -62,6 +63,7 @@ const TONES: Record<string, string> = {
   KYC_REJECTED: "bg-destructive/10 text-destructive",
   ACCOUNT_SUSPENDED: "bg-destructive/10 text-destructive",
   UNLOCK_CONVERTED_TO_CREDIT: "bg-whatsapp/15 text-whatsapp-dark",
+  PARTNER_CONTACT_SHARED: "bg-whatsapp/15 text-whatsapp-dark",
 };
 
 /**

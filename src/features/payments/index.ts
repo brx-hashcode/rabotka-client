@@ -11,3 +11,9 @@ export {
   PaymentReceipt,
   type ReceiptRowData,
 } from "./components/payment-receipt";
+export { OperatorCard } from "./components/operator-card";
+export {
+  activeGateway,
+  methodLabel,
+  operatorLogo,
+} from "./lib/mobile-money";
