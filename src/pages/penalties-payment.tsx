@@ -47,7 +47,7 @@ export default function PenaltiesPayment() {
     return (
       <PaymentScreen>
         <PaymentSuccess
-          title="Pénalités réglées !"
+          title="Pénalités réglées"
           description="Votre compte est à jour. Vous pouvez postuler à nouveau."
           actionLabel="Retour au profil"
           onAction={goBack}
@@ -116,7 +116,7 @@ export default function PenaltiesPayment() {
           </div>
         }
         title="Régler mes pénalités"
-        description={`${due.count} pénalité${plural} impayée${plural} — réglez-les pour postuler à nouveau.`}
+        description={`${due.count} pénalité${plural} impayée${plural}. Réglez-les pour postuler à nouveau.`}
         amount={due.totalAmount}
         walletBalance={due.walletBalance}
         onPayWallet={handlePayWallet}

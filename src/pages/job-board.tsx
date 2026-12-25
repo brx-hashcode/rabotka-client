@@ -107,7 +107,7 @@ export default function JobBoard() {
     <div className="section-container pb-16 pt-24 lg:pt-28">
       <Seo
         title="Offres d'emploi – Rabotka"
-        description="Les offres d'emploi des entreprises qui recrutent avec Rabotka. Postulez directement avec votre CV, sans créer de compte."
+        description="Les offres d'emploi des entreprises qui recrutent avec Rabotka. Postulez directement avec votre CV."
         canonical="/job-board"
       />
       {/* The search first: what most visitors came to do. */}
@@ -115,7 +115,7 @@ export default function JobBoard() {
         <div className="max-w-3xl space-y-3">
           <h1 className="text-3xl leading-tight sm:text-5xl">Trouvez votre prochain emploi</h1>
           <p className="max-w-xl text-base text-lime-foreground/80 sm:text-lg">
-            Des entreprises qui recrutent maintenant. Postulez avec votre CV, sans créer de compte.
+            Des entreprises recrutent. Postulez avec votre CV.
           </p>
         </div>
         <form onSubmit={submit} role="search" className="mt-6 flex max-w-3xl gap-2 sm:mt-8">

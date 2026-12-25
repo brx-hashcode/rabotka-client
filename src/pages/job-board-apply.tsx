@@ -331,7 +331,7 @@ export default function JobBoardApply() {
           <FormStep n={3} title={`Les questions de ${page.company.name}`}>
         {aiSignals && (
           <p className="rounded-xl bg-muted/60 px-4 py-3 text-sm leading-relaxed text-foreground/80">
-            Écrivez avec vos mots : {page.company.name} peut voir si une réponse a été collée, ou si une réponse
+            Écrivez avec vos mots. {page.company.name} peut voir si une réponse a été collée, ou si une réponse
             ou le CV semble rédigé par une IA. Votre candidature n'est jamais refusée automatiquement pour cela.
           </p>
         )}
@@ -414,7 +414,7 @@ export default function JobBoardApply() {
           <Checkbox checked={keep} onCheckedChange={(c) => setKeep(c === true)} className="mt-0.5" />
           <span>
             J'accepte que {page.company.name} garde ma candidature pour me proposer d'autres postes.{" "}
-            <span className="text-muted-foreground">Facultatif ; vous pourrez la retirer à tout moment.</span>
+            <span className="text-muted-foreground">Facultatif. Vous pourrez la retirer à tout moment.</span>
           </span>
         </label>
 
@@ -536,7 +536,6 @@ function OfferRecap({
               </li>
             ))}
           </ol>
-          <p className="text-sm text-lime-foreground/75">Aucun compte à créer.</p>
         </div>
       )}
     </aside>
@@ -583,16 +582,15 @@ function TextField({
  */
 function JoinRabotka() {
   const steps = [
-    "Écrivez à Rabotka sur WhatsApp : votre compte se crée en quelques messages.",
-    "Complétez votre profil : vos métiers, votre expérience, votre ville.",
-    "Faites valider votre profil : les recruteurs vous font davantage confiance.",
+    "Écrivez à Rabotka sur WhatsApp pour créer votre compte.",
+    "Indiquez vos métiers, votre expérience et votre ville.",
+    "Faites vérifier votre identité.",
   ];
   return (
     <section className="space-y-4 rounded-2xl bg-muted/60 p-5">
       <h2 className="text-lg">Recevez les prochaines offres sur WhatsApp</h2>
       <p className="text-[15px] leading-relaxed text-foreground/80">
-        Créez votre compte Rabotka et faites valider votre profil : les offres qui vous correspondent arrivent sur
-        votre téléphone, et les recruteurs peuvent vous trouver.
+        Avec un compte Rabotka, vous recevez les offres qui vous correspondent et les recruteurs peuvent vous trouver.
       </p>
       <ol className="space-y-2.5">
         {steps.map((text, i) => (
@@ -612,7 +610,6 @@ function JoinRabotka() {
       >
         Créer mon compte sur WhatsApp
       </a>
-      <p className="text-xs text-muted-foreground">Gratuit · sans application à installer</p>
     </section>
   );
 }

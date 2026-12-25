@@ -35,7 +35,7 @@ export function PracticeDebrief({
           <p className="text-sm text-muted-foreground">
             {failed
               ? "Désolé. Vos réponses restent ci-dessous."
-              : "Cela prend moins d'une minute. Vous pouvez rester sur cette page."}
+              : "Restez sur cette page, il s'affichera dans une minute environ."}
           </p>
         </section>
         {failed && <Answers session={session} />}

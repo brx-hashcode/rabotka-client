@@ -170,12 +170,11 @@ export default function AddAccount() {
             <section className="flex items-start gap-2.5 rounded-xl bg-card p-4 text-sm">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-whatsapp" aria-hidden />
               <p className="text-muted-foreground">
-                Même numéro WhatsApp, même nom, même e-mail et mêmes pièces
-                d'identité : rien à renvoyer.{" "}
+                Votre numéro WhatsApp, votre nom, votre e-mail et vos pièces d'identité sont repris.{" "}
                 {verified
-                  ? "Votre identité est déjà vérifiée, le compte est prêt tout de suite."
+                  ? "Votre identité est déjà vérifiée. Vous pouvez utiliser ce compte tout de suite."
                   : profile?.canWork
-                    ? "Le compte est prêt tout de suite ; vérifiez votre identité pour obtenir le badge « vérifié »."
+                    ? "Vous pouvez utiliser ce compte tout de suite. Vérifiez votre identité pour obtenir le badge « vérifié »."
                     : "Il sera prêt dès que votre identité sera vérifiée."}{" "}
                 Vous passez d'un compte à l'autre depuis votre profil.
               </p>
@@ -202,7 +201,7 @@ export default function AddAccount() {
                       ? `La même photo que votre compte ${profile.profileType === "WORKER" ? "travailleur" : "employeur"}.`
                       : chosenPhoto.kind === "new"
                         ? "Une photo à part pour ce compte."
-                        : "Sans photo pour l'instant : vous pourrez en ajouter une depuis son profil."}
+                        : "Vous pourrez ajouter une photo depuis son profil."}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <Button

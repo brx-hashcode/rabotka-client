@@ -1,15 +1,15 @@
-import { Smartphone, Download, Users } from "lucide-react";
+import { Smartphone, MessageCircle, Users } from "lucide-react";
 import type { Benefit } from "@/types";
 
 export const whyWhatsAppContent = {
   badge: "Pourquoi WhatsApp",
   title: "Vous l'avez déjà dans votre téléphone",
   description:
-    "Pas de nouvelle appli, pas de mot de passe à retenir : Rabotka vous répond dans WhatsApp.",
+    "Les offres et les réponses à vos candidatures arrivent dans vos messages.",
   benefits: [
     {
-      icon: Download,
-      title: "Rien à installer",
+      icon: MessageCircle,
+      title: "Une conversation comme les autres",
       description: "Vous écrivez à Rabotka comme à un proche.",
     },
     {

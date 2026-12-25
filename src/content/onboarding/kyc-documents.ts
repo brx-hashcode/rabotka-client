@@ -1,6 +1,6 @@
 export const kycDocumentsContent = {
   title: "Vérification d'identité",
-  subtitle: "Une pièce d'identité et un selfie : c'est ce qui rassure ceux avec qui vous travaillerez.",
+  subtitle: "Ajoutez une pièce d'identité et un selfie.",
   profileType: {
     label: "Type de profil",
     placeholder: "Sélectionnez un type",
@@ -8,7 +8,6 @@ export const kycDocumentsContent = {
       worker: "Travailleur",
       employer: "Recruteur",
     },
-    helperText: "Simplifiez le recrutement !",
   },
   documentType: {
     label: "Type de document",
@@ -23,19 +22,19 @@ export const kycDocumentsContent = {
   },
   documents: {
     kycDocument: {
-      label: "Document d'identité — recto",
+      label: "Document d'identité (recto)",
       description:
-        "Téléchargez une photo claire du recto de votre pièce d'identité officielle (carte d'identité nationale, passeport, permis de conduire ou carte NIU). Le document doit être lisible, valide et toutes les informations doivent être visibles.",
-      helperText: "JPG, JPEG, PNG - Max 5MB",
+        "Ajoutez une photo claire du recto de votre pièce d'identité officielle (carte d'identité nationale, passeport, permis de conduire ou carte NIU). Le document doit être lisible, valide et toutes les informations doivent être visibles.",
+      helperText: "JPG ou PNG, 5 Mo au plus",
       infoTooltip: "Photo claire du recto de votre pièce d'identité.",
       infoImageKey: "document" as const,
       infoImageAlt: "Exemple de document d'identité accepté",
     },
     kycDocumentBack: {
-      label: "Document d'identité — verso",
+      label: "Document d'identité (verso)",
       description:
-        "Téléchargez le verso du même document. C'est là que figurent la date de délivrance, la date d'expiration et la signature, indispensables à la vérification. Le passeport n'est pas concerné : toutes ses informations sont sur la page photo.",
-      helperText: "JPG, JPEG, PNG - Max 5MB",
+        "Ajoutez le verso du même document. Nous y vérifions la date de délivrance, la date d'expiration et la signature. Le passeport n'a pas besoin de verso.",
+      helperText: "JPG ou PNG, 5 Mo au plus",
       infoTooltip:
         "Photo claire du verso, à plat et bien éclairé. Non demandé pour un passeport.",
       infoImageKey: "document" as const,
@@ -45,7 +44,7 @@ export const kycDocumentsContent = {
       label: "Selfie avec document d'identité",
       description:
         "Prenez un selfie en tenant votre pièce d'identité à côté de votre visage. Votre visage et le document doivent être clairement visibles et bien éclairés pour la vérification.",
-      helperText: "JPG, JPEG, PNG - Max 5MB",
+      helperText: "JPG ou PNG, 5 Mo au plus",
       infoTooltip:
         "Selfie avec votre visage et le document d'identité visibles côte à côte.",
       infoImageKey: "selfie" as const,
@@ -62,7 +61,7 @@ export const kycDocumentsContent = {
     laterLink: "Je les enverrai plus tard",
   },
   later: {
-    title: "Pas vos documents sous la main ?",
+    title: "Vous n'avez pas vos documents ?",
     body: "Créez votre compte maintenant et envoyez-les depuis votre profil. Ils seront nécessaires pour postuler ou publier une mission.",
   },
 } as const;
@@ -91,12 +90,12 @@ export type KycDocumentGuidance = {
 export const kycDocumentGuidance: Record<string, KycDocumentGuidance> = {
   IDENTITY_CARD: {
     front: {
-      label: "Carte d'identité — recto",
+      label: "Carte d'identité (recto)",
       description:
         "La face avec votre photo. Posez la carte à plat, cadrez les quatre coins et vérifiez que vos nom et prénoms sont lisibles.",
     },
     back: {
-      label: "Carte d'identité — verso",
+      label: "Carte d'identité (verso)",
       description:
         "La face arrière, avec la date de délivrance, la date d'expiration et la signature. C'est ce que nous vérifions pour confirmer que la carte est toujours valide.",
     },
@@ -108,7 +107,7 @@ export const kycDocumentGuidance: Record<string, KycDocumentGuidance> = {
   },
   PASSPORT: {
     front: {
-      label: "Passeport — page photo",
+      label: "Passeport (page photo)",
       description:
         "La page qui porte votre photo et vos informations. Cadrez-la entière, y compris les deux lignes de caractères en bas de page.",
     },
@@ -120,12 +119,12 @@ export const kycDocumentGuidance: Record<string, KycDocumentGuidance> = {
   },
   DRIVER_LICENSE: {
     front: {
-      label: "Permis de conduire — recto",
+      label: "Permis de conduire (recto)",
       description:
         "La face avec votre photo et votre nom. Posez le permis à plat et cadrez les quatre coins.",
     },
     back: {
-      label: "Permis de conduire — verso",
+      label: "Permis de conduire (verso)",
       description:
         "La face arrière, avec les catégories obtenues et la date d'expiration. C'est ce qui nous permet de confirmer que le permis est valide.",
     },
@@ -137,12 +136,12 @@ export const kycDocumentGuidance: Record<string, KycDocumentGuidance> = {
   },
   NIU_CARD: {
     front: {
-      label: "Carte NIU — recto",
+      label: "Carte NIU (recto)",
       description:
         "La face avec votre numéro d'identification unique et votre nom. Cadrez la carte entière, sans reflet sur le numéro.",
     },
     back: {
-      label: "Carte NIU — verso",
+      label: "Carte NIU (verso)",
       description:
         "La face arrière de la carte. Photographiez-la à plat, même si elle vous paraît peu chargée.",
     },

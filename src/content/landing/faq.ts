@@ -26,7 +26,7 @@ export const faqContent = {
     {
       question: "Quelles missions puis-je trouver sur Rabotka ?",
       answer:
-        "Ménage, cours à domicile, coiffure, réparations, jardinage, et bien d'autres. Et pour un emploi en entreprise, les offres sont sur www.rabotka.work/job-board, où vous postulez avec votre CV, sans compte.",
+        "Ménage, cours à domicile, coiffure, réparations, jardinage, et bien d'autres. Et pour un emploi en entreprise, les offres sont sur www.rabotka.work/job-board, où vous postulez avec votre CV.",
     },
   ],
 } as const;

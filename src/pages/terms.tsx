@@ -28,7 +28,7 @@ export default function Terms() {
   return (
     <PolicyShell
       title="Conditions d'utilisation – Rabotka"
-      description="Consultez les conditions générales d'utilisation de Rabotka, la plateforme WhatsApp de mise en relation entre travailleurs informels et recruteurs au Congo."
+      description="Consultez les conditions générales d'utilisation de Rabotka, le service de mise en relation entre travailleurs et recruteurs sur WhatsApp."
       canonical="/terms"
     >
       {isLoading && (
@@ -44,8 +44,7 @@ export default function Terms() {
       )}
       {isError && (
         <p className="py-16 text-center text-muted-foreground">
-          Impossible de charger les conditions d'utilisation. Veuillez réessayer
-          plus tard.
+          Impossible de charger les conditions d'utilisation. Réessayez plus tard.
         </p>
       )}
       {content && (

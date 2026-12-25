@@ -30,7 +30,7 @@ export const vovaContent = {
   badge: "VoVa AI",
   title: "Une question ? Demandez à VoVa.",
   description:
-    "VoVa, l'assistant de Rabotka, vous répond dans votre conversation WhatsApp. Pas de formulaire, pas d'attente.",
+    "VoVa, l'assistant de Rabotka, vous répond dans votre conversation WhatsApp.",
   groups: [
     {
       label: "Ce qu'il fait",

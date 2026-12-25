@@ -248,8 +248,7 @@ function CvPicker({
         <p className="text-xs font-medium text-muted-foreground">CV envoyé</p>
         <p className="flex items-start gap-2 text-sm text-foreground">
           <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          Votre CV Rabotka sera envoyé. Ajoutez le vôtre pour montrer votre
-          expérience hors Rabotka.
+          Votre CV Rabotka sera envoyé. Vous pouvez aussi ajouter le vôtre.
         </p>
         <CvUploadButton
           variant="outline"

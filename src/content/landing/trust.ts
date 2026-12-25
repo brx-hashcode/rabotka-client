@@ -3,7 +3,7 @@ import type { Feature } from '@/types';
 
 export const trustContent = {
   title: 'Vous savez à qui vous avez affaire',
-  description: 'Chaque profil est vérifié, puis noté après chaque mission. La confiance se gagne, et elle se voit.',
+  description: 'Chaque profil est vérifié, puis noté après chaque mission.',
   features: [
     {
       icon: UserCheck,
@@ -18,7 +18,7 @@ export const trustContent = {
     {
       icon: Users,
       title: "Score de fiabilité",
-      description: "Missions terminées, notes de 1 à 5 étoiles, annulations tardives pénalisées : le score montre un vrai historique.",
+      description: "Il tient compte des missions terminées, des notes reçues et des annulations tardives.",
     },
   ] as Feature[],
 } as const;

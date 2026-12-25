@@ -56,8 +56,7 @@ export function AvatarBuilderDrawer({ open, onOpenChange, onSaved }: Props) {
           <DrawerHeader className="text-center">
             <DrawerTitle>Créer mon avatar</DrawerTitle>
             <DrawerDescription>
-              Il remplace votre photo de profil. Vous pourrez remettre une
-              photo à tout moment.
+              Il remplacera votre photo de profil.
             </DrawerDescription>
           </DrawerHeader>
 

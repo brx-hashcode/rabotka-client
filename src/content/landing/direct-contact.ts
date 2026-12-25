@@ -2,7 +2,7 @@ export const directContactContent = {
   badge: "Contact direct",
   title: "Personne entre vous.",
   description:
-    "Candidature acceptée : chacun obtient le contact de l'autre et vous vous arrangez directement. Rabotka ne prend rien sur votre mission et il n'y a pas d'abonnement. Seul l'accès au contact est payant.",
+    "Quand une candidature est acceptée, chacun obtient le contact de l'autre et vous vous arrangez directement. Rabotka ne prend rien sur votre mission. Seul l'accès au contact est payant.",
   methods: [
     {
       title: "Appelez",

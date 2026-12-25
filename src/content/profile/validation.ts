@@ -30,7 +30,7 @@ export const validationMessages = {
   },
   email: {
     // Optional too, for the same reason: most people sign up without one.
-    invalid: "Email invalide",
+    invalid: "E-mail invalide",
   },
   phoneChange: {
     invalid: "Numéro de téléphone invalide",

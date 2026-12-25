@@ -56,8 +56,7 @@ export function AddAccountDrawer({
 
         <p className="mx-6 flex items-start gap-2.5 rounded-xl bg-muted p-3 text-sm text-muted-foreground">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-whatsapp" aria-hidden />
-          Même nom et mêmes pièces d'identité : rien à renvoyer. Vous choisissez
-          sa photo, et passez d'un compte à l'autre d'un double appui sur Profil.
+          Votre nom et vos pièces d'identité sont repris. Pour passer d'un compte à l'autre, touchez deux fois Profil.
         </p>
 
         <DrawerFooter>

@@ -36,7 +36,7 @@ export function usePayWorkerUnlockWallet(id: string) {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec du paiement."),
+        description: errorMessage(error, "Le paiement a échoué."),
       });
     },
   });
@@ -50,7 +50,7 @@ export function usePayWorkerUnlockMobile(id: string) {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de l'initiation du paiement."),
+        description: errorMessage(error, "Le paiement n'a pas pu commencer. Réessayez."),
       });
     },
   });

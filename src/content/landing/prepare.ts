@@ -7,15 +7,15 @@ import type { Feature } from "@/types";
  * which the app says where it is bought, never here.
  */
 export const prepareContent = {
-  title: "Mettez toutes les chances de votre côté",
+  title: "Préparez votre candidature",
   description:
-    "De la candidature à l'entretien, Rabotka vous aide à faire bonne impression.",
+    "De la candidature à l'entretien, avec Rabotka.",
   features: [
     {
       icon: GraduationCap,
       title: "Entraînez-vous à l'entretien",
       description:
-        "Répondez à voix haute à 5 questions sur le poste, puis lisez votre bilan : ce qui marche, ce qui peut mieux aller. Le recruteur ne le voit pas.",
+        "Répondez à voix haute à 5 questions sur le poste, puis lisez votre bilan et ses conseils.",
     },
     {
       icon: Mic,
@@ -33,7 +33,7 @@ export const prepareContent = {
       icon: Users,
       title: "Faites parler vos références",
       description:
-        "Indiquez qui connaît votre travail : chacun reçoit un court questionnaire.",
+        "Indiquez qui connaît votre travail. Chaque personne reçoit un questionnaire.",
     },
   ] as Feature[],
 } as const;

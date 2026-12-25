@@ -153,8 +153,7 @@ export default function ApplicationDetail() {
 
           {data.application.status === "ACCEPTED" && (
             <div className="rounded-xl bg-whatsapp/10 p-4 text-center text-sm text-muted-foreground">
-              Candidature acceptée. Les coordonnées sont partagées par WhatsApp
-              une fois les deux parties payées.
+              Candidature acceptée. Vous recevrez les coordonnées par WhatsApp quand chacun aura payé sa part.
             </div>
           )}
 
@@ -179,7 +178,7 @@ export default function ApplicationDetail() {
           <>
             {data?.quote ? (
               <>
-                Des frais de déverrouillage de{" "}
+                Des frais de contact de{" "}
                 <span className="font-semibold text-foreground">
                   {price(data.quote.employerFee)}
                 </span>{" "}
@@ -192,11 +191,11 @@ export default function ApplicationDetail() {
               </>
             ) : (
               <>
-                Des frais de déverrouillage vous seront demandés à l'étape
+                Des frais de contact vous seront demandés à l'étape
                 suivante pour recevoir les coordonnées.{" "}
               </>
             )}
-            Le travailleur sera notifié de votre décision.
+            Le travailleur sera prévenu.
           </>
         }
         actionLabel="Accepter"
@@ -208,7 +207,7 @@ export default function ApplicationDetail() {
         open={confirmReject}
         onOpenChange={setConfirmReject}
         title="Refuser la candidature ?"
-        description="Le travailleur sera notifié. Cette action est définitive."
+        description="Le travailleur sera prévenu. Vous ne pourrez pas revenir en arrière."
         actionLabel="Refuser"
         isPending={reject.isPending}
         onConfirm={() =>

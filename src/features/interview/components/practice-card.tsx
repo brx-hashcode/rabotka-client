@@ -75,9 +75,7 @@ export function PracticeCard({
         <div className="min-w-0 space-y-1">
           <h2 className="font-semibold leading-snug">S'entraîner à l'entretien</h2>
           <p className="text-sm text-muted-foreground">
-            {state.questions} questions d'entretien à l'oral, comme le jour J. Vous
-            répondez à voix haute, l'IA vous écoute et vous fait un bilan, que vous
-            seul voyez.
+            {state.questions} questions d'entretien à l'oral, comme le jour J. Vous répondez à voix haute et l'IA vous fait un bilan.
           </p>
         </div>
       </div>
@@ -267,7 +265,7 @@ function PayChoice({
       </Button>
       {!walletOk && (
         <p className="text-center text-xs text-muted-foreground">
-          Par Mobile Money : vous confirmez sur votre téléphone.
+          Par Mobile Money, vous confirmez sur votre téléphone.
         </p>
       )}
     </div>

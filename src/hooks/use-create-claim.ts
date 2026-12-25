@@ -14,14 +14,12 @@ export const useCreateClaim = () => {
         refetchType: "all",
       });
       toast({
-        title: "Success",
-        description: "Claim created successfully",
+        title: "Réclamation envoyée",
       });
     },
     onError: (error) => {
       toast({
-        title: "Error",
-        description: "Failed to create claim",
+        title: "La réclamation n'a pas pu être envoyée",
         variant: "destructive",
       });
     },

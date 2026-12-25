@@ -154,13 +154,13 @@ export function CancelApplicationDrawer({
 
             <div className="space-y-1.5 text-left">
               <Label htmlFor="cancel-reason" className="text-sm font-medium">
-                Motif (optionnel)
+                Motif (facultatif)
               </Label>
               <Textarea
                 id="cancel-reason"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Expliquez brièvement pourquoi vous annulez…"
+                placeholder="Pourquoi annulez-vous ?"
                 rows={3}
                 maxLength={500}
                 disabled={isPending}

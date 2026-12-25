@@ -7,7 +7,7 @@ import { usePush } from "@/hooks/use-push";
  * triggered — so this is a button, never an automatic prompt.
  */
 export function PushPrompt({
-  message = "Soyez prévenu(e) sur votre téléphone, même quand Rabotka est fermé.",
+  message = "Recevez les notifications sur votre téléphone, même quand Rabotka est fermé.",
 }: Readonly<{
   /** Why turn it on, said for the moment the prompt appears in. */
   message?: string;

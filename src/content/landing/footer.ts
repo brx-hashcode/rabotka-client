@@ -35,7 +35,7 @@ export const footerLinks: FooterLinkGroup = {
 
 export const footerContent = {
   brandDescription:
-    "Des missions et des profils vérifiés, sur WhatsApp. Rien à installer.",
+    "Des missions et des profils vérifiés, sur WhatsApp.",
   socialLinks: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/rabotka" },
     { label: "Facebook", href: "https://www.facebook.com/share/18pxQBc8nD" },

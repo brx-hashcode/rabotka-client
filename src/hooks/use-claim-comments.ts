@@ -37,8 +37,7 @@ export const useAddClaimComment = (claimId: string | undefined) => {
     },
     onError: () => {
       toast({
-        title: "Error",
-        description: "Failed to add comment",
+        title: "Le message n'a pas pu être envoyé",
         variant: "destructive",
       });
     },
@@ -62,14 +61,12 @@ export const useDeleteClaimComment = (claimId: string | undefined) => {
         refetchType: "all",
       });
       toast({
-        title: "Success",
-        description: "Comment deleted successfully",
+        title: "Message supprimé",
       });
     },
     onError: () => {
       toast({
-        title: "Error",
-        description: "Failed to delete comment",
+        title: "Le message n'a pas pu être supprimé",
         variant: "destructive",
       });
     },

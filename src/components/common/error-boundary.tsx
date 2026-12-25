@@ -149,8 +149,7 @@ export class ErrorBoundary extends Component<Props, State> {
             Une erreur est survenue.
           </p>
           <p className="text-muted-foreground max-w-xs text-xs">
-            L'application n'a pas pu afficher cette page. Réessayez — vos données
-            ne sont pas perdues.
+            L'application n'a pas pu afficher cette page. Réessayez.
           </p>
         </div>
 

@@ -102,7 +102,7 @@ export default function AgentInvitation() {
             <StateScreen
               icon={<CheckCircle2 className="h-10 w-10 text-whatsapp" />}
               title="Candidature envoyée"
-              text={`Vous avez accepté l'invitation de ${agentName} et postulé à « ${invite.job.title} ». L'employeur va étudier votre candidature : vous serez prévenu sur WhatsApp.`}
+              text={`Vous avez accepté l'invitation de ${agentName} et postulé à « ${invite.job.title} ». Vous recevrez la réponse de l'employeur sur WhatsApp.`}
               action={
                 state.applicationId
                   ? {

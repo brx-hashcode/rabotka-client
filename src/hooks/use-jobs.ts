@@ -85,7 +85,7 @@ export function useApplyToJob() {
       // And the offer screen it was sent from, which otherwise kept its
       // "Postuler" button until the next visit.
       qc.invalidateQueries({ queryKey: ["job-detail"] });
-      toast.success("Candidature envoyée !");
+      toast.success("Candidature envoyée.");
     },
     onError: (err: Error) =>
       toast.error(err.message || "Impossible de postuler."),

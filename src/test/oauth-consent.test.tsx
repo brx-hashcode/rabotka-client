@@ -61,7 +61,9 @@ describe("OAuth consent screen", () => {
     getConsentContext.mockResolvedValue(CONTEXT);
     renderPage();
 
-    expect(await screen.findByText(/Chantier SARL/)).toBeInTheDocument();
+    expect(
+      await screen.findByText("pour continuer vers Chantier SARL"),
+    ).toBeInTheDocument();
     expect(
       screen.getByText("Plateforme de recrutement pour le BTP."),
     ).toBeInTheDocument();

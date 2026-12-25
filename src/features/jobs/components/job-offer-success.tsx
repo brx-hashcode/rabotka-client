@@ -78,18 +78,16 @@ export function JobOfferSuccess({
         <div className="flex size-16 items-center justify-center rounded-full bg-green-100">
           <Check className="size-8 text-green-600" strokeWidth={3} />
         </div>
-        <h2 className="text-2xl font-bold">Votre offre est publiée !</h2>
+        <h2 className="text-2xl font-bold">Votre offre est publiée</h2>
         <p className="text-sm text-muted-foreground">
-          Un message WhatsApp de confirmation vous a été envoyé. Partagez la
-          référence ci-dessous avec un travailleur pour qu'il trouve directement
-          votre offre.
+          Vous avez reçu une confirmation sur WhatsApp. Un travailleur peut retrouver votre offre avec la référence ci-dessous.
         </p>
       </div>
 
       {/* Asked here because this is when it pays off: candidates start
           arriving now, and the first to be answered is the one who stays. */}
       <div className="mt-4">
-        <PushPrompt message="Soyez prévenu(e) dès qu'un candidat postule, même quand Rabotka est fermé." />
+        <PushPrompt message="Recevez une notification dès qu'un candidat postule, même quand Rabotka est fermé." />
       </div>
 
       <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border bg-muted/40 p-4">

@@ -519,8 +519,7 @@ export function JobOfferForm({
                         Mission en ligne
                       </FormLabel>
                       <FormDescription>
-                        La mission se fait à distance : aucune adresse n'est
-                        demandée.
+                        La mission se fait à distance.
                       </FormDescription>
                     </div>
                   </FormItem>
@@ -593,7 +592,7 @@ export function JobOfferForm({
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Montant en {currencyLabel(amountCurrency)} (optionnel)</FormLabel>
+                    <FormLabel>Montant en {currencyLabel(amountCurrency)} (facultatif)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -614,7 +613,7 @@ export function JobOfferForm({
                 name="paymentFlow"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Type de rémunération (optionnel)</FormLabel>
+                    <FormLabel>Type de rémunération (facultatif)</FormLabel>
                     <FormControl>
                       {/* Optional: the first option, « Aucun », clears it. */}
                       <NativeSelect
@@ -638,7 +637,7 @@ export function JobOfferForm({
                 name="note"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Note complémentaire (optionnel)</FormLabel>
+                    <FormLabel>Note complémentaire (facultatif)</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="Ex : Apporter vos propres outils"

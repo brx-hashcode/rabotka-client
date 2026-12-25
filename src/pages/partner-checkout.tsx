@@ -360,9 +360,7 @@ export default function PartnerCheckout() {
         {status === "processing" && (
           <Notice icon={<Smartphone className="h-4 w-4" />}>
             Une demande de {charged ?? "paiement"} a été envoyée
-            {phone ? ` au ${formatPhone(phone)}` : ""}. Ouvrez-la sur votre
-            téléphone et saisissez votre code secret : cette page se met à jour
-            toute seule.
+            {phone ? ` au ${formatPhone(phone)}` : ""}. Ouvrez-la sur votre téléphone et saisissez votre code secret. Cette page se mettra à jour.
           </Notice>
         )}
         {status === "timeout" && (
@@ -536,8 +534,7 @@ function CheckoutLayout({
           </main>
         </div>
         <p className="mt-5 px-2 text-center text-xs text-muted-foreground">
-          Rabotka ne voit jamais votre code mobile money : vous validez le
-          paiement sur votre téléphone.
+          Vous validez le paiement sur votre téléphone. Rabotka ne voit jamais votre code mobile money.
         </p>
       </div>
     </div>

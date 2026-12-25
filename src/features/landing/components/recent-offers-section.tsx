@@ -24,7 +24,7 @@ export function RecentOffersSection() {
               Ces entreprises recrutent en ce moment
             </h2>
             <p className="text-lg text-muted-foreground">
-              Postulez avec votre CV. Aucun compte à créer.
+              Postulez avec votre CV.
             </p>
           </div>
           <Link

@@ -16,7 +16,7 @@ type SeoProps = {
 
 export function Seo({
   title = "Rabotka – Trouvez une mission et de l'aide sur WhatsApp",
-  description = "Rabotka connecte les travailleurs informels et les recruteurs grâce à un assistant WhatsApp simple. Trouvez une mission ou de l'aide directement sur WhatsApp, sans application à télécharger.",
+  description = "Trouvez une mission près de chez vous, ou la bonne personne pour la faire, sur WhatsApp. Des profils vérifiés et notés.",
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt = "Rabotka – Trouvez une mission sur WhatsApp au Congo",

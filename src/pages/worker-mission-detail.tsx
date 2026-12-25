@@ -260,7 +260,7 @@ export default function WorkerMissionDetail() {
                   {REMOTE_LOCATION_LABEL}
                 </span>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Mission à distance — aucun déplacement.
+                  Mission à distance
                 </p>
               </InfoRow>
             ) : (

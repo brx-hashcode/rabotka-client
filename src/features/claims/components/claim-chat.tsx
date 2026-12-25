@@ -443,7 +443,7 @@ export const ClaimChat = ({ claim }: ClaimChatProps) => {
               Aucun message pour le moment
             </p>
             <p className="max-w-xs text-xs">
-              Envoyez un message au support pour démarrer la conversation.
+              Écrivez au support ci-dessous.
             </p>
           </div>
         )}
@@ -542,7 +542,7 @@ export const ClaimChat = ({ claim }: ClaimChatProps) => {
               isClaimClosed
                 ? "Cette réclamation est fermée"
                 : online
-                  ? "Tapez votre message"
+                  ? "Écrivez votre message"
                   : "Hors ligne · envoi possible une fois connecté"
             }
             value={message}

@@ -9,7 +9,7 @@ export const howItWorksContent = {
       {
         icon: UserPlus,
         title: "Créez votre profil",
-        description: "Vos métiers, votre ville et une pièce d'identité. Quelques minutes suffisent.",
+        description: "Indiquez vos métiers et votre ville, puis envoyez une pièce d'identité.",
       },
       {
         icon: ShieldCheck,
@@ -32,7 +32,7 @@ export const howItWorksContent = {
         icon: Unlock,
         title: "Obtenez le contact du recruteur",
         description:
-          "Candidature acceptée ? Chacun obtient le contact de l'autre. Si le recruteur ne confirme pas, vous êtes remboursé.",
+          "Quand il accepte votre candidature, chacun obtient le contact de l'autre. Si le recruteur ne confirme pas, vous êtes remboursé.",
       },
     ] as Step[],
   },

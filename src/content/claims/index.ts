@@ -1,17 +1,17 @@
 export const claimsContent = {
   list: {
-    title: "Mes Réclamations",
-    description: "Gérez et suivez vos réclamations",
+    title: "Mes réclamations",
+    description: "Suivez vos échanges avec le support",
     emptyTitle: "Aucune réclamation",
-    emptyDescription: "Créez votre première réclamation pour commencer",
+    emptyDescription: "Un problème avec une mission ou un paiement ? Écrivez-nous ici.",
     createButton: "Nouveau",
   },
   detail: {
-    title: "Détails de la Réclamation",
+    title: "Détails de la réclamation",
   },
   form: {
-    title: "Créer une Réclamation",
-    submit: "Créer la Réclamation",
+    title: "Nouvelle réclamation",
+    submit: "Envoyer la réclamation",
     cancel: "Annuler",
   },
 };

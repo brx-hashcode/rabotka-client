@@ -36,7 +36,7 @@ export function LoginErrorDialog({
       onOpenChange={onOpenChange}
       icon={icon}
       title={loginContent.error.title}
-      description={errorMessage || "Une erreur s'est produite lors de la connexion"}
+      description={errorMessage || "La connexion n'a pas abouti."}
       buttonText={loginContent.error.button}
       onButtonClick={handleRetry}
       buttonClassName="w-full bg-red-500 hover:bg-red-600 text-white"
