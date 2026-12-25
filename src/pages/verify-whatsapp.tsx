@@ -35,10 +35,10 @@ export default function VerifyWhatsApp() {
         <>
           <CheckCircle className="size-12 text-green-600 dark:text-green-500" />
           <p className="mt-4 text-center font-medium text-foreground">
-            Votre numéro WhatsApp a été vérifié avec succès.
+            Votre numéro WhatsApp est vérifié.
           </p>
           <p className="mt-1 text-center text-sm text-muted-foreground">
-            Vous pouvez désormais fermer cette page en toute sécurité.
+            Vous pouvez fermer cette page.
           </p>
         </>
       )}
@@ -48,11 +48,11 @@ export default function VerifyWhatsApp() {
           <XCircle className="size-12 text-destructive" />
           <p className="mt-4 text-center font-medium text-foreground">
             {status === "no-token"
-              ? "Lien de vérification invalide ou manquant."
-              : "Ce lien de vérification est invalide ou a déjà expiré."}
+              ? "Ce lien est incomplet."
+              : "Ce lien n'est plus valable."}
           </p>
           <p className="mt-1 text-center text-sm text-muted-foreground">
-            Veuillez demander un nouveau lien de vérification si nécessaire.
+            Demandez un nouveau lien.
           </p>
         </>
       )}

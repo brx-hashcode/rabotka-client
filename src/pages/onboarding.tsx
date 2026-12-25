@@ -136,7 +136,7 @@ export default function Onboarding() {
     <>
       <Seo
         title="Créer un compte - Rabotka"
-        description="Rejoignez Rabotka et créez votre profil vérifié en quelques étapes. Travailleurs et recruteurs, connectez-vous via WhatsApp sans télécharger d'application."
+        description="Créez votre profil Rabotka pour trouver des missions ou recruter sur WhatsApp."
         canonical="/onboarding"
         noIndex={false}
       />

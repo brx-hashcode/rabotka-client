@@ -19,15 +19,15 @@ export const confirmationContent = {
   },
   kycDocuments: {
     title: "Vérification d'identité",
-    documentIdentity: "Document d'identité — recto",
-    documentIdentityBack: "Document d'identité — verso",
+    documentIdentity: "Document d'identité (recto)",
+    documentIdentityBack: "Document d'identité (verso)",
     selfie: "Selfie",
     noDocument: "Aucun document",
     noSelfie: "Aucun selfie",
     // Shown when the file is uploaded but this tab no longer holds a local
     // copy to preview — after a reload that emptied IndexedDB. The document is
     // there and the signup will go through; only the thumbnail is missing.
-    uploadedNoPreview: "Document téléversé — aperçu indisponible",
+    uploadedNoPreview: "Document ajouté, aperçu indisponible",
     // « Plus tard » on the documents step.
     laterTitle: "Documents à envoyer après l'inscription",
     later:
@@ -61,7 +61,7 @@ export const confirmationContent = {
     // Filled with the parrain's first name and last initial.
     found: (name: string) => `Parrainé par ${name}`,
     notFound:
-      "Ce code est introuvable. Vous pouvez continuer sans, votre inscription n'est pas bloquée.",
+      "Ce code est introuvable. Vérifiez-le ou continuez sans code.",
     linkPrefilled: "Code appliqué depuis votre lien d'invitation.",
   },
 } as const;

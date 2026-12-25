@@ -153,7 +153,7 @@ const ApplicationRow = ({
           {undecided && offerClosed && (
             <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
               <Lock className="h-3.5 w-3.5" />
-              Offre pourvue — acceptation impossible
+              Offre pourvue, acceptation impossible
             </p>
           )}
         </div>

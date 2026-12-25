@@ -119,7 +119,7 @@ function ApplicationPaymentInner() {
       <PaymentScreen>
         <PaymentNotice
           title="Candidature en attente"
-          description="Acceptez d'abord cette candidature pour régler les frais de déverrouillage."
+          description="Acceptez d'abord cette candidature pour régler les frais de contact."
           secondaryLabel="Voir la candidature"
           onSecondary={() => navigate(`/received-applications/${id}`)}
           actionLabel={BACK_LABEL}
@@ -190,20 +190,19 @@ function ApplicationPaymentInner() {
             <UserRound className="h-6 w-6 text-lime-foreground" />
           </div>
         }
-        title="Déverrouiller le contact"
+        title="Obtenir le contact"
         description={
           <>
             Pour{" "}
             <span className="font-medium text-foreground">
               {data.application.jobOffer.title}
-            </span>{" "}
-            — recevez les coordonnées de{" "}
+            </span>. Vous recevrez les coordonnées de{" "}
             <span className="font-medium text-foreground">{workerName}</span> par
             WhatsApp.
           </>
         }
         amount={data.unlock.employerFee}
-        amountLabel="Frais de déverrouillage"
+        amountLabel="Frais de contact"
         walletBalance={data.unlock.walletBalance}
         onPayWallet={handlePayWallet}
         walletPending={payWallet.isPending}

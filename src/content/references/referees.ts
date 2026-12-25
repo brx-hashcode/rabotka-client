@@ -9,8 +9,8 @@ export const refereesContent = {
   title: (business: string) => `${business} demande des références`,
   body: (room: number) =>
     `Indiquez ${room === 1 ? "une personne qui peut" : `jusqu’à ${room} personnes qui peuvent`} parler de votre travail : un ancien responsable, un client, un collègue. Chacune recevra un court questionnaire par e-mail.`,
-  allNamed: (business: string) => `Merci : les personnes indiquées ont reçu le questionnaire de ${business}.`,
-  closed: "Cette candidature n’est plus en cours : aucune autre référence n’est attendue.",
+  allNamed: (business: string) => `Merci. Les personnes indiquées ont reçu le questionnaire de ${business}.`,
+  closed: "Cette candidature n’est plus en cours. Aucune autre référence n’est attendue.",
   named: "Personnes indiquées",
   state: {
     WAITING: "Questionnaire envoyé",
@@ -29,6 +29,6 @@ export const refereesContent = {
   incomplete: "Indiquez le nom, l’adresse e-mail et le lien de chaque personne.",
   send: "Envoyer",
   failed: "L’envoi n’a pas abouti. Réessayez.",
-  sent: "Merci : le questionnaire leur est envoyé.",
-  private: "Ce lien est personnel : ne le transférez pas.",
+  sent: "Merci. Le questionnaire leur a été envoyé.",
+  private: "Ce lien est personnel, merci de ne pas le partager.",
 } as const;

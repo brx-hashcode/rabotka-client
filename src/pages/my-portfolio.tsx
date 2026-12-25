@@ -120,7 +120,7 @@ export default function MyPortfolio() {
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Un profil complet a plus de chances d'être choisi.
+                  Voici ce qu'il vous reste à ajouter.
                 </p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
                   <div
@@ -264,7 +264,7 @@ function EmptyPortfolio() {
 
       <div className="space-y-1">
         <p className="text-sm font-medium text-foreground">
-          Montrez votre travail : les employeurs choisissent sur photos.
+          Montrez votre travail aux employeurs.
         </p>
         <ul className="space-y-2 pt-1">
           {tips.map(({ icon: Icon, text }) => (

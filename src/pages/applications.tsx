@@ -41,8 +41,7 @@ export default function Applications() {
               <ClipboardList className="h-7 w-7 text-lime-foreground" />
             </div>
             <p className="max-w-xs text-sm text-muted-foreground">
-              Aucune mission pour le moment. Les jobs pour lesquels vous êtes
-              retenu(e) apparaîtront ici.
+              Aucune mission pour le moment. Vos missions acceptées apparaîtront ici.
             </p>
           </div>
         )}

@@ -166,9 +166,9 @@ export default function JobBoardOffer() {
             </ShareOfferButton>
           </div>
           <div className="space-y-2 rounded-3xl bg-lime p-5 text-lime-foreground">
-            <p className="font-semibold">Sans créer de compte</p>
+            <p className="font-semibold">Pour postuler</p>
             <p className="text-sm leading-relaxed text-lime-foreground/80">
-              Vos coordonnées et votre CV suffisent pour postuler. Vous recevez un e-mail de confirmation.
+              Préparez vos coordonnées et votre CV. Vous recevrez un e-mail de confirmation.
             </p>
           </div>
         </aside>

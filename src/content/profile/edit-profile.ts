@@ -1,7 +1,7 @@
 export const editProfileContent = {
   sheet: {
     title: "Modifier le profil",
-    description: "Mettez a jour vos informations personnelles",
+    description: "Mettez à jour vos informations personnelles",
   },
   avatar: {
     uploaded: "Photo de profil",
@@ -15,9 +15,9 @@ export const editProfileContent = {
     hint: "PNG ou JPG, jusqu’à 5 Mo",
     uploading: "Envoi en cours…",
     errors: {
-      uploadFailed: "Echec du telechargement de l'image",
-      fileTooLarge: "Le fichier est trop volumineux (max 5Mo)",
-      invalidType: "Format non supporte. Utilisez PNG ou JPG",
+      uploadFailed: "La photo n'a pas pu être envoyée. Réessayez.",
+      fileTooLarge: "Cette photo dépasse 5 Mo.",
+      invalidType: "Choisissez une photo PNG ou JPG.",
     },
   },
   fields: {
@@ -26,26 +26,26 @@ export const editProfileContent = {
       placeholder: "Rue, quartier",
     },
     firstName: {
-      label: "Prenom",
-      placeholder: "Votre prenom",
+      label: "Prénom",
+      placeholder: "Votre prénom",
     },
     lastName: {
       label: "Nom",
       placeholder: "Votre nom",
     },
     description: {
-      label: "A propos de moi",
-      placeholder: "Decrivez-vous en quelques mots...",
+      label: "À propos de moi",
+      placeholder: "Décrivez-vous en quelques mots…",
       charCount: "/500",
     },
     directPhone: {
-      label: "Numero direct (facultatif)",
-      placeholder: "Numero avec indicatif pays",
-      hint: "Si votre numero WhatsApp n'est pas celui sur lequel on peut vous appeler.",
+      label: "Numéro direct (facultatif)",
+      placeholder: "Numéro avec indicatif pays",
+      hint: "Si votre numéro WhatsApp n'est pas celui sur lequel on peut vous appeler.",
     },
     email: {
-      label: "Email (facultatif)",
-      placeholder: "john.doe@gmail.com",
+      label: "E-mail (facultatif)",
+      placeholder: "nom@exemple.com",
       hint: "Pour recevoir vos factures. Laissez vide si vous n'en avez pas.",
     },
   },
@@ -61,7 +61,7 @@ export const editProfileContent = {
     saving: "Enregistrement...",
   },
   toast: {
-    success: "Profil mis a jour avec succes",
-    error: "Erreur lors de la mise a jour du profil",
+    success: "Profil mis à jour.",
+    error: "Votre profil n'a pas pu être mis à jour. Réessayez.",
   },
 } as const;

@@ -50,7 +50,7 @@ export function WorkerUnlockDrawer({
       <DrawerContent>
         <div className="mx-auto flex max-h-[85vh] w-full flex-col">
           <DrawerHeader className="text-center">
-            <DrawerTitle>Débloquer le contact de {employerName} ?</DrawerTitle>
+            <DrawerTitle>Obtenir le contact de {employerName} ?</DrawerTitle>
             <DrawerDescription>
               Ses coordonnées vous seront envoyées par WhatsApp après paiement.
             </DrawerDescription>
@@ -80,17 +80,17 @@ export function WorkerUnlockDrawer({
                       its own. */}
                   <li>
                     {unlock.employerPaid
-                      ? "Le recruteur a déjà payé sa part : les coordonnées arrivent dès votre paiement."
-                      : "Les coordonnées arrivent quand vous ET le recruteur avez payé votre part."}
+                      ? "Le recruteur a déjà payé sa part. Vous recevrez ses coordonnées dès votre paiement."
+                      : "Vous recevrez ses coordonnées quand le recruteur aura aussi payé sa part."}
                   </li>
-                  <li>Elles arrivent par WhatsApp, jamais dans l'application.</li>
+                  <li>Elles arrivent par WhatsApp, pas dans l'application.</li>
                 </ul>
               </div>
             </div>
           </div>
 
           <DrawerFooter>
-            <Button onClick={onConfirm}>Continuer — {price(fee)}</Button>
+            <Button onClick={onConfirm}>Continuer · {price(fee)}</Button>
             <DrawerClose asChild>
               <Button variant="outline">Annuler</Button>
             </DrawerClose>

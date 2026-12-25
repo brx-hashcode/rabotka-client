@@ -19,7 +19,7 @@ export function useInitiatePayment(token: string) {
         description:
           error instanceof Error && error.message
             ? error.message
-            : "Échec de l'initiation du paiement.",
+            : "Le paiement n'a pas pu commencer. Réessayez.",
       });
     },
   });

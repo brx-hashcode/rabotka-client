@@ -43,5 +43,5 @@ export const practicalTestContent = {
   leftEndedTitle: "Test terminé",
   leftEnded: (business: string) =>
     `Vous avez quitté l’écran une deuxième fois : le test s’est terminé et vos réponses enregistrées ont été envoyées à ${business}.`,
-  private: "Ce lien est personnel : ne le transférez pas.",
+  private: "Ce lien est personnel, merci de ne pas le partager.",
 } as const;

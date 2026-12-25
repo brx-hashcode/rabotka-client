@@ -175,7 +175,7 @@ export default function JobDetailWorker() {
                   {REMOTE_LOCATION_LABEL}
                 </span>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Mission à distance — aucun déplacement.
+                  Mission à distance
                 </p>
               </InfoRow>
             ) : (
@@ -273,7 +273,7 @@ export default function JobDetailWorker() {
               waits for, and a reply missed for an hour can lose the job. */}
           {job.applicationState === "LIVE" && (
             <div className="mb-3">
-              <PushPrompt message="Soyez prévenu(e) dès que l'employeur répond, même quand Rabotka est fermé." />
+              <PushPrompt message="Recevez une notification dès que l'employeur répond, même quand Rabotka est fermé." />
             </div>
           )}
 

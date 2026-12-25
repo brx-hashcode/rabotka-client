@@ -32,7 +32,7 @@ export function useAcceptInvite(token: string | undefined) {
       qc.invalidateQueries({ queryKey: inviteKey(token) });
       qc.invalidateQueries({ queryKey: ["daily-quota"] });
       qc.invalidateQueries({ queryKey: ["job-feed"] });
-      toast.success("Candidature envoyée !");
+      toast.success("Candidature envoyée.");
     },
     onError: (err: Error) => {
       qc.invalidateQueries({ queryKey: inviteKey(token) });

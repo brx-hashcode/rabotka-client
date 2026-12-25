@@ -40,9 +40,7 @@ export default function OnboardingAvatar() {
             Photo de profil
           </h1>
           <p className="max-w-xs text-center text-sm text-muted-foreground">
-            Un visage inspire confiance : les profils avec photo sont plus
-            souvent contactés. Vous pouvez aussi le faire plus tard depuis
-            votre profil.
+            Ajoutez une photo de vous. Vous pourrez aussi le faire plus tard depuis votre profil.
           </p>
         </div>
 

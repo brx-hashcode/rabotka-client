@@ -60,12 +60,12 @@ export function useCompleteWorkerMission() {
         queryKey: ["job-offer"],
         refetchType: "all",
       });
-      toast({ description: "Merci ! Votre évaluation a été enregistrée." });
+      toast({ description: "Merci, votre note est enregistrée." });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de l'évaluation."),
+        description: errorMessage(error, "Votre note n'a pas pu être enregistrée. Réessayez."),
       });
     },
   });

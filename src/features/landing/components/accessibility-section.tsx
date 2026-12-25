@@ -69,7 +69,7 @@ export function AccessibilitySection() {
           >
             <img
               src={communitySceneImage}
-              alt="Quartier communautaire africain vibrant"
+              alt="Un quartier animé"
               className="w-full h-auto object-cover aspect-16/10"
               loading="lazy"
               width={1600}

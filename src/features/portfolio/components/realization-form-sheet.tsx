@@ -232,7 +232,7 @@ export function RealizationFormSheet({
                         <button
                           type="button"
                           onClick={openFileDialog}
-                          title="JPG, PNG ou WEBP — 5 Mo maximum"
+                          title="JPG, PNG ou WEBP, 5 Mo au plus"
                           aria-label="Ajouter des photos"
                           className="bg-muted text-muted-foreground hover:bg-muted/70 flex size-16 shrink-0 items-center justify-center rounded-md transition-colors"
                         >

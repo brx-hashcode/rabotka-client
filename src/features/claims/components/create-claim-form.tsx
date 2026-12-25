@@ -113,7 +113,7 @@ export const CreateClaimForm = () => {
     // card floating inside a card, and `lg:p-8` doubled the gutter the page
     // was already paying. One 16px padding, once. `max-w-2xl` was dead.
     <div className="bg-card p-4">
-      <h2 className="mb-6 text-2xl font-bold">Créer une Réclamation</h2>
+      <h2 className="mb-6 text-2xl font-bold">Nouvelle réclamation</h2>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -125,7 +125,7 @@ export const CreateClaimForm = () => {
                 <FormLabel>Titre *</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Titre court de votre réclamation"
+                    placeholder="Ex : paiement non reçu"
                     {...field}
                     disabled={isSubmitting}
                   />
@@ -143,7 +143,7 @@ export const CreateClaimForm = () => {
                 <FormLabel>Description *</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Description détaillée de votre réclamation"
+                    placeholder="Que s'est-il passé ?"
                     rows={5}
                     {...field}
                     disabled={isSubmitting}
@@ -155,7 +155,7 @@ export const CreateClaimForm = () => {
           />
 
           <div className="space-y-2">
-            <p className="block text-sm font-medium">Photos (optionnel)</p>
+            <p className="block text-sm font-medium">Photos (facultatif)</p>
             <p className="text-xs text-muted-foreground">
               Maximum {MAX_FILES} images ({IMAGE_FORMATS_LABEL} — max 5 Mo).
               Vous en avez {files.length}/{MAX_FILES}
@@ -220,7 +220,7 @@ export const CreateClaimForm = () => {
 
           <div className="flex flex-col gap-3">
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Création..." : "Créer la Réclamation"}
+              {isSubmitting ? "Création..." : "Envoyer la réclamation"}
             </Button>
 
             {/* Neutral, not the green tint `outline` carries in this app.

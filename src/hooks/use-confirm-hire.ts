@@ -42,7 +42,7 @@ export function useConfirmHire() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la confirmation."),
+        description: errorMessage(error, "L'embauche n'a pas pu être confirmée. Réessayez."),
       });
     },
   });

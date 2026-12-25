@@ -26,7 +26,7 @@ export function usePayPenaltiesWallet() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec du paiement par portefeuille."),
+        description: errorMessage(error, "Le paiement par portefeuille a échoué."),
       });
     },
   });

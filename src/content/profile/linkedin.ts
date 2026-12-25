@@ -6,7 +6,7 @@ export const linkedinContent = {
   loadError: "Impossible de charger votre LinkedIn.",
   intro: {
     title: "Ajoutez votre LinkedIn",
-    body: "Votre profil LinkedIn part avec chacune de vos candidatures : les recruteurs y voient votre parcours.",
+    body: "Votre profil LinkedIn est joint à chacune de vos candidatures.",
   },
   how: {
     title: "Où trouver le lien ?",

@@ -27,7 +27,7 @@ export function DirectContactSection() {
           >
             <img
               src={phoneConversationImage}
-              alt="Deux personnes ayant une conversation téléphonique amicale"
+              alt="Deux personnes au téléphone"
               className="w-full h-auto object-cover aspect-16/10"
               loading="lazy"
               width={1600}

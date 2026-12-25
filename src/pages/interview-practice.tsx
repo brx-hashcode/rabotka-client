@@ -126,7 +126,7 @@ function Intro({
 }: Readonly<{ interviewId: string; state: PracticeState; waitingPayment: boolean }>) {
   const steps = [
     "Chaque question est dite à voix haute, et écrite.",
-    `Répondez quand elle est finie : je vous écoute, ${formatMinutes(state.maxSeconds)} au plus. Une courte pause ou « J'ai terminé », et la question suivante arrive.`,
+    `Répondez quand elle est finie, en ${formatMinutes(state.maxSeconds)} au plus. Une courte pause ou « J'ai terminé », et la question suivante arrive.`,
     `Après les ${state.questions} questions, votre bilan : une note sur 100, ce qui marche, ce qui est à améliorer et 3 conseils.`,
   ];
   return (
@@ -150,8 +150,7 @@ function Intro({
             ))}
           </ol>
           <p className="text-sm text-muted-foreground">
-            Installez-vous au calme. Votre téléphone vous demandera l'accès au micro.
-            Le recruteur ne voit ni vos réponses ni votre bilan.
+            Votre téléphone vous demandera l'accès au micro. Le recruteur ne reçoit pas cet entraînement.
           </p>
         </section>
       )}

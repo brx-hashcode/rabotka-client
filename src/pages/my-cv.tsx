@@ -99,8 +99,7 @@ export default function MyCv() {
             <div className="space-y-1">
               <p className="font-semibold text-foreground">Ajoutez votre CV</p>
               <p className="text-sm text-muted-foreground">
-                Votre expérience hors Rabotka compte : les recruteurs le lisent
-                avec votre profil. PDF ou Word, 10 Mo au plus.
+                Les recruteurs le lisent avec votre profil. PDF ou Word, 10 Mo au plus.
               </p>
             </div>
             <CvUploadButton className="w-full" />
@@ -166,9 +165,7 @@ export default function MyCv() {
         />
 
         <p className="px-1 text-xs text-muted-foreground">
-          Votre téléphone et votre e-mail figurent souvent sur votre CV : le
-          recruteur ne l&apos;ouvre qu&apos;une fois votre contact débloqué ou
-          votre candidature retenue.
+          Le recruteur peut ouvrir votre CV quand il a obtenu votre contact ou retenu votre candidature.
         </p>
       </div>
     </div>

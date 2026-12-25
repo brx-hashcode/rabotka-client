@@ -21,7 +21,7 @@ import { invoiceDownloadUrl } from "@/lib/api/profile-controller";
 const content = invoicesContent;
 
 const REASON_LABELS: Record<string, string> = {
-  CONTACT_UNLOCK: "Déverrouillage de contact",
+  CONTACT_UNLOCK: "Accès au contact",
   PENALTY: "Pénalité",
   OTHER: "Autre",
 };

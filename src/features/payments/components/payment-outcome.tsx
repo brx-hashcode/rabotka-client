@@ -5,7 +5,7 @@ import { PaymentReceipt, type ReceiptRowData } from "./payment-receipt";
 
 
 export function PaymentSuccess({
-  title = "Paiement confirmé !",
+  title = "Paiement confirmé",
   description,
   actionLabel,
   onAction,

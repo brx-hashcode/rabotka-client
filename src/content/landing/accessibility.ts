@@ -5,7 +5,7 @@ export const accessibilityContent = {
   badge: "Pensé pour ici",
   title: "Même avec peu de réseau",
   description:
-    "Rabotka fonctionne par messages, depuis votre téléphone. Pas besoin d'ordinateur ni de bonne connexion.",
+    "Rabotka fonctionne par messages, depuis votre téléphone.",
   features: [
     {
       icon: Wifi,
@@ -14,8 +14,8 @@ export const accessibilityContent = {
     },
     {
       icon: MousePointerClick,
-      title: "Aucun formulaire compliqué",
-      description: "L'assistant vous guide, une question à la fois.",
+      title: "Une question à la fois",
+      description: "L'assistant vous guide par messages.",
     },
     {
       // Was « Adapté aux langues locales / Communiquez dans votre langue ».
@@ -24,7 +24,7 @@ export const accessibilityContent = {
       // product cannot keep costs more than the one it replaces.
       icon: Globe,
       title: "En français et en anglais",
-      description: "L'assistant vous répond dans la langue que vous écrivez",
+      description: "L'assistant vous répond dans la langue que vous écrivez.",
     },
   ] as Feature[],
 } as const;

@@ -48,7 +48,7 @@ export function useCancelWorkerMission() {
         toast({
           variant: "destructive",
           description:
-            "Candidature annulée. Votre compte a été suspendu suite à des annulations répétées.",
+            "Candidature annulée. Votre compte est suspendu à cause d'annulations répétées.",
         });
         return;
       }
@@ -61,7 +61,7 @@ export function useCancelWorkerMission() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de l'annulation."),
+        description: errorMessage(error, "La candidature n'a pas pu être annulée. Réessayez."),
       });
     },
   });

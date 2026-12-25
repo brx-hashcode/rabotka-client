@@ -42,7 +42,7 @@ export function useCreatePortfolioItem() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de l'ajout de la publication."),
+        description: errorMessage(error, "La publication n'a pas pu être ajoutée. Réessayez."),
       });
     },
   });
@@ -64,7 +64,7 @@ export function useUpdatePortfolioItem() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la mise à jour."),
+        description: errorMessage(error, "La publication n'a pas pu être modifiée. Réessayez."),
       });
     },
   });
@@ -85,7 +85,7 @@ export function useDeletePortfolioItem() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la suppression."),
+        description: errorMessage(error, "La publication n'a pas pu être supprimée. Réessayez."),
       });
     },
   });
@@ -107,7 +107,7 @@ export function useAddPortfolioImages() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de l'ajout des images."),
+        description: errorMessage(error, "Les images n'ont pas pu être ajoutées. Réessayez."),
       });
     },
   });
@@ -129,7 +129,7 @@ export function useRemovePortfolioImage() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la suppression de l'image."),
+        description: errorMessage(error, "L'image n'a pas pu être supprimée. Réessayez."),
       });
     },
   });

@@ -177,7 +177,7 @@ export default function EmployerDashboard() {
                 <div>
                   <p className="text-sm font-medium text-foreground">
                     {inv.reason === "CONTACT_UNLOCK"
-                      ? "Déverrouillage contact"
+                      ? "Accès au contact"
                       : inv.reason === "PENALTY"
                         ? "Pénalité"
                         : "Autre"}

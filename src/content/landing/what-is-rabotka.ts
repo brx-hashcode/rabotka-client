@@ -31,7 +31,7 @@ export const whatIsRabotkaContent = {
       icon: Phone,
       title: "Le contact direct",
       description:
-        "Candidature acceptée : chacun obtient le contact de l'autre, et vous vous organisez entre vous.",
+        "Quand une candidature est acceptée, chacun obtient le contact de l'autre et vous vous organisez entre vous.",
     },
   ] as Feature[],
 } as const;

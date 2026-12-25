@@ -31,7 +31,7 @@ export function useRepublishJobOffer() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la republication."),
+        description: errorMessage(error, "L'offre n'a pas pu être republiée. Réessayez."),
       });
     },
   });

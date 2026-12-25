@@ -8,7 +8,7 @@ export const validationMessages = {
     max: "Maximum 50 caractères",
   },
   email: {
-    invalid: "Email invalide",
+    invalid: "E-mail invalide",
   },
   phone: {
     required: "Numéro de téléphone requis",
@@ -51,13 +51,13 @@ export const validationMessages = {
     required: "Sélectionnez un type de document",
   },
   kycDocument: {
-    invalid: "Document invalide (PDF, JPG, PNG - Max 5MB)",
+    invalid: "Document invalide (PDF, JPG ou PNG, 5 Mo au plus)",
   },
   kycDocumentBack: {
-    invalid: "Verso invalide (JPG, PNG - Max 5MB)",
+    invalid: "Verso invalide (JPG ou PNG, 5 Mo au plus)",
     required: "Ajoutez le verso de votre document",
   },
   kycSelfie: {
-    invalid: "Selfie invalide (JPG, PNG - Max 5MB)",
+    invalid: "Selfie invalide (JPG ou PNG, 5 Mo au plus)",
   },
 } as const;

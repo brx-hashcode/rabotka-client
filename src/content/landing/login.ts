@@ -2,7 +2,7 @@ export const loginContent = {
   step1: {
     title: "Connexion",
     description:
-      "Veuillez renseigner votre numéro de téléphone pour recevoir un code de vérification sécurisé.",
+      "Entrez votre numéro de téléphone. Vous recevrez un code sur WhatsApp.",
 
     placeholder: "Numéro de téléphone",
     submitButton: "Continuer",
@@ -11,7 +11,7 @@ export const loginContent = {
   step2: {
     title: "Vérification",
     description:
-      "Veuillez entrer le code de vérification à 6 chiffres qui a été envoyé à votre compte.",
+      "Entrez le code à 6 chiffres reçu sur WhatsApp.",
     otpLabel: "Code de vérification",
     submitButton: "Vérifier",
     resendButton: "Renvoyer le code",
@@ -20,7 +20,7 @@ export const loginContent = {
   },
   step3: {
     title: "Connexion réussie",
-    redirecting: "Vous allez être redirigé dans quelques instants…",
+    redirecting: "Ouverture de votre compte…",
   },
   error: {
     title: "Erreur de connexion",
@@ -28,7 +28,7 @@ export const loginContent = {
   },
   success: {
     title: "Connexion réussie",
-    description: "Vous êtes connecté avec succès.",
+    description: "Vous êtes connecté.",
     button: "Continuer",
   },
 } as const;
@@ -49,37 +49,37 @@ export const toastMessages = {
     success: {
       title: "Code de vérification envoyé",
       description:
-        "Un code de vérification sécurisé a été envoyé à votre numéro de téléphone.",
+        "Vous allez le recevoir sur WhatsApp.",
     },
     error: {
       title: "Échec de l'envoi",
       description:
-        "Une erreur est survenue lors de l'envoi du code de vérification. Veuillez réessayer.",
+        "Le code n'a pas pu être envoyé. Réessayez.",
     },
   },
 
   step2: {
     success: {
-      title: "Vérification réussie",
+      title: "Connexion réussie",
       description:
-        "Votre identité a été vérifiée avec succès. Vous êtes maintenant connecté.",
+        "Vous êtes connecté.",
     },
     error: {
-      title: "Échec de la vérification",
+      title: "Code incorrect",
       description:
-        "Le code de vérification est invalide ou a expiré. Veuillez réessayer.",
+        "Ce code est incorrect ou a expiré. Réessayez.",
     },
   },
 
   resendOtp: {
     success: {
       title: "Code renvoyé",
-      description: "Un nouveau code de vérification a été envoyé avec succès.",
+      description: "Vous allez recevoir un nouveau code sur WhatsApp.",
     },
     error: {
       title: "Échec de l'envoi",
       description:
-        "Impossible de renvoyer le code pour le moment. Veuillez réessayer plus tard.",
+        "Le code n'a pas pu être renvoyé. Réessayez plus tard.",
     },
   },
 } as const;
