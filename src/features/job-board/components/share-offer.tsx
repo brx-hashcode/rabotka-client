@@ -54,7 +54,7 @@ export function ShareOfferButton({
   children,
 }: Readonly<{ title: string; company: string; className?: string; children?: React.ReactNode }>) {
   const [open, setOpen] = useState(false);
-  const message = `${title} chez ${company}. Postulez en ligne, sans créer de compte :`;
+  const message = `${title} chez ${company}. Postulez en ligne :`;
 
   async function onClick() {
     const url = offerUrl();
