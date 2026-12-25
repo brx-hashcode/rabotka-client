@@ -199,11 +199,11 @@ export default function Pay() {
 
   const handlePay = () => {
     if (!phone || !isValidPhoneNumber(phone)) {
-      setPhoneError("Veuillez entrer un numéro de téléphone valide.");
+      setPhoneError("Entrez un numéro de téléphone valide.");
       return;
     }
     if (needsOperator && !selectedOperator) {
-      setPhoneError("Veuillez sélectionner un opérateur.");
+      setPhoneError("Choisissez un opérateur.");
       return;
     }
     setPhoneError("");
@@ -409,7 +409,7 @@ export default function Pay() {
           <XCircle className="h-16 w-16 text-destructive mx-auto" />
           <h1 className="text-2xl font-bold">Paiement échoué</h1>
           <p className="text-sm text-muted-foreground max-w-xs">
-            Le paiement n'a pas pu être traité. Veuillez réessayer.
+            Le paiement n'a pas abouti. Réessayez.
           </p>
           <div className="mt-2 flex w-full max-w-xs flex-col gap-2">
             <Button onClick={() => setLocalStatus("form")} variant="outline">
@@ -439,9 +439,7 @@ export default function Pay() {
             ce n'est pas encore fait, validez la demande sur votre téléphone.
           </p>
           <p className="text-sm text-muted-foreground max-w-xs">
-            Vous pouvez quitter cette page : vous recevrez une notification dès
-            que le paiement sera confirmé ou refusé. Si vous restez ici, elle se
-            mettra à jour toute seule.
+            Vous pouvez quitter cette page. Vous recevrez une notification dès que le paiement sera confirmé ou refusé.
           </p>
           {/* Waiting is the advice, not a requirement: the webhook settles the
               payment server-side whether or not this page stays open. */}
@@ -464,8 +462,7 @@ export default function Pay() {
           <Loader className="h-14 w-14 text-primary mx-auto animate-spin" />
           <h1 className="text-xl font-bold">En attente de confirmation</h1>
           <p className="text-sm text-muted-foreground max-w-xs">
-            Une demande de paiement a été envoyée sur votre téléphone. Veuillez
-            confirmer sur votre téléphone.
+            Une demande de paiement a été envoyée sur votre téléphone. Ouvrez-la pour confirmer.
           </p>
         </div>
       </PageWrapper>

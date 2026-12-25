@@ -22,7 +22,7 @@ export function ImpactSection() {
           >
             <img
               src={workersTogetherImage}
-              alt="Groupe de travailleurs africains divers souriant ensemble"
+              alt="Un groupe de travailleurs souriants"
               className="w-full h-auto object-cover aspect-16/10"
               loading="lazy"
               width={1600}

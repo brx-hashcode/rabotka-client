@@ -188,7 +188,7 @@ function QuickActions() {
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-foreground">Publier une offre</p>
-          <p className="truncate text-xs text-muted-foreground">Prête en 2 minutes</p>
+          <p className="truncate text-xs text-muted-foreground">Décrivez le travail à faire</p>
         </div>
         <span className="flex h-9 shrink-0 items-center gap-1 rounded-full bg-whatsapp pl-2.5 pr-3.5 text-sm font-semibold text-white">
           <Plus className="h-4 w-4" />

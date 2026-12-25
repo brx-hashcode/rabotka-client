@@ -22,7 +22,7 @@ export default function AdRedirect() {
       <div className="flex min-h-screen flex-col items-center justify-center px-4 py-8 text-center">
         <p className="font-medium text-foreground">Lien de redirection invalide.</p>
         <Link to="/" className="mt-3 text-sm text-primary underline">
-          Retour a l'accueil
+          Retour à l'accueil
         </Link>
       </div>
     );

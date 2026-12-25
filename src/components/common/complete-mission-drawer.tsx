@@ -76,7 +76,7 @@ export function CompleteMissionDrawer({
             {showNote && (
               <div className="space-y-1.5">
                 <Label htmlFor="mission-note" className="text-sm font-medium">
-                  Note (optionnel)
+                  Commentaire (facultatif)
                 </Label>
                 <Textarea
                   id="mission-note"

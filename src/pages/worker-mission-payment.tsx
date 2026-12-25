@@ -132,7 +132,7 @@ export default function WorkerMissionPayment() {
           title="Paiement indisponible"
           description={
             serverMessage(error) ??
-            "Cette candidature n'a pas de déverrouillage en attente."
+            "Il n'y a rien à payer pour cette candidature."
           }
           actionLabel={BACK_LABEL}
           onAction={goBack}
@@ -166,20 +166,19 @@ export default function WorkerMissionPayment() {
             <UserRound className="h-6 w-6 text-lime-foreground" />
           </div>
         }
-        title="Déverrouiller le contact"
+        title="Obtenir le contact"
         description={
           <>
             Pour{" "}
             <span className="font-medium text-foreground">
               {mission?.jobOffer.title}
-            </span>{" "}
-            — recevez les coordonnées de{" "}
+            </span>. Vous recevrez les coordonnées de{" "}
             <span className="font-medium text-foreground">{employerName}</span>{" "}
             par WhatsApp.
           </>
         }
         amount={data.unlock.workerFee}
-        amountLabel="Frais de déverrouillage"
+        amountLabel="Frais de contact"
         walletBalance={data.unlock.walletBalance}
         onPayWallet={handlePayWallet}
         walletPending={payWallet.isPending}

@@ -12,7 +12,7 @@ export const heroContent: HeroContent = {
     rest: "",
   },
   description:
-    "Écrivez à Rabotka sur WhatsApp : vous voyez les missions qui vous correspondent, ou des profils vérifiés pour votre besoin. Rien à installer.",
+    "Écrivez à Rabotka sur WhatsApp pour voir les missions qui vous correspondent, ou des profils vérifiés pour votre besoin.",
   cta: {
     primary: "Trouver une mission",
     secondary: "Trouver quelqu'un",
@@ -23,7 +23,7 @@ export const heroContent: HeroContent = {
       value: "",
     },
     {
-      label: "Rien à installer",
+      label: "Contact direct",
       value: "",
     },
     {

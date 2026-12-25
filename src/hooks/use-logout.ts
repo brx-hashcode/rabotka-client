@@ -27,7 +27,7 @@ export function useLogout() {
       navigate("/", { replace: true });
     },
     onError: () => {
-      toast({ variant: "destructive", description: "Échec de la déconnexion. Veuillez réessayer." });
+      toast({ variant: "destructive", description: "La déconnexion a échoué. Réessayez." });
     },
   });
 }

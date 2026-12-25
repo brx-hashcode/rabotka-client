@@ -47,7 +47,7 @@ export function useRateWorker() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        description: errorMessage(error, "Échec de la notation."),
+        description: errorMessage(error, "Votre note n'a pas pu être enregistrée. Réessayez."),
       });
     },
   });

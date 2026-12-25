@@ -4,11 +4,11 @@ export const kycVerificationContent = {
   title: "Vérification d'identité",
   missing: {
     intro:
-      "Envoyez votre pièce d'identité et un selfie. Un agent Rabotka les vérifie ; une fois votre identité validée, vous pourrez postuler et publier des missions.",
+      "Envoyez votre pièce d'identité et un selfie. Un agent Rabotka les vérifie. Une fois votre identité validée, vous pourrez postuler et publier des missions.",
     // While unverified profiles may work: nothing waits on the documents,
     // they earn the badge.
     introWorking:
-      "Vous pouvez déjà postuler et publier des missions. Envoyez votre pièce d'identité et un selfie pour obtenir le badge « vérifié » : il inspire confiance et vous place en tête des suggestions.",
+      "Vous pouvez déjà postuler et publier des missions. Envoyez votre pièce d'identité et un selfie pour obtenir le badge « vérifié » et passer en tête des suggestions.",
   },
   rejected: {
     intro:
@@ -21,7 +21,7 @@ export const kycVerificationContent = {
     title: "Documents reçus",
     body: "Un agent Rabotka vérifie votre identité. Vous recevrez un message sur WhatsApp dès que c'est terminé.",
     bodyWorking:
-      "Un agent Rabotka vérifie votre identité. Vous pouvez déjà postuler et publier des missions ; le badge « vérifié » s'affichera sur votre profil une fois la vérification terminée.",
+      "Un agent Rabotka vérifie votre identité. Vous pouvez déjà postuler et publier des missions. Le badge « vérifié » s'affichera sur votre profil une fois la vérification terminée.",
     // No delay promised: a person checks each file, and the time varies.
     timelineTitle: "Où en est votre dossier",
     steps: {
@@ -52,7 +52,7 @@ export const kycVerificationContent = {
   },
   verified: {
     title: "Identité vérifiée",
-    body: "Votre identité est vérifiée : vous pouvez utiliser Rabotka pleinement.",
+    body: "Votre profil porte le badge « vérifié ».",
     action: {
       worker: { label: "Trouver des missions", to: "/jobs" },
       employer: { label: "Publier une mission", to: "/job-offers/new" },
@@ -60,8 +60,8 @@ export const kycVerificationContent = {
   },
   submit: "Envoyer pour vérification",
   submitting: "Envoi…",
-  uploadFailed: "Échec de l'envoi du fichier. Veuillez réessayer.",
-  submitFailed: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
-  submitted: "Documents envoyés : la vérification commence.",
+  uploadFailed: "Le fichier n'a pas pu être envoyé. Réessayez.",
+  submitFailed: "Vos documents n'ont pas pu être envoyés. Vérifiez votre connexion et réessayez.",
+  submitted: "Documents envoyés. La vérification commence.",
   back: "Retour",
 } as const;

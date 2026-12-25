@@ -82,7 +82,7 @@ export default function Profile() {
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-bold text-foreground">Erreur</h1>
           <p className="text-muted-foreground">
-            Impossible de charger votre profil. Veuillez vous reconnecter.
+            Impossible de charger votre profil. Reconnectez-vous.
           </p>
         </div>
       </div>

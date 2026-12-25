@@ -188,7 +188,7 @@ export function KycDocumentsForm({
         setKycData({ [`${fieldName}Url`]: url, [`${fieldName}Key`]: key });
       } catch {
         form.setError(fieldName, {
-          message: "Échec de l'envoi du fichier. Veuillez réessayer.",
+          message: "Le fichier n'a pas pu être envoyé. Réessayez.",
         });
       } finally {
         setUploading((prev) => ({ ...prev, [fieldName]: false }));

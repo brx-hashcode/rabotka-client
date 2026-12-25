@@ -96,7 +96,7 @@ function ContactCard({ contact }: Readonly<{ contact: ContactedProfile }>) {
         ) : (
           <p className="flex items-center gap-2 text-muted-foreground">
             <Mail className="size-4 shrink-0" />
-            Pas d'email — joignable par téléphone et WhatsApp
+            Joignable par téléphone et WhatsApp
           </p>
         )}
       </div>
@@ -135,7 +135,7 @@ export default function ContactedProfiles() {
     <>
       <Seo
         title="Profils contactés - Rabotka"
-        description="Retrouvez les profils dont vous avez débloqué le contact."
+        description="Retrouvez les profils dont vous avez obtenu le contact."
         canonical="/contacted-profiles"
         noIndex
       />
@@ -162,8 +162,7 @@ export default function ContactedProfiles() {
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-20 text-center">
             <UserRoundSearch className="size-10 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
-              Vous n’avez encore débloqué aucun contact. Les profils que vous
-              contactez apparaîtront ici, avec leur téléphone et leur e-mail.
+              Aucun contact pour le moment. Les profils que vous contactez apparaîtront ici, avec leur téléphone et leur e-mail.
             </p>
             <Button variant="outline" onClick={() => navigate("/search")}>
               Rechercher des profils

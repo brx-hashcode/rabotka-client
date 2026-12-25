@@ -1,5 +1,5 @@
 export const apiErrors = {
-  kycDocumentsRequired: "Les documents KYC sont requis",
-  technicalError: "Une erreur technique est survenue. Veuillez réessayer",
-  submissionError: "Erreur lors de la soumission",
+  kycDocumentsRequired: "Ajoutez votre pièce d'identité et votre selfie.",
+  technicalError: "Une erreur est survenue. Réessayez.",
+  submissionError: "Votre inscription n'a pas pu être envoyée.",
 } as const;

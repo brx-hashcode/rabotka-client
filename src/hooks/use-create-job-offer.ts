@@ -24,7 +24,7 @@ export const useCreateJobOffer = () => {
         description:
           error instanceof Error && error.message
             ? error.message
-            : "Échec de la publication de l'offre.",
+            : "Votre offre n'a pas pu être publiée. Réessayez.",
       });
     },
   });

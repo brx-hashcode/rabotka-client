@@ -50,7 +50,7 @@ const MODE_ICON: Record<InterviewMode, typeof Video> = {
 const ANSWERED: Partial<
   Record<WorkerInterview["status"], { title: string; text: string }>
 > = {
-  CONFIRMED: { title: "Présence confirmée", text: "Le recruteur est prévenu. À bientôt !" },
+  CONFIRMED: { title: "Présence confirmée", text: "Le recruteur est prévenu." },
   DECLINED: { title: "Entretien décliné", text: "Le recruteur est prévenu. Merci de votre réponse." },
   RESCHEDULE_REQUESTED: {
     title: "Autre moment demandé",

@@ -15,7 +15,7 @@ export const statusPagesContent = {
       },
       photo: {
         title: "Ajoutez une photo",
-        body: "Un visage inspire confiance. C'est l'étape suivante.",
+        body: "C'est l'étape suivante.",
       },
       identityToSend: {
         title: "Vérifiez votre identité",
@@ -33,7 +33,7 @@ export const statusPagesContent = {
       // identity check earns the « vérifié » badge.
       workNow: {
         title: "Postulez ou publiez une mission",
-        body: "Dès maintenant : votre compte est actif.",
+        body: "Votre compte est actif.",
       },
       identityToSendWorking: {
         title: "Obtenez le badge « vérifié »",
@@ -41,7 +41,7 @@ export const statusPagesContent = {
       },
       identityPendingWorking: {
         title: "Vérification de votre identité",
-        body: "Un agent Rabotka examine vos documents ; une fois validés, votre profil portera le badge « vérifié ».",
+        body: "Un agent Rabotka examine vos documents. Une fois validés, votre profil portera le badge « vérifié ».",
       },
     },
     emailSent: "Un e-mail de confirmation a été envoyé à {profile_email}.",
@@ -51,7 +51,7 @@ export const statusPagesContent = {
   error: {
     title: "Une erreur est survenue",
     defaultDescription:
-      "Une erreur technique est survenue lors de la création de votre profil. Veuillez réessayer.",
+      "Votre profil n'a pas pu être créé. Réessayez.",
     button: "Réessayer",
   },
 } as const;

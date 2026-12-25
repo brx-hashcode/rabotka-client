@@ -18,13 +18,13 @@ export const discussionsContent = {
      * not find out afterwards.
      */
     deleteExplain:
-      "La discussion disparaîtra de votre liste uniquement. Votre interlocuteur la conserve, et elle réapparaîtra s’il vous écrit de nouveau.",
+      "La discussion disparaîtra de votre liste, pas de celle de votre interlocuteur. Elle reviendra s’il vous écrit de nouveau.",
     deleted: "Discussion supprimée",
     deleteFailed: "La discussion n’a pas pu être supprimée",
   },
   thread: {
-    unlockCta: "Débloquer les coordonnées",
-    unlocked: "Coordonnées débloquées",
+    unlockCta: "Obtenir le contact",
+    unlocked: "Contact obtenu",
     placeholder: "Écrivez votre message…",
     send: "Envoyer",
     closed: "Cette discussion est close, vous ne pouvez plus écrire.",
@@ -80,15 +80,15 @@ export const discussionsContent = {
      * fragment, where it is read at the moment it matters.
      */
     header:
-      "Numéros et emails sont toujours masqués ici. Pour obtenir les coordonnées, utilisez « Débloquer ».",
+      "Les numéros et les e-mails sont masqués ici. Pour les recevoir, touchez « Obtenir le contact ».",
     /** Under a withheld fragment. The moment the rule is understood. */
     sender:
-      "Ce fragment n’a pas été transmis. Les coordonnées ne s’échangent pas dans la discussion.",
+      "Ce passage n’a pas été transmis. Les coordonnées ne s’échangent pas dans la discussion.",
     /** Once per thread, under the first hole. Not a bug, a rule. */
     recipient:
-      "Les coordonnées sont toujours masquées ici. Elles s’obtiennent en débloquant, et arrivent par WhatsApp.",
+      "Les coordonnées sont masquées ici. Obtenez le contact pour les recevoir par WhatsApp.",
     /** A message withheld whole. */
-    held: "Ce message n’a pas été transmis : il contenait des coordonnées.",
+    held: "Ce message n’a pas été transmis car il contenait des coordonnées.",
     reportCta: "Signaler une erreur",
     reportDone: "Merci, votre signalement a été enregistré.",
   },

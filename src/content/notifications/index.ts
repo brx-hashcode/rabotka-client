@@ -14,6 +14,6 @@ export const notificationsContent = {
   clearError: "Impossible d’effacer les notifications.",
   markAllError: "Impossible de marquer les notifications comme lues.",
   loadError: "Impossible de charger vos notifications.",
-  empty: "Aucune notification pour le moment. Vous serez prévenu ici de tout ce qui concerne votre compte.",
+  empty: "Aucune notification pour le moment.",
   loadMore: "Voir plus",
 } as const;

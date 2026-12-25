@@ -30,7 +30,7 @@ export function useUpdateJobOffer(id: string) {
         description:
           error instanceof Error && error.message
             ? error.message
-            : "Échec de la modification de l'offre.",
+            : "L'offre n'a pas pu être modifiée. Réessayez.",
       });
     },
   });

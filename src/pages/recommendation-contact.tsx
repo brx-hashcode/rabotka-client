@@ -156,7 +156,7 @@ export default function RecommendationContact() {
             </AvatarFallback>
           </Avatar>
         }
-        title="Débloquer le contact"
+        title="Obtenir le contact"
         description={
           <>
             <span className="block text-base font-bold text-foreground">
@@ -176,7 +176,7 @@ export default function RecommendationContact() {
         onPayMobile={handlePayMobile}
         mobilePending={payMobile.isPending}
         onCancel={goBack}
-        note="Remboursé si le contact n'est pas confirmé."
+        note="Ces frais sont dus même si le travailleur décline."
       />
     </PaymentScreen>
   );

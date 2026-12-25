@@ -98,13 +98,11 @@ export function ContactConfirmDrawer({
                 <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
                   <li>Ces frais sont dus même si le travailleur décline.</li>
                   <li>
-                    Les coordonnées arrivent par WhatsApp, jamais dans
-                    l'application.
+                    Les coordonnées arrivent par WhatsApp, pas dans l'application.
                   </li>
                   {insufficient && (
                     <li className="text-destructive">
-                      Votre solde est insuffisant : vous paierez par Mobile
-                      Money à l'étape suivante.
+                      Votre solde est insuffisant. Vous paierez par Mobile Money à l'étape suivante.
                     </li>
                   )}
                 </ul>
@@ -115,7 +113,7 @@ export function ContactConfirmDrawer({
           <DrawerFooter>
             <Button variant="whatsapp" disabled={isLoading} onClick={onConfirm}>
               {isLoading && <Loader2 className="mr-2 size-4 animate-spin" />}
-              {fee !== null ? `Continuer — ${price(fee)}` : "Continuer"}
+              {fee !== null ? `Continuer · ${price(fee)}` : "Continuer"}
             </Button>
             <DrawerClose asChild>
               <Button variant="outline">Annuler</Button>

@@ -223,7 +223,7 @@ export function ConfirmationView({
                 <div className="space-y-2">
                   <img
                     src={kycData.kycDocumentPreview}
-                    alt="KYC Document"
+                    alt="Pièce d'identité"
                     className="w-full h-32 object-cover rounded"
                   />
                   <p className="text-xs text-gray-600 truncate">
@@ -248,7 +248,7 @@ export function ConfirmationView({
                   <div className="space-y-2">
                     <img
                       src={kycData.kycDocumentBackPreview}
-                      alt="KYC Document Back"
+                      alt="Verso de la pièce d'identité"
                       className="w-full h-32 object-cover rounded"
                     />
                     <p className="text-xs text-gray-600 truncate">
@@ -273,7 +273,7 @@ export function ConfirmationView({
                 <div className="space-y-2">
                   <img
                     src={kycData.kycSelfiePreview}
-                    alt="KYC Selfie"
+                    alt="Selfie avec la pièce d'identité"
                     className="w-full h-32 object-cover rounded"
                   />
                   <p className="text-xs text-gray-600 truncate">

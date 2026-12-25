@@ -1,6 +1,6 @@
 export const whatsappOnlyContent = {
   title: "Rabotka s'utilise depuis WhatsApp",
-  body: "Vous êtes arrivé ici sans passer par WhatsApp, donc votre session n'est pas ouverte sur ce navigateur. Ouvrez la conversation Rabotka : le lien que le service vous envoie vous connecte directement.",
+  body: "Vous n'êtes pas connecté sur ce navigateur. Ouvrez la conversation Rabotka sur WhatsApp et touchez le lien que vous y recevez.",
   ctaLabel: "Ouvrir WhatsApp",
   /** Deliberately quiet: the WhatsApp route is the one we want taken. */
   fallbackLabel: "Continuer quand même",

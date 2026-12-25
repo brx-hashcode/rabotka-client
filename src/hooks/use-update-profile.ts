@@ -16,7 +16,7 @@ export function useUpdateProfile() {
       queryClient.invalidateQueries({ queryKey: ["profile", "me"] });
     },
     onError: () => {
-      toast({ variant: "destructive", description: "Échec de la mise à jour du profil." });
+      toast({ variant: "destructive", description: "Votre profil n'a pas pu être mis à jour. Réessayez." });
     },
   });
 }
