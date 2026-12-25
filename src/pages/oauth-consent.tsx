@@ -157,19 +157,7 @@ export default function OAuthConsentPage() {
     setStep("phone");
   }, []);
 
-  if (step === "loading" || !context) {
-    return (
-      <ConsentCard>
-        <div className="flex justify-center py-6">
-          <Loader2
-            aria-label={consentContent.loading}
-            className="text-muted-foreground size-5 animate-spin"
-          />
-        </div>
-      </ConsentCard>
-    );
-  }
-
+  // Before the loading check: an expired or missing request has no context.
   if (step === "error") {
     return (
       <ConsentCard>
@@ -179,6 +167,19 @@ export default function OAuthConsentPage() {
           <p className="text-muted-foreground text-sm leading-relaxed">
             {errorMessage}
           </p>
+        </div>
+      </ConsentCard>
+    );
+  }
+
+  if (step === "loading" || !context) {
+    return (
+      <ConsentCard>
+        <div className="flex justify-center py-6">
+          <Loader2
+            aria-label={consentContent.loading}
+            className="text-muted-foreground size-5 animate-spin"
+          />
         </div>
       </ConsentCard>
     );
