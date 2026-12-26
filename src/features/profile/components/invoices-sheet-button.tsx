@@ -14,17 +14,12 @@ import { formatDate } from "@/lib/utils";
 import { formatMoney } from "@/lib/money";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
 import { invoicesContent } from "@/content/profile";
+import { invoiceReasonLabel } from "@/content/profile/invoices";
 import { useProfileInvoices } from "@/hooks/use-profile-invoices";
 import { useDownloadHint } from "@/hooks/use-download-hint";
 import { invoiceDownloadUrl } from "@/lib/api/profile-controller";
 
 const content = invoicesContent;
-
-const REASON_LABELS: Record<string, string> = {
-  CONTACT_UNLOCK: "Accès au contact",
-  PENALTY: "Pénalité",
-  OTHER: "Autre",
-};
 
 export const InvoicesSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -110,7 +105,7 @@ export const InvoicesSheetButton = ({ asRow = false }: { asRow?: boolean }) => {
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {REASON_LABELS[invoice.reason] ?? invoice.reason}
+                      {invoiceReasonLabel(invoice.reason)}
                     </p>
                     <Button
                       asChild

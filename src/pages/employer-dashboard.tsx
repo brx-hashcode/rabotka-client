@@ -1,3 +1,4 @@
+import { invoiceReasonLabel } from "@/content/profile/invoices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfileMe } from "@/hooks/use-profile-me";
 import { useDisplayCurrency } from "@/hooks/use-display-currency";
@@ -176,11 +177,7 @@ export default function EmployerDashboard() {
               >
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    {inv.reason === "CONTACT_UNLOCK"
-                      ? "Accès au contact"
-                      : inv.reason === "PENALTY"
-                        ? "Pénalité"
-                        : "Autre"}
+                    {invoiceReasonLabel(inv.reason)}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {formatDate(inv.createdAt)}

@@ -226,6 +226,16 @@ export type ProfileApplicationsResponse = {
   limit: number;
 };
 
+/** What an invoice was paid for (backend enum InvoiceReason). */
+export type InvoiceReason =
+  | "CONTACT_UNLOCK"
+  | "PENALTY"
+  | "WALLET_TOP_UP"
+  | "BUSINESS_SUBSCRIPTION"
+  | "BUSINESS_CREDIT_PACK"
+  | "INTERVIEW_PRACTICE"
+  | "OTHER";
+
 export type InvoiceItem = {
   id: string;
   /** The payment request it was issued for, when it came from one. */
@@ -235,7 +245,7 @@ export type InvoiceItem = {
   /** What the network was charged when not that price (USD in the DRC), else null. */
   chargedCurrency: string | null;
   chargedAmount: string | null;
-  reason: "CONTACT_UNLOCK" | "PENALTY" | "WALLET_TOP_UP" | "OTHER";
+  reason: InvoiceReason;
   status: "PENDING_DOWNLOAD" | "DOWNLOADED";
   createdAt: string;
   relatedEntityType: string | null;
