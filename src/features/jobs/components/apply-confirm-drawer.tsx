@@ -377,7 +377,8 @@ function Questions({
               ]
             : q.options.map((o) => [o, o]);
         return (
-          <fieldset key={q.id} className="space-y-2">
+          // `min-w-0`: see CvPicker, a long file name pushed the sheet sideways.
+          <fieldset key={q.id} className="min-w-0 space-y-2">
             <legend className="text-sm font-medium">
               {q.label}
               {!q.required && (
@@ -499,12 +500,14 @@ function FileAnswer({
     return (
       <div className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2">
         <Paperclip className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">{name}</span>
+        <span className="min-w-0 flex-1 text-sm font-medium">
+          <FileName name={name} />
+        </span>
         <button
           type="button"
           aria-label="Retirer ce fichier"
           onClick={() => onChange("")}
-          className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="size-4" />
         </button>
@@ -833,7 +836,7 @@ function RecapRow({
   return (
     <div className="flex justify-between gap-4">
       <dt className="shrink-0 text-muted-foreground">{label}</dt>
-      <dd className="break-words text-right font-medium text-foreground">
+      <dd className="min-w-0 text-right [overflow-wrap:anywhere] font-medium text-foreground">
         {value}
       </dd>
     </div>
