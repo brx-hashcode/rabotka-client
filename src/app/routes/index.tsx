@@ -35,6 +35,7 @@ const DevelopersApiDocumentation = lazy(
   () => import("@/pages/developers-api-documentation"),
 );
 const Privacy = lazy(() => import("@/pages/privacy"));
+const Install = lazy(() => import("@/pages/install"));
 const Cookies = lazy(() => import("@/pages/cookies"));
 const VerifyWhatsApp = lazy(() => import("@/pages/verify-whatsapp"));
 const Pay = lazy(() => import("@/pages/pay"));
@@ -643,6 +644,17 @@ export function AppRoutes() {
           <Suspense fallback={<PageLoader />}>
             <LandingLayout>
               <DevelopersApiDocumentation />
+            </LandingLayout>
+          </Suspense>
+        }
+      />
+      {/* In the WhatsApp message sent after sign-up (backend, installAppText). */}
+      <Route
+        path="/install"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <LandingLayout>
+              <Install />
             </LandingLayout>
           </Suspense>
         }

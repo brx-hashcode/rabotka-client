@@ -3,6 +3,7 @@ User-agent: *
 Allow: /$
 Allow: /onboarding$
 Allow: /terms$
+Allow: /install$
 # Offer pages point their canonical to the business careers page
 Allow: /job-board
 Allow: /og-image.jpg
