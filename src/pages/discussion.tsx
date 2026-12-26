@@ -11,6 +11,7 @@ import { ArrowLeft, ChevronDown, Loader2, Lock, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useKeyboardFrame } from "@/hooks/use-keyboard-frame";
+import { STATUS_BAR, useStatusBarColor } from "@/hooks/use-status-bar-color";
 import { useIsOnline } from "@/hooks/use-is-online";
 import { discussionsContent } from "@/content/discussions";
 import { MessageBubble } from "@/features/discussions/components/message-bubble";
@@ -140,6 +141,7 @@ export default function Discussion() {
   const composerRef = useAutoGrowTextarea(draft, COMPOSER_MAX_PX);
   // The visible area above an iPhone keyboard; null otherwise. See the return.
   const keyboard = useKeyboardFrame();
+  useStatusBarColor(STATUS_BAR.chat);
   const online = useIsOnline();
 
   /**
