@@ -15,10 +15,11 @@
     <script>
       // The installed app opens on the feed, never the landing page. The
       // manifest's start_url says /home, but iPhone's "Add to Home Screen"
-      // can keep the page it was added from — usually / — so a launch from
-      // the home screen that lands there is sent on before anything paints.
+      // can keep the page it was added from — usually / or /install — so a
+      // launch from the home screen that lands there is sent on before
+      // anything paints.
       if (
-        location.pathname === "/" &&
+        (location.pathname === "/" || location.pathname === "/install") &&
         (navigator.standalone === true ||
           matchMedia("(display-mode: standalone)").matches)
       ) {

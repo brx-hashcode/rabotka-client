@@ -3,6 +3,7 @@ import {
   subscribePush,
   unsubscribePush,
 } from "@/lib/api/notification-controller";
+import { isIos, isStandalone } from "@/lib/install-app";
 
 /**
  * - `unsupported`: no Push API (old browser, private mode).
@@ -14,19 +15,6 @@ import {
 export type PushState = "unsupported" | "needs-install" | "denied" | "off" | "on";
 
 const SW_URL = "/sw.js";
-
-function isIos(): boolean {
-  const ua = navigator.userAgent;
-  // iPadOS reports itself as a Mac with touch.
-  return /iPhone|iPad|iPod/.test(ua) || (ua.includes("Macintosh") && navigator.maxTouchPoints > 1);
-}
-
-function isStandalone(): boolean {
-  return (
-    globalThis.matchMedia?.("(display-mode: standalone)").matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
 
 function supported(): boolean {
   return "serviceWorker" in navigator && "PushManager" in globalThis && "Notification" in globalThis;

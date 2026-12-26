@@ -6,6 +6,8 @@ import { STATUS_BAR, useStatusBarColor } from "@/hooks/use-status-bar-color";
 import { useLocation } from "react-router";
 import { BusinessBanner } from "../components/business-banner";
 import { useBusinessBanner } from "../business-banner-state";
+import { InstallPrompt } from "@/features/install/install-prompt";
+import { isInstallPage } from "@/features/install/install-prompt-state";
 
 type LandingLayoutProps = {
   readonly children: React.ReactNode;
@@ -29,6 +31,7 @@ export function LandingLayout({ children }: Readonly<LandingLayoutProps>) {
       <main className={`w-full flex-1 ${businessBanner.shown ? "pt-9" : ""}`}>{children}</main>
       <Footer />
       {shouldShowScrollToTop && <ScrollToTop />}
+      {isInstallPage(location.pathname) && <InstallPrompt className="theme-classic" />}
     </div>
   );
 }

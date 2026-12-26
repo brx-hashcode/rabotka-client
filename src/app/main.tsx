@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./app";
 import "@/styles/index.css";
 import { registerAppShellWhenIdle } from "@/lib/app-shell";
+import { captureInstallPrompt } from "@/lib/install-app";
 import { persistQueryCache, restoreQueryCache } from "@/lib/offline-cache";
 import { initConnectivity } from "@/lib/connectivity";
 import { queryClient } from "./providers";
@@ -13,6 +14,9 @@ import { homeFeedQuery } from "@/features/home/home-data";
 // Offline means paused requests and the stored data, not errors — see
 // lib/connectivity.
 initConnectivity();
+
+// Before render: Chrome's install event fires once, early.
+captureInstallPrompt();
 
 // The offline copy of the app, once the page has loaded and gone idle — not
 // competing with it. Production only; see lib/app-shell.
