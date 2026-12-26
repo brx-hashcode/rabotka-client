@@ -18,8 +18,9 @@ export const STATUS_BAR = {
 
 /**
  * Gives the phone's status bar the colour of the page under it, so the two
- * read as one surface. iPhone takes it from the page background, in Safari
- * and in the installed app; Android from theme-color.
+ * read as one surface. iPhone takes it from what is fixed at the top of the
+ * page (#status-bar in index.html), else the page background; Android from
+ * theme-color.
  *
  * A layout effect, so it lands before the first paint of a client-side
  * navigation; a full load is covered earlier still by index.html. On the way
@@ -30,15 +31,14 @@ export function useStatusBarColor(color: string) {
   useLayoutEffect(() => {
     const root = document.documentElement;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    root.style.backgroundColor = color;
-    // The shells' strip under the bar: icons installed before 2026-12-26 still
-    // draw the page behind the clock (black-translucent).
+    // Read by index.html's page background and #status-bar strip, and by the
+    // shells' strip: icons installed before 2026-12-26 still draw the page
+    // behind the clock (black-translucent).
     root.style.setProperty("--status-bar", color);
     meta?.setAttribute("content", color);
 
     return () => {
-      // index.html's own rule gives <html> the grey again.
-      root.style.backgroundColor = "";
+      // Unset, index.html falls back to the grey.
       root.style.removeProperty("--status-bar");
       meta?.setAttribute("content", STATUS_BAR.page);
     };
