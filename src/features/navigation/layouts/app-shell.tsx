@@ -86,9 +86,9 @@ export function AppShell({
       // lib/app-scroll for the scroll helpers this implies.
       <div className="fixed inset-0 overflow-hidden sm:bg-app-surround">
         <div className="relative mx-auto flex h-full w-full max-w-md flex-col bg-background sm:max-w-lg sm:shadow-soft">
-          {/* The strip behind iPhone's status bar in the installed app, where
-              the page draws under it (black-translucent): the header colour
-              of whatever screen is open, lime on home. Zero tall elsewhere. */}
+          {/* The strip behind iPhone's status bar where the page draws under
+              it: icons installed while index.html asked for black-translucent.
+              The colour of whatever screen is open. Zero tall elsewhere. */}
           <div
             aria-hidden
             className="h-[env(safe-area-inset-top)] shrink-0 bg-[var(--status-bar,hsl(var(--background)))]"

@@ -2,6 +2,7 @@ import { Header } from "../components/header";
 import { Footer } from "../components/footer";
 import { ScrollToTop } from "../components/scroll-to-top";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { STATUS_BAR, useStatusBarColor } from "@/hooks/use-status-bar-color";
 import { useLocation } from "react-router";
 import { BusinessBanner } from "../components/business-banner";
 import { useBusinessBanner } from "../business-banner-state";
@@ -17,6 +18,7 @@ export function LandingLayout({ children }: Readonly<LandingLayoutProps>) {
   const shouldShowScrollToTop = !isMobile || isLanding;
   // A company or an organization: the bar above the header sends them to Rabotka Business.
   const businessBanner = useBusinessBanner();
+  useStatusBarColor(businessBanner.shown ? STATUS_BAR.lime : STATUS_BAR.site);
 
   return (
     // A column, so a short page stretches its content and the footer sits at
