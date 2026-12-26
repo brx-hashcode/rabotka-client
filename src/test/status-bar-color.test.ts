@@ -40,8 +40,11 @@ describe("status bar colour", () => {
 
   it("is the page's grey from the first paint, and lime on home", () => {
     expect(html).toContain(`<meta name="theme-color" content="${STATUS_BAR.page}" />`);
-    expect(html).toContain(`html { background-color: ${STATUS_BAR.page}; }`);
-    expect(html).toContain(`style.backgroundColor = "${STATUS_BAR.lime}"`);
+    expect(html).toContain(
+      `html, body, #status-bar { background-color: var(--status-bar, ${STATUS_BAR.page}); }`,
+    );
+    expect(html).toContain('<div id="status-bar" aria-hidden="true"></div>');
+    expect(html).toContain(`setProperty("--status-bar", "${STATUS_BAR.lime}")`);
     const manifest = JSON.parse(read("public/manifest.webmanifest")) as Record<string, string>;
     expect(manifest.theme_color).toBe(STATUS_BAR.page);
     expect(manifest.background_color).toBe(STATUS_BAR.page);

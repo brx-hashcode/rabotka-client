@@ -30,7 +30,6 @@
       // picks its bar colour when the page first paints and only looks again
       // on scroll, so setting it from React (BrandHero) alone was too late.
       if (location.pathname === "/home") {
-        document.documentElement.style.backgroundColor = "#CBFFA5";
         document.documentElement.style.setProperty("--status-bar", "#CBFFA5");
         document
           .querySelector('meta[name="theme-color"]')
@@ -306,8 +305,23 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <style>
-      /* What iPhone colours its status bar with, from the first paint. */
-      html { background-color: #F1F4F8; }
+      /* What iPhone colours its status bar with, from the first paint: the
+         page background and the strip below, in one colour that
+         hooks/use-status-bar-color.ts changes with the page. */
+      html, body, #status-bar { background-color: var(--status-bar, #F1F4F8); }
+      /* Invisible (its background is clipped to text it does not have), but
+         iOS 26 takes the bar's colour from what is fixed at the very top. The
+         app's own frame is fixed and transparent there, and on a phone in dark
+         mode the bar stayed dark. Over 10px tall, or iOS ignores it. */
+      #status-bar {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 12px;
+        z-index: 2147483647;
+        pointer-events: none;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
       /* The logo splash: here before any code, and drawn again by the app
          (LogoSplash) wherever a public page waits, so the logo simply stays
          until the page is there — no spinner after it. */
@@ -460,6 +474,7 @@
   </head>
 
   <body>
+    <div id="status-bar" aria-hidden="true"></div>
     <div id="app-loading">
       <!-- 192px: the splash shows it at 64px (3x screens). The 512px logo is
            for the icon and search engines only, at 26x the weight. -->
